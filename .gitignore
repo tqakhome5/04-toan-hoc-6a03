@@ -1,0 +1,31 @@
+# ==============================================================================
+# BẢO VỆ BẢN QUYỀN SGK — CHẶN TUYỆT ĐỐI TƯ LIỆU GỐC TRÊN KHO PUBLIC
+# Chỉ đẩy sản phẩm tự thiết kế: index.html, *.html, assets/, GEMINI.md,
+# INDEX.md, .agents/, .gitignore
+# ==============================================================================
+
+# 1. Chặn toàn bộ file PDF gốc SGK & đề cương PDF
+*.pdf
+
+# 2. Chặn thư mục ảnh trang gốc SGK
+pages/
+
+# 3. Chặn toàn bộ thư mục & file .md trích xuất nội dung SGK / sách nâng cao
+00-mo-dau/
+chuong-*/
+chu-de-*/
+chuyen-de-*/
+phan-*/
+unit-*/
+tap-*/
+nang-cao/
+phu-luc/
+
+# 4. File rác hệ thống & tạm thời
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.log
+__pycache__/
