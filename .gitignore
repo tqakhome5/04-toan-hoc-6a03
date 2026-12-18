@@ -19,9 +19,15 @@ phan-*/
 unit-*/
 tap-*/
 nang-cao/
+noi-bo/
 phu-luc/
 
+# 3b. Chặn kho đề cương trường, phiếu luyện tập & vở viết tay cá nhân
+*-on-tap-de-cuong/
+on-tap-de-cuong/
+
 # 4. File rác hệ thống & tạm thời
+.agent-state/
 .DS_Store
 Thumbs.db
 desktop.ini

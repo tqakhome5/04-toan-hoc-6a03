@@ -202,7 +202,7 @@
       'fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden',
       'w-[94%] max-w-xl rounded-2xl border border-slate-200 dark:border-slate-700',
       'bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-2xl',
-      'px-4 py-3 text-slate-800 dark:text-slate-100 transition-all'
+      'px-4 py-3 text-slate-800 dark:text-slate-100 transition-opacity'
     ].join(' ');
 
     bar.innerHTML =
@@ -438,6 +438,116 @@
   }
 
   /* =========================================================================
+   * 4. LƯU TIẾN ĐỘ XUYÊN TRANG (SubjectProgress — sgk-to-web v2.0)
+   * ========================================================================= */
+  var PROG_KEY = (function () {
+    var meta = document.querySelector('meta[name="subject-theme-key"]');
+    var base = meta && meta.content ? meta.content.replace(/_theme$/, '') : 'subject';
+    return base + '_progress_v1';
+  })();
+
+  function readProgress() {
+    try {
+      var raw = localStorage.getItem(PROG_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          parsed.lessons = parsed.lessons || {};
+          parsed.hk1Principles = parsed.hk1Principles || {};
+          parsed.hk1Tasks = parsed.hk1Tasks || {};
+          parsed.exams = parsed.exams || {};
+          parsed.visitedNodes = parsed.visitedNodes || {};
+          parsed.lastVisited = parsed.lastVisited || null;
+          return parsed;
+        }
+      }
+    } catch (e) {}
+    return { lessons: {}, hk1Principles: {}, hk1Tasks: {}, exams: {}, visitedNodes: {}, lastVisited: null };
+  }
+
+  function writeProgress(data) {
+    try { localStorage.setItem(PROG_KEY, JSON.stringify(data)); } catch (e) {}
+    return data;
+  }
+
+  var SubjectProgress = {
+    getAll: readProgress,
+    saveLessonStars: function (lessonId, stars, total) {
+      var data = readProgress();
+      var prev = (data.lessons[lessonId] && data.lessons[lessonId].stars) || 0;
+      data.lessons[lessonId] = { stars: Math.max(prev, Number(stars) || 0), total: Number(total) || 5, updatedAt: Date.now() };
+      return writeProgress(data);
+    },
+    getLessonStars: function (lessonId) {
+      var data = readProgress();
+      return data.lessons[lessonId] || null;
+    },
+    setPrincipleDone: function (id, done) {
+      var data = readProgress();
+      if (done) data.hk1Principles[id] = true;
+      else delete data.hk1Principles[id];
+      return writeProgress(data);
+    },
+    togglePrinciple: function (id) {
+      var data = readProgress();
+      if (data.hk1Principles[id]) delete data.hk1Principles[id];
+      else data.hk1Principles[id] = true;
+      return writeProgress(data);
+    },
+    markTaskDone: function (taskId, done) {
+      var data = readProgress();
+      if (done === false) delete data.hk1Tasks[taskId];
+      else data.hk1Tasks[taskId] = true;
+      return writeProgress(data);
+    },
+    markNodeVisited: function (nodeKey) {
+      if (!nodeKey) return null;
+      var data = readProgress();
+      data.visitedNodes[nodeKey] = true;
+      return writeProgress(data);
+    },
+    getVisitedNodes: function () {
+      var data = readProgress();
+      return data.visitedNodes || {};
+    },
+    saveLastVisited: function (entry) {
+      if (!entry || !entry.href) return null;
+      var data = readProgress();
+      data.lastVisited = { href: entry.href, title: entry.title || '', path: entry.path || '', ts: Date.now() };
+      return writeProgress(data);
+    },
+    getLastVisited: function () {
+      var data = readProgress();
+      return data.lastVisited || null;
+    },
+    saveExamScore: function (examId, score10) {
+      var data = readProgress();
+      var val = Math.round(Math.max(0, Math.min(10, Number(score10) || 0)) * 10) / 10;
+      var prev = (data.exams[examId] && data.exams[examId].best) || 0;
+      data.exams[examId] = { best: Math.max(prev, val), last: val, updatedAt: Date.now() };
+      return writeProgress(data);
+    },
+    getBestScore: function (examId) {
+      var data = readProgress();
+      return data.exams[examId] || null;
+    },
+    getSummary: function () {
+      var data = readProgress();
+      var totalStars = 0;
+      Object.keys(data.lessons).forEach(function (k) { totalStars += Number(data.lessons[k].stars) || 0; });
+      return {
+        totalStars: totalStars,
+        lessonsDone: Object.keys(data.lessons).length,
+        visitedCount: Object.keys(data.visitedNodes || {}).length,
+        hk1Principles: Object.keys(data.hk1Principles).length,
+        hk1Tasks: Object.keys(data.hk1Tasks).length,
+        hk1ExamBest: data.exams.hk1 ? data.exams.hk1.best : null,
+        lastVisited: data.lastVisited || null
+      };
+    }
+  };
+
+  /* =========================================================================
    * KHỞI TẠO & XUẤT HÀM TOÀN CỤC
    * ========================================================================= */
   window.applyTheme = applyTheme;
@@ -447,6 +557,7 @@
   window.togglePauseTTS = togglePauseTTS;
   window.setTTSRate = setTTSRate;
   window.copyShareLink = copyShareLink;
+  window.SubjectProgress = SubjectProgress;
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {

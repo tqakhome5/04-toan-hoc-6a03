@@ -1,6 +1,6 @@
-# GEMINI.md — Quy Tắc Fast-Path Dự Án Toán 6 (Lớp 6A03)
+# GEMINI.md — Quy Tắc Fast-Path & Chuẩn Atlas v3.3.2 Dự Án Toán 6 (Lớp 6A03)
 
-Dự án xây dựng học liệu tương tác môn **Toán 6 (Kết nối tri thức với cuộc sống + Tài liệu nội bộ Ngôi Sao Hoàng Mai)** cho **Lớp 6A03**. Mọi agent làm việc trên workspace này **BẮT BUỘC** tuân thủ 6 quy tắc tối ưu tốc độ & tiết kiệm token sau:
+Dự án xây dựng học liệu tương tác môn **Toán 6 (Kết nối tri thức với cuộc sống + Tài liệu nội bộ Ngôi Sao Hoàng Mai)** cho **Lớp 6A03**. Mọi agent làm việc trên workspace này **BẮT BUỘC** tuân thủ 6 quy tắc tối ưu tốc độ, sư phạm & xuất bản sau:
 
 ---
 
@@ -19,18 +19,21 @@ Dự án xây dựng học liệu tương tác môn **Toán 6 (Kết nối tri t
 - Với các file `.html` dài hơn 500 dòng, **CẤM** đọc từ đầu đến cuối.
 - Bắt buộc tra **Code Map** trong `INDEX.md` hoặc dùng `Select-String` tìm số dòng chính xác rồi gọi `read_file(StartLine, EndLine)`.
 
-## Quy tắc 5: Chuẩn Hoá Sản Phẩm Với Global Skill `sgk-to-web` & `assets/common.js`
-- Bắt buộc áp dụng Global Skill `sgk-to-web` và nhúng `<script src="assets/common.js"></script>` cùng `<meta name="subject-theme-key" content="toan_6_theme" />` cho mọi trang HTML mới.
-- **CẤM** viết lặp lại logic Dark Mode, TTS (`#ttsBar`) hay `copyShareLink` trong từng file HTML.
-- **CẤM** nhúng ảnh Base64 (`data:image/...`); ưu tiên vẽ **SVG tương tác gọn nhẹ** (trục số, hình học phẳng, phân số trực quan, biểu đồ).
-- Sau khi tạo hoặc cập nhật sản phẩm mới, **LUÔN** cập nhật đồng bộ bảng sản phẩm trong `INDEX.md` và gắn liên kết trên `index.html`.
+## Quy tắc 5: Chuẩn Hoá Sản Phẩm Với Global Skill `sgk-to-web` v3.3, Atlas v3.3.2 & 9 Luật Thép
+- Bắt buộc áp dụng Global Skill `sgk-to-web` v3.3 và `gemini-frontend-design` (Hiến chương **9 Luật Thép Nghiệm Thu**:
+  - **Luật #0 — Atlas v3.3.2 & `Adaptive Dual-Axis`:** Sidebar liền mạch `100vh` có tay kéo giãn `#atlasResizeHandle` (`256–390px`, mặc định `280px`, nhớ `localStorage`), Cây 1 dòng thẳng hàng có dây dẫn dọc mảnh `1px` thuần khiết (`0` gạch ngang `├─`), Active Path Beacon đỏ trầm (`#C83E2B` Light / `#F87171` Dark), Mindmap Stage `.khtn-mindmap-stage`; **CẤM** thanh `<nav class="sticky ...">` tab ngang trùng lặp với Cây dọc. Trong `<main>` trên Desktop (`≥ 1024px`), đọc sâu/tự luận dùng trục dọc `≤ 65ch`; các phòng Lab Toán học SVG dùng bố cục **NGANG 2 cột Split-Workbench (`.khtn-lab-split`)**.
+  - **Luật #1–#8:** Nguyên lý gốc đi đầu; thân bài đọc chính `16px` (`text-base`), sàn `≥ 14px` ở cả HTML tĩnh lẫn JS động (`0` `text-xs`/`text-[<13px]`); `≤ 45 chữ/thẻ` & mô phỏng SVG thật; 3 Lớp Gây Hứng Thú Tuổi 11 giữ 100% chi tiết barem (*Thanh Cấp bậc 4 hạng · Đấu Phản xạ 60s Combo Streak · Active Recall Che ô & Flashcard Tự luận song song Step-by-step*); `SubjectProgress` v3.1+ bền vững; `0` LaTeX thô (`\times`, `\frac`, `$...$`), `0` Markdown thô, `0` `font-mono` (dùng `tabular-nums` / `.khtn-nums`), `0` ảnh Base64, `0` `transition-all`, `0` thẻ chết; giọng đồng hành thân thiện lớp 6A03).
+- Mọi trang HTML bắt buộc nhúng đủ bộ 4 tệp chuẩn: `<link rel="stylesheet" href="assets/theme-warm-lab.css" />`, `<script src="assets/common.js"></script>`, `<script src="assets/atlas-data.js"></script>`, `<script src="assets/atlas-nav.js"></script>` cùng `<meta name="subject-theme-key" content="toan_6_theme" />`.
+- **CẤM** viết lặp lại logic Dark Mode, TTS (`#ttsBar`), `copyShareLink`, `SubjectProgress` hay Sidebar Cây Tri Thức trong từng file HTML.
+- Chỉ coi là "Hoàn thành" sau khi vượt đủ **3 Cổng Nghiệm Thu**: Cổng 1 (`audit_pedagogy.ps1` đạt 100% PASS), Cổng 2 (kiểm thử trình duyệt thật Desktop `1280×800` & Mobile `390×844` ở cả Light/Dark Mode), Cổng 3 (sạch bản quyền & xuất bản GitHub Pages).
+- Sau khi tạo hoặc cập nhật sản phẩm mới, **LUÔN** cập nhật đồng bộ bảng sản phẩm & Code Map trong `INDEX.md`, cấu hình Cây & `lessonsIndex` trong `assets/atlas-data.js` và gắn liên kết trên `index.html`.
 
 ## Quy tắc 6: Quy Trình GitHub Pages & GitHub Issues (Bắt Buộc)
 - **Kho GitHub (Public):** `tqakhome5/04-toan-hoc-6a03` (https://github.com/tqakhome5/04-toan-hoc-6a03)
 - **Link Web GitHub Pages:** `https://tqakhome5.github.io/04-toan-hoc-6a03/`
-- **BẢO VỆ BẢN QUYỀN:** Không bao giờ bỏ qua `.gitignore` hay đẩy file `.pdf`, thư mục `pages/`, hoặc các thư mục `.md` trích xuất sách (`00-mo-dau/`, `tap-*/`, `nang-cao/`, `chuong-*/`, `chu-de-*/`, `phu-luc/`) lên kho Public.
+- **BẢO VỆ BẢN QUYỀN & QUYỀN RIÊNG TƯ:** Không bao giờ bỏ qua `.gitignore` hay đẩy file `.pdf`, thư mục `pages/`, các thư mục `.md` trích xuất sách (`00-mo-dau/`, `tap-*/`, `nang-cao/`, `noi-bo/`, `chuong-*/`, `chu-de-*/`, `phu-luc/`), kho đề cương nội bộ & vở viết tay (`*-on-tap-de-cuong/`) hay `.agent-state/` lên kho Public.
 - Khi nhận nhiệm vụ mới (tạo bài giảng, tổng quan ôn thi, đề cương, sửa lỗi), thực hiện trọn gói 4 bước:
   1. **Tạo Issue:** `gh issue create --repo tqakhome5/04-toan-hoc-6a03 --title "<Tiêu đề>" --body "<Mô tả>"`
-  2. **Thực hiện công việc**, đồng thời cập nhật `index.html` và `INDEX.md`.
+  2. **Thực hiện công việc**, đồng thời cập nhật `index.html`, `INDEX.md` và `assets/atlas-data.js`.
   3. **Kiểm tra bản quyền (`git status --short`), Commit & đẩy lên GitHub:** `git add .` → `git commit -m "<Mô tả> (closes #<số>)"` → `git push`.
   4. **Bình luận link web đầu ra** (`https://tqakhome5.github.io/04-toan-hoc-6a03/<file>.html`) vào Issue bằng `gh issue comment` và gửi link đó cho người dùng.
