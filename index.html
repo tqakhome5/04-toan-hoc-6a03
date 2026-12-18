@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="subject-theme-key" content="toan_6_theme" />
-  <title>Toán học 6 — Bản Đồ Tri Thức &amp; Ôn Thi 10 Điểm (Lớp 6A03)</title>
+  <title>Toán học 6 — Bản Đồ Tri Thức 9 Chương &amp; Ôn Thi 10 Điểm (Lớp 6A03)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -26,31 +26,6 @@
   <script src="assets/atlas-data.js"></script>
   <script src="assets/atlas-nav.js"></script>
   <style>
-    .toan-chapter-card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--card-accent, var(--accent));
-      border-radius: var(--radius-card);
-      transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
-    }
-    .toan-chapter-card.is-focused {
-      border-color: var(--active-beacon);
-      box-shadow: 0 0 0 3px var(--active-pill-border);
-    }
-    .toan-lesson-link {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.6875rem 0.75rem;
-      border-radius: 10px;
-      text-decoration: none;
-      color: var(--ink);
-      transition: background-color 150ms var(--ease-out);
-    }
-    .toan-lesson-link:hover {
-      background-color: var(--surface-soft);
-    }
     .toan-stat-strip {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -67,26 +42,10 @@
       border: 1px solid var(--border);
       background-color: var(--surface);
     }
-    .toan-search-input {
-      width: 100%;
-      min-height: 44px;
-      padding: 0.5rem 0.875rem 0.5rem 2.5rem;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background-color: var(--surface);
-      color: var(--ink);
-      font-size: 0.9375rem;
-      outline: none;
-      transition: border-color 160ms var(--ease-out);
-    }
-    .toan-search-input:focus {
-      border-color: var(--accent);
-    }
   </style>
 </head>
 <body id="top" class="khtn-page antialiased" data-subject="toan">
 
-  <!-- HEADER 1 DÒNG GỌN GÀNG (Atlas v3.3.2 tự ghép Breadcrumb & nút tìm Ctrl K) -->
   <header class="khtn-header">
     <div class="max-w-6xl mx-auto px-4 khtn-header-inner">
       <a href="index.html" class="khtn-brand">
@@ -110,771 +69,308 @@
     </div>
   </header>
 
-  <main class="max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-8 flex-1">
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-7 flex-1">
 
-    <!-- MASTHEAD GỌN (MỞ THẲNG VÀO KHÔNG GIAN HỌC TẬP) -->
+    <!-- KHỐI 1: MASTHEAD GỌN + HỌC TIẾP + 4 CHỈ SỐ TINH THÔNG SỐNG -->
     <section class="khtn-masthead space-y-4">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="space-y-2 khtn-prose">
+        <div class="space-y-1.5 khtn-prose">
           <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Toán học 6 · Nắm chắc bản chất, chinh phục điểm 10
+            Toán học 6 · Bản đồ 9 Chương &amp; 9 Phòng Lab SVG
           </h1>
           <p class="text-base khtn-muted">
-            Trọn bộ <strong>9 chương SGK Kết nối tri thức (43 bài)</strong> và <strong>8 chuyên đề Nâng cao Ngôi Sao Hoàng Mai</strong>: học qua Nguyên lý gốc, 5 phòng Lab SVG trực quan, Đấu Phản xạ 60 giây và Đề thi thử chấm thang 10.
+            Chọn bất kỳ Chương nào trên <strong>Cây Tri Thức bên trái</strong> hoặc <strong>Bản đồ bên dưới</strong> để học trọn 4 chặng: Lý thuyết SGK · Lab SVG tương tác · Bẫy &amp; Tự luận 9–10đ · Quiz 5 sao.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
           <a href="toan-tong-quan-on-thi.html" class="khtn-cta min-h-[44px] text-base">
-            <span>🏆 Trung tâm Ôn thi 10 điểm</span>
+            <span>🏆 Đấu trường Ôn thi 10đ</span>
             <span aria-hidden="true">▶</span>
           </a>
-          <button type="button" onclick="startTTS('portal-intro', 'Giới thiệu Cổng Toán 6 Lớp 6A03', 'Chào Khải và các bạn lớp 6A03 đến với Bản đồ Toán học 6. Trang web tổng hợp đủ 9 chương sách giáo khoa Tập 1, Tập 2 và 8 chuyên đề Nâng cao điểm 9 đến 10. Hãy bấm vào Trung tâm Ôn thi 10 điểm để ôn 4 nguyên lý gốc, thử 5 phòng thí nghiệm tương tác, đấu phản xạ 60 giây và làm đề thi thử chấm điểm ngay.')" class="khtn-cta-subtle min-h-[44px]">
+          <button type="button" onclick="startTTS('portal-intro', 'Giới thiệu Toán học 6 Lớp 6A03', 'Chào Khải đến với Bản đồ Toán học 6. Toàn bộ 9 chương sách giáo khoa Tập 1 và Tập 2 đều đã có trang học riêng gồm 4 chặng gọn gàng: Lý thuyết cốt lõi, Phòng Lab tương tác, Bẫy và Tự luận điểm 9 đến 10, cùng Quiz 5 sao. Hãy bấm vào chương đang học trên Cây Tri Thức bên trái hoặc trên sơ đồ để bắt đầu ngay!')" class="khtn-cta-subtle min-h-[44px]">
             <span aria-hidden="true">🔊</span>
             <span>Nghe hướng dẫn</span>
           </button>
         </div>
       </div>
 
-      <!-- THẺ HỌC TIẾP TỪ CHỖ ĐANG DỪNG (Sống qua SubjectProgress v3.1+) -->
       <div id="resumeCard" class="khtn-resume-card hidden">
         <div class="min-w-0">
           <div class="text-sm font-bold khtn-muted" id="resumePath">Vị trí học gần nhất</div>
-          <div class="text-base font-extrabold truncate" id="resumeTitle">Tiếp tục bài đang dở</div>
+          <div class="text-base font-extrabold truncate" id="resumeTitle">Tiếp tục chặng đang dở</div>
         </div>
-        <a id="resumeHref" href="toan-tong-quan-on-thi.html" class="khtn-cta min-h-[44px] shrink-0">
+        <a id="resumeHref" href="chuong-01-so-tu-nhien.html" class="khtn-cta min-h-[44px] shrink-0">
           <span>▶️ Học tiếp ngay</span>
         </a>
       </div>
-    </section>
 
-    <!-- THANH TIẾN ĐỘ TINH THÔNG SỐNG (SubjectProgress v3.1+) -->
-    <section aria-label="Tiến độ tinh thông Toán 6" class="space-y-3">
-      <div class="toan-stat-strip">
+      <div class="toan-stat-strip pt-1">
         <div class="toan-stat-item">
-          <div class="text-sm font-semibold khtn-muted">Nguyên lý gốc đã thông</div>
-          <div id="statPrinciples" class="text-2xl font-extrabold khtn-nums mt-1" style="color: var(--sub-sohoc);">0 / 4</div>
+          <div class="text-sm font-semibold khtn-muted">Sao tinh thông 9 chương</div>
+          <div id="statStars" class="text-2xl font-extrabold khtn-nums mt-0.5" style="color: var(--sub-nangcao);">0 / 45 ⭐</div>
         </div>
         <div class="toan-stat-item">
-          <div class="text-sm font-semibold khtn-muted">Mục kiến thức đã mở</div>
-          <div id="statVisited" class="text-2xl font-extrabold khtn-nums mt-1" style="color: var(--sub-tap2);">0 / 15</div>
+          <div class="text-sm font-semibold khtn-muted">Nguyên lý gốc đã thông</div>
+          <div id="statPrinciples" class="text-2xl font-extrabold khtn-nums mt-0.5" style="color: var(--sub-sohoc);">0 / 13</div>
         </div>
         <div class="toan-stat-item">
           <div class="text-sm font-semibold khtn-muted">Kỉ lục Phản xạ 60 giây</div>
-          <div id="statBlitz" class="text-2xl font-extrabold khtn-nums mt-1" style="color: var(--sub-nangcao);">Chưa đấu</div>
+          <div id="statBlitz" class="text-2xl font-extrabold khtn-nums mt-0.5" style="color: var(--sub-tap2);">Chưa đấu</div>
         </div>
         <div class="toan-stat-item">
           <div class="text-sm font-semibold khtn-muted">Điểm Thi thử cao nhất</div>
-          <div id="statExam" class="text-2xl font-extrabold khtn-nums mt-1" style="color: var(--sub-hinhhoc);">Chưa thi</div>
-        </div>
-      </div>
-
-      <!-- LỐI TẮT NHANH VÀO 4 CHẶNG ÔN THI (KHÔNG THẺ LỒNG THẺ) -->
-      <div class="khtn-surface overflow-hidden">
-        <div class="khtn-quicklinks cols-4" style="border-top: none;">
-          <a href="toan-tong-quan-on-thi.html#tab-mindmap" class="khtn-quicklink">
-            <span class="text-base font-extrabold">🗺️ 4 Nguyên lý gốc</span>
-            <span class="text-sm khtn-muted mt-1">Bản đồ 9 chương &amp; Kiểm chứng</span>
-          </a>
-          <a href="toan-tong-quan-on-thi.html#tab-blitz" class="khtn-quicklink">
-            <span class="text-base font-extrabold">⚡ Phản xạ 60 giây</span>
-            <span class="text-sm khtn-muted mt-1">24 câu siêu tốc · Combo Streak</span>
-          </a>
-          <a href="toan-tong-quan-on-thi.html#tab-sim" class="khtn-quicklink">
-            <span class="text-base font-extrabold">🧪 5 Phòng Lab SVG</span>
-            <span class="text-sm khtn-muted mt-1">Trục số · ƯCLN · Phân số · Góc</span>
-          </a>
-          <a href="toan-tong-quan-on-thi.html#tab-exam" class="khtn-quicklink">
-            <span class="text-base font-extrabold">📝 Đề thi thử 10đ</span>
-            <span class="text-sm khtn-muted mt-1">20 câu · Chấm &amp; Làm lại câu sai</span>
-          </a>
+          <div id="statExam" class="text-2xl font-extrabold khtn-nums mt-0.5" style="color: var(--sub-hinhhoc);">Chưa thi</div>
         </div>
       </div>
     </section>
 
-    <!-- BẢN ĐỒ TỔNG MINDMAP SVG (.khtn-mindmap-stage · Tự thích ứng Light/Dark AA) -->
-    <section class="space-y-3" aria-label="Sơ đồ tổng kiến thức Toán học 6">
+    <!-- KHỐI 2: BẢN ĐỒ MINDMAP 9 CHƯƠNG THẬT (CLICK VÀO THẲNG TRANG CHƯƠNG) -->
+    <section class="space-y-3" aria-label="Bản đồ tổng 9 chương Toán học 6">
       <div class="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h2 class="text-xl sm:text-2xl font-extrabold">Bản đồ Tổng quan 4 Trụ cột Toán học 6</h2>
-          <p class="text-base khtn-muted">Bấm vào bất kỳ trụ cột hoặc chương nào trên sơ đồ để đi thẳng tới khu vực ôn luyện tương ứng.</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold">Bản đồ Tổng thể Toán học 6 — Chạm Chương để vào học ngay</h2>
+          <p class="text-base khtn-muted">Bên trái là <strong>Học kì I (5 Chương Tập 1)</strong>, bên phải là <strong>Học kì II (4 Chương Tập 2)</strong> — mỗi ô dẫn thẳng vào trang học đầy đủ của Chương đó.</p>
         </div>
-        <a href="toan-tong-quan-on-thi.html#tab-mindmap" class="text-sm font-bold hover:underline" style="color: var(--accent);">
-          Mở Mind Map chi tiết 9 chương →
-        </a>
       </div>
 
       <div class="khtn-mindmap-stage">
         <!-- DESKTOP HORIZONTAL MINDMAP -->
-        <svg viewBox="0 0 920 380" class="hidden md:block w-full h-auto select-none" role="img" aria-label="Sơ đồ 4 trụ cột kiến thức Toán học 6">
-          <g fill="none" stroke-width="2.5" stroke-linecap="round" opacity="0.82">
-            <!-- Cầu nối trung tâm sang 4 trụ cột -->
-            <path d="M 460,190 C 375,190 350,90 270,90" stroke="var(--sub-hoa)" />
-            <path d="M 460,190 C 375,190 350,290 270,290" stroke="var(--sub-thien-van)" />
-            <path d="M 460,190 C 545,190 570,90 650,90" stroke="var(--sub-sinh)" />
-            <path d="M 460,190 C 545,190 570,290 650,290" stroke="var(--sub-ly)" />
-            <!-- Nhánh con trái trên (Số học Tập 1) -->
-            <path d="M 215,90 C 175,90 165,42 130,42" stroke="var(--sub-hoa)" stroke-dasharray="4,3" />
-            <path d="M 215,90 L 130,90" stroke="var(--sub-hoa)" stroke-dasharray="4,3" />
-            <path d="M 215,90 C 175,90 165,138 130,138" stroke="var(--sub-hoa)" stroke-dasharray="4,3" />
-            <!-- Nhánh con trái dưới (Hình học) -->
-            <path d="M 215,290 C 175,290 165,242 130,242" stroke="var(--sub-thien-van)" stroke-dasharray="4,3" />
-            <path d="M 215,290 L 130,290" stroke="var(--sub-thien-van)" stroke-dasharray="4,3" />
-            <path d="M 215,290 C 175,290 165,338 130,338" stroke="var(--sub-thien-van)" stroke-dasharray="4,3" />
-            <!-- Nhánh con phải trên (Số học Tập 2) -->
-            <path d="M 705,90 C 745,90 755,58 790,58" stroke="var(--sub-sinh)" stroke-dasharray="4,3" />
-            <path d="M 705,90 C 745,90 755,122 790,122" stroke="var(--sub-sinh)" stroke-dasharray="4,3" />
-            <!-- Nhánh con phải dưới (XS & Nâng cao) -->
-            <path d="M 705,290 C 745,290 755,258 790,258" stroke="var(--sub-ly)" stroke-dasharray="4,3" />
-            <path d="M 705,290 C 745,290 755,322 790,322" stroke="var(--sub-ly)" stroke-dasharray="4,3" />
+        <svg viewBox="0 0 940 360" class="hidden md:block w-full h-auto select-none" role="img" aria-label="Sơ đồ 9 chương Toán học 6 chia theo Học kì I và Học kì II">
+          <g fill="none" stroke-width="2.4" stroke-linecap="round" opacity="0.82">
+            <!-- Trung tâm sang 2 Học kì -->
+            <path d="M 470,175 C 395,175 375,175 320,175" stroke="var(--sub-hoa)" />
+            <path d="M 470,175 C 545,175 565,175 620,175" stroke="var(--sub-sinh)" />
+            <!-- Nhánh HK1 (5 chương bên trái) -->
+            <path d="M 218,175 C 185,175 182,40 162,40" stroke="var(--sub-hoa)" stroke-dasharray="4,3" />
+            <path d="M 218,175 C 185,175 182,107 162,107" stroke="var(--sub-hoa)" stroke-dasharray="4,3" />
+            <path d="M 218,175 L 162,175" stroke="var(--sub-hoa)" stroke-dasharray="4,3" />
+            <path d="M 218,175 C 185,175 182,243 162,243" stroke="var(--sub-thien-van)" stroke-dasharray="4,3" />
+            <path d="M 218,175 C 185,175 182,310 162,310" stroke="var(--sub-thien-van)" stroke-dasharray="4,3" />
+            <!-- Nhánh HK2 (4 chương bên phải) -->
+            <path d="M 722,175 C 755,175 758,64 778,64" stroke="var(--sub-sinh)" stroke-dasharray="4,3" />
+            <path d="M 722,175 C 755,175 758,138 778,138" stroke="var(--sub-sinh)" stroke-dasharray="4,3" />
+            <path d="M 722,175 C 755,175 758,212 778,212" stroke="var(--sub-thien-van)" stroke-dasharray="4,3" />
+            <path d="M 722,175 C 755,175 758,286 778,286" stroke="var(--sub-ly)" stroke-dasharray="4,3" />
           </g>
 
-          <!-- Cầu nối nhân quả mạch Toán -->
-          <text x="460" y="366" text-anchor="middle" class="mm-bridge-text" font-size="12.5" font-weight="600">
-            Mạch xuyên suốt: Số tự nhiên ℕ → Chia hết &amp; ƯCLN/BCNN → Số nguyên ℤ → Phân số &amp; Thập phân → Hình học &amp; Xác suất
+          <!-- Trung tâm -->
+          <g class="mm-node-group" onclick="window.location.href='toan-tong-quan-on-thi.html'" role="link" tabindex="0">
+            <rect x="386" y="132" width="168" height="86" rx="18" class="mm-core-rect" stroke-width="2.5" />
+            <text x="470" y="168" text-anchor="middle" class="mm-core-title" font-size="18" font-weight="800">TOÁN HỌC 6</text>
+            <text x="470" y="191" text-anchor="middle" class="mm-core-sub" font-size="12.5" font-weight="600">🏆 Đấu trường 10đ</text>
+          </g>
+
+          <!-- 2 Nhãn Học kì -->
+          <g class="mm-node-group" onclick="document.getElementById('sec-hk1').scrollIntoView({behavior:'smooth'})">
+            <rect x="206" y="146" width="128" height="58" rx="13" class="mm-hoa-rect" stroke-width="2" />
+            <text x="270" y="171" text-anchor="middle" class="mm-hoa-title" font-size="13.5" font-weight="800">📘 HỌC KÌ I</text>
+            <text x="270" y="190" text-anchor="middle" class="mm-hoa-sub" font-size="11.5" font-weight="600">Tập 1 · Ch. I–V</text>
+          </g>
+          <g class="mm-node-group" onclick="document.getElementById('sec-hk2').scrollIntoView({behavior:'smooth'})">
+            <rect x="606" y="146" width="128" height="58" rx="13" class="mm-sinh-rect" stroke-width="2" />
+            <text x="670" y="171" text-anchor="middle" class="mm-sinh-title" font-size="13.5" font-weight="800">📗 HỌC KÌ II</text>
+            <text x="670" y="190" text-anchor="middle" class="mm-sinh-sub" font-size="11.5" font-weight="600">Tập 2 · Ch. VI–IX</text>
+          </g>
+
+          <!-- 5 Chương Học kì I (trái) -->
+          <g class="mm-node-group" onclick="window.location.href='chuong-01-so-tu-nhien.html'">
+            <rect x="10" y="16" width="156" height="48" rx="11" class="mm-hoa-rect" stroke-width="1.8" />
+            <text x="88" y="37" text-anchor="middle" class="mm-hoa-title" font-size="12.5" font-weight="800">Ch. I · Số tự nhiên</text>
+            <text x="88" y="53" text-anchor="middle" class="mm-hoa-sub" font-size="11">Bài 1–7 · Lũy thừa</text>
+          </g>
+          <g class="mm-node-group" onclick="window.location.href='chuong-02-chia-het.html'">
+            <rect x="10" y="83" width="156" height="48" rx="11" class="mm-hoa-rect" stroke-width="1.8" />
+            <text x="88" y="104" text-anchor="middle" class="mm-hoa-title" font-size="12.5" font-weight="800">Ch. II · Chia hết</text>
+            <text x="88" y="120" text-anchor="middle" class="mm-hoa-sub" font-size="11">Bài 8–12 · ƯCLN–BCNN</text>
+          </g>
+          <g class="mm-node-group" onclick="window.location.href='chuong-03-so-nguyen.html'">
+            <rect x="10" y="151" width="156" height="48" rx="11" class="mm-hoa-rect" stroke-width="1.8" />
+            <text x="88" y="172" text-anchor="middle" class="mm-hoa-title" font-size="12.5" font-weight="800">Ch. III · Số nguyên ℤ</text>
+            <text x="88" y="188" text-anchor="middle" class="mm-hoa-sub" font-size="11">Bài 13–17 · Trục số</text>
+          </g>
+          <g class="mm-node-group" onclick="window.location.href='chuong-04-hinh-phang.html'">
+            <rect x="10" y="219" width="156" height="48" rx="11" class="mm-tv-rect" stroke-width="1.8" />
+            <text x="88" y="240" text-anchor="middle" class="mm-tv-title" font-size="12.5" font-weight="800">Ch. IV · Hình phẳng</text>
+            <text x="88" y="256" text-anchor="middle" class="mm-tv-sub" font-size="11">Bài 18–20 · Diện tích</text>
+          </g>
+          <g class="mm-node-group" onclick="window.location.href='chuong-05-doi-xung.html'">
+            <rect x="10" y="286" width="156" height="48" rx="11" class="mm-tv-rect" stroke-width="1.8" />
+            <text x="88" y="307" text-anchor="middle" class="mm-tv-title" font-size="12.5" font-weight="800">Ch. V · Đối xứng</text>
+            <text x="88" y="323" text-anchor="middle" class="mm-tv-sub" font-size="11">Bài 21–22 · Trục &amp; Tâm</text>
+          </g>
+
+          <!-- 4 Chương Học kì II (phải) -->
+          <g class="mm-node-group" onclick="window.location.href='chuong-06-phan-so.html'">
+            <rect x="774" y="40" width="156" height="48" rx="11" class="mm-sinh-rect" stroke-width="1.8" />
+            <text x="852" y="61" text-anchor="middle" class="mm-sinh-title" font-size="12.5" font-weight="800">Ch. VI · Phân số</text>
+            <text x="852" y="77" text-anchor="middle" class="mm-sinh-sub" font-size="11">Bài 23–27 · Quy đồng</text>
+          </g>
+          <g class="mm-node-group" onclick="window.location.href='chuong-07-so-thap-phan.html'">
+            <rect x="774" y="114" width="156" height="48" rx="11" class="mm-sinh-rect" stroke-width="1.8" />
+            <text x="852" y="135" text-anchor="middle" class="mm-sinh-title" font-size="12.5" font-weight="800">Ch. VII · Thập phân</text>
+            <text x="852" y="151" text-anchor="middle" class="mm-sinh-sub" font-size="11">Bài 28–31 · Làm tròn %</text>
+          </g>
+          <g class="mm-node-group" onclick="window.location.href='chuong-08-hinh-co-ban.html'">
+            <rect x="774" y="188" width="156" height="48" rx="11" class="mm-tv-rect" stroke-width="1.8" />
+            <text x="852" y="209" text-anchor="middle" class="mm-tv-title" font-size="12.5" font-weight="800">Ch. VIII · Hình cơ bản</text>
+            <text x="852" y="225" text-anchor="middle" class="mm-tv-sub" font-size="11">Bài 32–37 · Góc, TĐ</text>
+          </g>
+          <g class="mm-node-group" onclick="window.location.href='chuong-09-xac-suat.html'">
+            <rect x="774" y="262" width="156" height="48" rx="11" class="mm-ly-rect" stroke-width="1.8" />
+            <text x="852" y="283" text-anchor="middle" class="mm-ly-title" font-size="12.5" font-weight="800">Ch. IX · Xác suất</text>
+            <text x="852" y="299" text-anchor="middle" class="mm-ly-sub" font-size="11">Bài 38–43 · Biểu đồ</text>
+          </g>
+
+          <text x="470" y="348" text-anchor="middle" class="mm-bridge-text" font-size="12.5" font-weight="600">
+            Mạch xuyên suốt: ℕ → Chia hết → ℤ → Hình phẳng &amp; Đối xứng → Phân số &amp; Thập phân → Góc &amp; Xác suất
           </text>
-
-          <!-- Nút Trung tâm -->
-          <g class="mm-node-group" onclick="window.location.href='toan-tong-quan-on-thi.html#tab-mindmap'" role="link" tabindex="0">
-            <rect x="378" y="150" width="164" height="80" rx="18" class="mm-core-rect" stroke-width="2.5" />
-            <text x="460" y="185" text-anchor="middle" class="mm-core-title" font-size="18" font-weight="800">TOÁN HỌC 6</text>
-            <text x="460" y="208" text-anchor="middle" class="mm-core-sub" font-size="12.5" font-weight="600">9 Chương · Điểm 10</text>
-          </g>
-
-          <!-- 4 Trụ cột chính -->
-          <g class="mm-node-group" onclick="jumpToChapter('ch1')" role="button" tabindex="0">
-            <rect x="195" y="64" width="144" height="52" rx="13" class="mm-hoa-rect" stroke-width="2" />
-            <text x="267" y="86" text-anchor="middle" class="mm-hoa-title" font-size="13.5" font-weight="800">🔢 Số học Tập 1</text>
-            <text x="267" y="104" text-anchor="middle" class="mm-hoa-sub" font-size="11.5" font-weight="600">Ch. I · II · III</text>
-          </g>
-
-          <g class="mm-node-group" onclick="jumpToChapter('ch4')" role="button" tabindex="0">
-            <rect x="195" y="264" width="144" height="52" rx="13" class="mm-tv-rect" stroke-width="2" />
-            <text x="267" y="286" text-anchor="middle" class="mm-tv-title" font-size="13.5" font-weight="800">📐 Hình học 6</text>
-            <text x="267" y="304" text-anchor="middle" class="mm-tv-sub" font-size="11.5" font-weight="600">Ch. IV · V · VIII</text>
-          </g>
-
-          <g class="mm-node-group" onclick="jumpToChapter('ch6')" role="button" tabindex="0">
-            <rect x="581" y="64" width="144" height="52" rx="13" class="mm-sinh-rect" stroke-width="2" />
-            <text x="653" y="86" text-anchor="middle" class="mm-sinh-title" font-size="13.5" font-weight="800">🍕 Số học Tập 2</text>
-            <text x="653" y="104" text-anchor="middle" class="mm-sinh-sub" font-size="11.5" font-weight="600">Ch. VI · VII</text>
-          </g>
-
-          <g class="mm-node-group" onclick="jumpToArea('nangcao')" role="button" tabindex="0">
-            <rect x="581" y="264" width="144" height="52" rx="13" class="mm-ly-rect" stroke-width="2" />
-            <text x="653" y="286" text-anchor="middle" class="mm-ly-title" font-size="13.5" font-weight="800">🚀 XS &amp; Nâng cao</text>
-            <text x="653" y="304" text-anchor="middle" class="mm-ly-sub" font-size="11.5" font-weight="600">Ch. IX · 8 CĐ 9–10đ</text>
-          </g>
-
-          <!-- Lá con trái trên -->
-          <g class="mm-node-group" onclick="jumpToChapter('ch1')">
-            <rect x="12" y="22" width="142" height="40" rx="10" class="mm-hoa-rect" stroke-width="1.6" />
-            <text x="83" y="46" text-anchor="middle" class="mm-hoa-title" font-size="12.5" font-weight="700">Ch. I · Số tự nhiên ℕ</text>
-          </g>
-          <g class="mm-node-group" onclick="jumpToChapter('ch2')">
-            <rect x="12" y="70" width="142" height="40" rx="10" class="mm-hoa-rect" stroke-width="1.6" />
-            <text x="83" y="94" text-anchor="middle" class="mm-hoa-title" font-size="12.5" font-weight="700">Ch. II · Chia hết, ƯCLN</text>
-          </g>
-          <g class="mm-node-group" onclick="jumpToChapter('ch3')">
-            <rect x="12" y="118" width="142" height="40" rx="10" class="mm-hoa-rect" stroke-width="1.6" />
-            <text x="83" y="142" text-anchor="middle" class="mm-hoa-title" font-size="12.5" font-weight="700">Ch. III · Số nguyên ℤ</text>
-          </g>
-
-          <!-- Lá con trái dưới -->
-          <g class="mm-node-group" onclick="jumpToChapter('ch4')">
-            <rect x="12" y="222" width="142" height="40" rx="10" class="mm-tv-rect" stroke-width="1.6" />
-            <text x="83" y="246" text-anchor="middle" class="mm-tv-title" font-size="12.5" font-weight="700">Ch. IV · Hình phẳng</text>
-          </g>
-          <g class="mm-node-group" onclick="jumpToChapter('ch5')">
-            <rect x="12" y="270" width="142" height="40" rx="10" class="mm-tv-rect" stroke-width="1.6" />
-            <text x="83" y="294" text-anchor="middle" class="mm-tv-title" font-size="12.5" font-weight="700">Ch. V · Tính đối xứng</text>
-          </g>
-          <g class="mm-node-group" onclick="jumpToChapter('ch8')">
-            <rect x="12" y="318" width="142" height="40" rx="10" class="mm-tv-rect" stroke-width="1.6" />
-            <text x="83" y="342" text-anchor="middle" class="mm-tv-title" font-size="12.5" font-weight="700">Ch. VIII · Tia &amp; Góc</text>
-          </g>
-
-          <!-- Lá con phải trên -->
-          <g class="mm-node-group" onclick="jumpToChapter('ch6')">
-            <rect x="766" y="36" width="142" height="44" rx="10" class="mm-sinh-rect" stroke-width="1.6" />
-            <text x="837" y="62" text-anchor="middle" class="mm-sinh-title" font-size="12.5" font-weight="700">Ch. VI · Phân số</text>
-          </g>
-          <g class="mm-node-group" onclick="jumpToChapter('ch7')">
-            <rect x="766" y="100" width="142" height="44" rx="10" class="mm-sinh-rect" stroke-width="1.6" />
-            <text x="837" y="126" text-anchor="middle" class="mm-sinh-title" font-size="12.5" font-weight="700">Ch. VII · Thập phân %</text>
-          </g>
-
-          <!-- Lá con phải dưới -->
-          <g class="mm-node-group" onclick="jumpToChapter('ch9')">
-            <rect x="766" y="236" width="142" height="44" rx="10" class="mm-ly-rect" stroke-width="1.6" />
-            <text x="837" y="262" text-anchor="middle" class="mm-ly-title" font-size="12.5" font-weight="700">Ch. IX · Dữ liệu &amp; XS</text>
-          </g>
-          <g class="mm-node-group" onclick="jumpToArea('nangcao')">
-            <rect x="766" y="300" width="142" height="44" rx="10" class="mm-ly-rect" stroke-width="1.6" />
-            <text x="837" y="326" text-anchor="middle" class="mm-ly-title" font-size="12.5" font-weight="700">🚀 8 CĐ Điểm 9–10</text>
-          </g>
         </svg>
 
-        <!-- MOBILE VERTICAL MINDMAP (Gọn dọc 390px, 0 tràn ngang) -->
-        <svg viewBox="0 0 340 430" class="block md:hidden w-full h-auto select-none" role="img" aria-label="Sơ đồ dọc 4 trụ cột Toán học 6">
+        <!-- MOBILE VERTICAL MINDMAP -->
+        <svg viewBox="0 0 340 346" class="block md:hidden w-full h-auto select-none" role="img" aria-label="Sơ đồ dọc Học kì I, Học kì II và Đấu trường Ôn thi Toán 6">
           <g fill="none" stroke-width="2.2" stroke-linecap="round">
             <line x1="170" y1="68" x2="170" y2="96" stroke="var(--sub-hoa)" />
-            <line x1="170" y1="158" x2="170" y2="180" stroke="var(--sub-sinh)" />
-            <line x1="170" y1="242" x2="170" y2="264" stroke="var(--sub-thien-van)" />
-            <line x1="170" y1="326" x2="170" y2="348" stroke="var(--sub-ly)" />
+            <line x1="170" y1="166" x2="170" y2="192" stroke="var(--sub-sinh)" />
+            <line x1="170" y1="262" x2="170" y2="284" stroke="var(--sub-ly)" />
           </g>
-          <g class="mm-node-group" onclick="window.location.href='toan-tong-quan-on-thi.html#tab-mindmap'">
-            <rect x="65" y="10" width="210" height="58" rx="14" class="mm-core-rect" stroke-width="2" />
-            <text x="170" y="35" text-anchor="middle" class="mm-core-title" font-size="16" font-weight="800">TOÁN HỌC 6 · 6A03</text>
-            <text x="170" y="54" text-anchor="middle" class="mm-core-sub" font-size="12" font-weight="600">Chạm mở Trung tâm Ôn thi</text>
+          <g class="mm-node-group" onclick="window.location.href='chuong-01-so-tu-nhien.html'">
+            <rect x="55" y="10" width="230" height="58" rx="14" class="mm-core-rect" stroke-width="2" />
+            <text x="170" y="35" text-anchor="middle" class="mm-core-title" font-size="16" font-weight="800">TOÁN HỌC 6 · 9 CHƯƠNG</text>
+            <text x="170" y="54" text-anchor="middle" class="mm-core-sub" font-size="12" font-weight="600">Chạm bắt đầu Chương I →</text>
           </g>
-          <g class="mm-node-group" onclick="jumpToChapter('ch1')">
-            <rect x="20" y="96" width="300" height="62" rx="13" class="mm-hoa-rect" stroke-width="1.8" />
-            <text x="170" y="122" text-anchor="middle" class="mm-hoa-title" font-size="14" font-weight="800">🔢 Số học Tập 1 (Ch. I · II · III)</text>
-            <text x="170" y="143" text-anchor="middle" class="mm-hoa-sub" font-size="12">Số tự nhiên ℕ · Chia hết, ƯCLN–BCNN · Số nguyên ℤ</text>
+          <g class="mm-node-group" onclick="document.getElementById('sec-hk1').scrollIntoView({behavior:'smooth'})">
+            <rect x="18" y="96" width="304" height="70" rx="13" class="mm-hoa-rect" stroke-width="1.8" />
+            <text x="170" y="124" text-anchor="middle" class="mm-hoa-title" font-size="14.5" font-weight="800">📘 Học kì I · Tập 1 (Ch. I → V)</text>
+            <text x="170" y="147" text-anchor="middle" class="mm-hoa-sub" font-size="12">Số tự nhiên · Chia hết · Số nguyên · Hình phẳng · Đối xứng</text>
           </g>
-          <g class="mm-node-group" onclick="jumpToChapter('ch6')">
-            <rect x="20" y="180" width="300" height="62" rx="13" class="mm-sinh-rect" stroke-width="1.8" />
-            <text x="170" y="206" text-anchor="middle" class="mm-sinh-title" font-size="14" font-weight="800">🍕 Số học Tập 2 (Ch. VI · VII)</text>
-            <text x="170" y="227" text-anchor="middle" class="mm-sinh-sub" font-size="12">Phân số · Hỗn số · Số thập phân &amp; Tỉ số %</text>
+          <g class="mm-node-group" onclick="document.getElementById('sec-hk2').scrollIntoView({behavior:'smooth'})">
+            <rect x="18" y="192" width="304" height="70" rx="13" class="mm-sinh-rect" stroke-width="1.8" />
+            <text x="170" y="220" text-anchor="middle" class="mm-sinh-title" font-size="14.5" font-weight="800">📗 Học kì II · Tập 2 (Ch. VI → IX)</text>
+            <text x="170" y="243" text-anchor="middle" class="mm-sinh-sub" font-size="12">Phân số · Thập phân % · Hình cơ bản · Xác suất</text>
           </g>
-          <g class="mm-node-group" onclick="jumpToChapter('ch4')">
-            <rect x="20" y="264" width="300" height="62" rx="13" class="mm-tv-rect" stroke-width="1.8" />
-            <text x="170" y="290" text-anchor="middle" class="mm-tv-title" font-size="14" font-weight="800">📐 Hình học 6 (Ch. IV · V · VIII)</text>
-            <text x="170" y="311" text-anchor="middle" class="mm-tv-sub" font-size="11.5">Hình phẳng · Đối xứng · Tia, Trung điểm, Góc</text>
-          </g>
-          <g class="mm-node-group" onclick="jumpToArea('nangcao')">
-            <rect x="20" y="348" width="300" height="62" rx="13" class="mm-ly-rect" stroke-width="1.8" />
-            <text x="170" y="374" text-anchor="middle" class="mm-ly-title" font-size="14" font-weight="800">🚀 Dữ liệu, Xác suất &amp; Nâng cao 9–10đ</text>
-            <text x="170" y="395" text-anchor="middle" class="mm-ly-sub" font-size="12">Ch. IX · 8 Chuyên đề NSHM &amp; Tự luận từng bước</text>
+          <g class="mm-node-group" onclick="window.location.href='toan-tong-quan-on-thi.html'">
+            <rect x="18" y="284" width="304" height="52" rx="13" class="mm-ly-rect" stroke-width="1.8" />
+            <text x="170" y="315" text-anchor="middle" class="mm-ly-title" font-size="14" font-weight="800">🏆 Đấu trường Ôn thi 10 điểm &amp; Phản xạ 60s</text>
           </g>
         </svg>
       </div>
     </section>
 
-    <!-- BỘ LỌC KHU VỰC (Segmented Control gọn) + Ô TÌM NHANH -->
-    <section aria-label="Lọc nhanh theo học kì và chuyên đề" class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2">
-      <div class="khtn-seg-group" role="tablist" aria-label="Chọn khu vực học tập">
-        <button type="button" role="tab" data-area-btn="all" onclick="setAreaFilter('all')" class="khtn-seg-btn is-active" aria-selected="true">
-          Tất cả (9 Ch. + 8 CĐ)
-        </button>
-        <button type="button" role="tab" data-area-btn="tap1" onclick="setAreaFilter('tap1')" class="khtn-seg-btn" aria-selected="false">
-          📘 SGK Tập 1
-        </button>
-        <button type="button" role="tab" data-area-btn="tap2" onclick="setAreaFilter('tap2')" class="khtn-seg-btn" aria-selected="false">
-          📗 SGK Tập 2
-        </button>
-        <button type="button" role="tab" data-area-btn="nangcao" onclick="setAreaFilter('nangcao')" class="khtn-seg-btn" aria-selected="false">
-          🚀 Nâng cao 9–10đ
-        </button>
+    <!-- KHỐI 3: LƯỚI 9 CHƯƠNG GỌN ĐẸP (KHÔNG LIỆT KÊ 43 DÒNG DÀI, 1 CLICK VÀO HỌC) -->
+    <section id="sec-hk1" class="space-y-3">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 pb-1.5 border-b khtn-divider">
+        <h2 class="text-xl font-extrabold">📘 Học kì I · SGK Tập 1 (5 Chương · 25 ⭐)</h2>
+        <span class="text-sm font-semibold khtn-muted">Bài 1 đến Bài 22</span>
       </div>
-
-      <div class="relative w-full md:w-72">
-        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-base khtn-muted pointer-events-none" aria-hidden="true">🔍</span>
-        <input id="searchInput" type="search" placeholder="Lọc nhanh: ƯCLN, phân số, góc..." oninput="renderPortal()" class="toan-search-input" aria-label="Lọc nhanh bài học Toán 6" />
-      </div>
+      <div id="hk1Grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
     </section>
 
-    <!-- KHU VỰC 1: SGK TOÁN 6 TẬP 1 -->
-    <section id="khu-vuc-tap-1" data-area-section="tap1" class="space-y-4">
-      <div class="flex flex-wrap items-end justify-between gap-2 pb-2 border-b khtn-divider">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-extrabold">📘 SGK Toán 6 — Tập 1 (Học kì I · Bài 1–22)</h2>
-          <p class="text-base khtn-muted">Chương I đến Chương V: Số tự nhiên, Tính chia hết, Số nguyên, Hình phẳng trực quan và Tính đối xứng.</p>
-        </div>
-        <a href="toan-tong-quan-on-thi.html#tab-mindmap" class="text-sm font-bold hover:underline" style="color: var(--sub-sohoc);">
-          Ôn tổng quan Tập 1 →
+    <section id="sec-hk2" class="space-y-3">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 pb-1.5 border-b khtn-divider">
+        <h2 class="text-xl font-extrabold">📗 Học kì II · SGK Tập 2 (4 Chương · 20 ⭐)</h2>
+        <span class="text-sm font-semibold khtn-muted">Bài 23 đến Bài 43</span>
+      </div>
+      <div id="hk2Grid" class="grid sm:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- DẢI DẪN GỌN VÀO ĐẤU TRƯỜNG TỔNG ÔN -->
+    <section class="khtn-surface overflow-hidden" aria-label="Đấu trường Tổng ôn 10 điểm">
+      <div class="khtn-quicklinks cols-4" style="border-top: none;">
+        <a href="toan-tong-quan-on-thi.html#tab-mindmap" class="khtn-quicklink">
+          <span class="text-base font-extrabold">🔑 4 Nguyên lý &amp; Che ô</span>
+          <span class="text-sm khtn-muted mt-1">Kiểm chứng đổi bối cảnh</span>
+        </a>
+        <a href="toan-tong-quan-on-thi.html#tab-blitz" class="khtn-quicklink">
+          <span class="text-base font-extrabold">⚡ Phản xạ 60 giây</span>
+          <span class="text-sm khtn-muted mt-1">24 câu siêu tốc · Combo 🔥</span>
+        </a>
+        <a href="toan-tong-quan-on-thi.html#tab-essay" class="khtn-quicklink">
+          <span class="text-base font-extrabold">🃏 16 Thẻ &amp; 9 Tự luận</span>
+          <span class="text-sm khtn-muted mt-1">Chuyên đề 9–10đ NSHM</span>
+        </a>
+        <a href="toan-tong-quan-on-thi.html#tab-exam" class="khtn-quicklink">
+          <span class="text-base font-extrabold">📝 Đề thi thử 20 câu</span>
+          <span class="text-sm khtn-muted mt-1">Chấm thang 10 · Làm lại sai</span>
         </a>
       </div>
-      <div id="tap1Container" class="grid md:grid-cols-2 gap-4"></div>
     </section>
-
-    <!-- KHU VỰC 2: SGK TOÁN 6 TẬP 2 -->
-    <section id="khu-vuc-tap-2" data-area-section="tap2" class="space-y-4">
-      <div class="flex flex-wrap items-end justify-between gap-2 pb-2 border-b khtn-divider">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-extrabold">📗 SGK Toán 6 — Tập 2 (Học kì II · Bài 23–43)</h2>
-          <p class="text-base khtn-muted">Chương VI đến Chương IX: Phân số, Số thập phân, Hình học cơ bản (Tia, Trung điểm, Góc) và Xác suất thực nghiệm.</p>
-        </div>
-        <a href="toan-tong-quan-on-thi.html#tab-sim" class="text-sm font-bold hover:underline" style="color: var(--sub-tap2);">
-          Mở 5 Phòng Lab SVG →
-        </a>
-      </div>
-      <div id="tap2Container" class="grid md:grid-cols-2 gap-4"></div>
-    </section>
-
-    <!-- KHU VỰC 3: 8 CHUYÊN ĐỀ NÂNG CAO (9–10 ĐIỂM) -->
-    <section id="khu-vuc-nang-cao" data-area-section="nangcao" class="space-y-4">
-      <div class="flex flex-wrap items-end justify-between gap-2 pb-2 border-b khtn-divider">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-extrabold">🚀 8 Chuyên đề Nâng cao Toán 6 (Ăn điểm 9–10)</h2>
-          <p class="text-base khtn-muted">Tinh tuyển từ kho 732 bài tập nâng cao Ngôi Sao Hoàng Mai — chìa khóa giải nhanh các câu phân loại cuối đề.</p>
-        </div>
-        <a href="toan-tong-quan-on-thi.html#tab-essay" class="text-sm font-bold hover:underline" style="color: var(--sub-nangcao);">
-          Luyện 9 Tự luận từng bước →
-        </a>
-      </div>
-      <div id="nangCaoContainer" class="grid md:grid-cols-2 gap-4"></div>
-    </section>
-
-    <!-- EMPTY SEARCH STATE -->
-    <div id="emptySearch" class="hidden khtn-surface p-8 text-center space-y-3">
-      <div class="text-3xl" aria-hidden="true">🔎</div>
-      <div class="text-lg font-extrabold">Không thấy bài học hoặc chuyên đề khớp với từ khóa này</div>
-      <p class="text-base khtn-muted">Khải thử gõ ngắn hơn như "phân số", "ƯCLN", "số nguyên", "góc", "đối xứng" nhé!</p>
-      <button type="button" onclick="resetSearch()" class="khtn-cta min-h-[44px]">Xóa bộ lọc</button>
-    </div>
 
   </main>
 
   <footer class="border-t khtn-divider mt-8" style="background-color: var(--surface);">
     <div class="max-w-5xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm khtn-muted">
-      <div>📚 Hệ Học liệu tương tác <strong>Toán học 6 · Lớp 6A03</strong> (SGK Kết nối tri thức &amp; Nâng cao NSHM)</div>
+      <div>📚 Hệ Học liệu tương tác <strong>Toán học 6 · Lớp 6A03</strong> (SGK KNTT &amp; Nâng cao NSHM)</div>
       <div class="flex items-center gap-4">
-        <a href="toan-tong-quan-on-thi.html" class="font-bold hover:underline" style="color: var(--accent);">Trung tâm Ôn thi 10 điểm</a>
+        <a href="toan-tong-quan-on-thi.html" class="font-bold hover:underline" style="color: var(--accent);">Đấu trường Ôn thi 10đ</a>
         <a href="#top" class="font-semibold hover:underline">Lên đầu trang ↑</a>
       </div>
     </div>
   </footer>
 
   <script>
-    const TAP1_CHAPTERS = [
-      {
-        id: 'ch1',
-        code: 'Chương I',
-        title: 'Tập hợp các số tự nhiên',
-        icon: '🔢',
-        accentVar: 'var(--sub-sohoc)',
-        summary: 'Tập hợp ℕ, ghi số hệ thập phân & La Mã, 4 phép tính, lũy thừa và thứ tự thực hiện phép tính.',
-        hubAnchor: 'toan-tong-quan-on-thi.html#tab-mindmap',
-        hubLabel: 'Ôn Chương I',
-        lessons: [
-          { num: 'Bài 1', name: 'Tập hợp', pages: 'tr. 5–8', key: '∈, ∉, liệt kê & chỉ ra tính chất', href: 'toan-tong-quan-on-thi.html#tab-mindmap' },
-          { num: 'Bài 2', name: 'Cách ghi số tự nhiên', pages: 'tr. 9–12', key: 'Hệ thập phân, số La Mã I–XXX', href: 'toan-tong-quan-on-thi.html#tab-mindmap' },
-          { num: 'Bài 3', name: 'Thứ tự trong tập hợp các số tự nhiên', pages: 'tr. 13–14', key: 'Tia số, so sánh a ≤ b', href: 'toan-tong-quan-on-thi.html#tab-mindmap' },
-          { num: 'Bài 4', name: 'Phép cộng và phép trừ số tự nhiên', pages: 'tr. 15–16', key: 'Giao hoán, kết hợp, tính nhẩm', href: 'toan-tong-quan-on-thi.html#tab-blitz' },
-          { num: 'Bài 5', name: 'Phép nhân và phép chia số tự nhiên', pages: 'tr. 17–19', key: 'Phân phối, chia có dư a = b·q + r', href: 'toan-tong-quan-on-thi.html#tab-blitz' },
-          { num: 'Bài 6', name: 'Luỹ thừa với số mũ tự nhiên', pages: 'tr. 22–24', key: 'aᵐ·aⁿ = aᵐ⁺ⁿ, aᵐ:aⁿ = aᵐ⁻ⁿ, a⁰ = 1', href: 'toan-tong-quan-on-thi.html#tab-traps' },
-          { num: 'Bài 7', name: 'Thứ tự thực hiện các phép tính', pages: 'tr. 25–26', key: 'Lũy thừa → ×,: → +,− ; () → [] → {}', href: 'toan-tong-quan-on-thi.html#tab-essay' }
-        ]
-      },
-      {
-        id: 'ch2',
-        code: 'Chương II',
-        title: 'Tính chia hết trong tập hợp các số tự nhiên',
-        icon: '🧩',
-        accentVar: 'var(--sub-sohoc)',
-        summary: 'Quan hệ chia hết, dấu hiệu 2, 3, 5, 9, số nguyên tố, phân tích thừa số nguyên tố và ƯCLN – BCNN.',
-        hubAnchor: 'toan-tong-quan-on-thi.html#tab-sim',
-        hubLabel: 'Mở Lab ƯCLN–BCNN',
-        lessons: [
-          { num: 'Bài 8', name: 'Quan hệ chia hết và tính chất', pages: 'tr. 29–33', key: 'Ước, bội, tính chất chia hết của tổng', href: 'toan-tong-quan-on-thi.html#tab-traps' },
-          { num: 'Bài 9', name: 'Dấu hiệu chia hết', pages: 'tr. 34–37', key: 'Chia hết cho 2, 5, 9 và 3', href: 'toan-tong-quan-on-thi.html#tab-traps' },
-          { num: 'Bài 10', name: 'Số nguyên tố', pages: 'tr. 38–42', key: 'Số nguyên tố, hợp số, phân tích thừa số', href: 'toan-tong-quan-on-thi.html#tab-sim' },
-          { num: 'Bài 11', name: 'Ước chung. Ước chung lớn nhất', pages: 'tr. 44–48', key: 'ƯCLN, rút gọn tối giản, chia nhóm đều', href: 'toan-tong-quan-on-thi.html#tab-sim' },
-          { num: 'Bài 12', name: 'Bội chung. Bội chung nhỏ nhất', pages: 'tr. 49–53', key: 'BCNN, quy đồng mẫu, chu kì gặp nhau', href: 'toan-tong-quan-on-thi.html#tab-sim' }
-        ]
-      },
-      {
-        id: 'ch3',
-        code: 'Chương III',
-        title: 'Số nguyên',
-        icon: '🌡️',
-        accentVar: 'var(--sub-sohoc)',
-        summary: 'Tập hợp ℤ, trục số âm–dương, cộng trừ nhân chia số nguyên, quy tắc dấu ngoặc và ước bội trong ℤ.',
-        hubAnchor: 'toan-tong-quan-on-thi.html#tab-sim',
-        hubLabel: 'Mở Lab Trục số',
-        lessons: [
-          { num: 'Bài 13', name: 'Tập hợp các số nguyên', pages: 'tr. 57–61', key: 'ℤ, số đối, so sánh trên trục số', href: 'toan-tong-quan-on-thi.html#tab-sim' },
-          { num: 'Bài 14', name: 'Phép cộng và phép trừ số nguyên', pages: 'tr. 62–66', key: 'Cùng dấu, khác dấu, a − b = a + (−b)', href: 'toan-tong-quan-on-thi.html#tab-sim' },
-          { num: 'Bài 15', name: 'Quy tắc dấu ngoặc', pages: 'tr. 67–68', key: 'Trước ngoặc dấu − phải đổi dấu tất cả', href: 'toan-tong-quan-on-thi.html#tab-traps' },
-          { num: 'Bài 16', name: 'Phép nhân số nguyên', pages: 'tr. 70–72', key: 'Cùng dấu (+), khác dấu (−)', href: 'toan-tong-quan-on-thi.html#tab-blitz' },
-          { num: 'Bài 17', name: 'Phép chia hết. Ước và bội số nguyên', pages: 'tr. 73–74', key: 'Ước nguyên gồm cả số âm lẫn dương', href: 'toan-tong-quan-on-thi.html#tab-essay' }
-        ]
-      },
-      {
-        id: 'ch4',
-        code: 'Chương IV',
-        title: 'Một số hình phẳng trong thực tiễn',
-        icon: '📐',
-        accentVar: 'var(--sub-hinhhoc)',
-        summary: 'Nhận biết đặc điểm cạnh, góc, đường chéo và công thức chu vi, diện tích 7 hình phẳng quen thuộc.',
-        hubAnchor: 'toan-tong-quan-on-thi.html#tab-traps',
-        hubLabel: 'Ôn Bảng Công thức',
-        lessons: [
-          { num: 'Bài 18', name: 'Hình tam giác đều. Hình vuông. Hình lục giác đều', pages: 'tr. 77–82', key: 'Cạnh bằng nhau, góc 60° / 90° / 120°', href: 'toan-tong-quan-on-thi.html#tab-traps' },
-          { num: 'Bài 19', name: 'HCN. Hình thoi. Hình bình hành. Hình thang cân', pages: 'tr. 83–89', key: 'Đường chéo vuông góc / bằng nhau', href: 'toan-tong-quan-on-thi.html#tab-traps' },
-          { num: 'Bài 20', name: 'Chu vi và diện tích của một số tứ giác đã học', pages: 'tr. 90–94', key: 'S thoi = ½·m·n, S thang = ½(a+b)h', href: 'toan-tong-quan-on-thi.html#tab-traps' }
-        ]
-      },
-      {
-        id: 'ch5',
-        code: 'Chương V',
-        title: 'Tính đối xứng của hình phẳng trong tự nhiên',
-        icon: '🦋',
-        accentVar: 'var(--sub-hinhhoc)',
-        summary: 'Phân biệt hình có trục đối xứng (gấp đôi trùng khít) và hình có tâm đối xứng (quay 180°).',
-        hubAnchor: 'toan-tong-quan-on-thi.html#tab-sim',
-        hubLabel: 'Mở Lab Đối xứng',
-        lessons: [
-          { num: 'Bài 21', name: 'Hình có trục đối xứng', pages: 'tr. 98–102', key: 'Gấp đôi trùng khít, số trục của 6 hình', href: 'toan-tong-quan-on-thi.html#tab-sim' },
-          { num: 'Bài 22', name: 'Hình có tâm đối xứng', pages: 'tr. 103–107', key: 'Quay 180° quanh tâm O trùng chính nó', href: 'toan-tong-quan-on-thi.html#tab-sim' }
-        ]
-      }
+    const CHAPTER_TILES_HK1 = [
+      { id: 'ch01', icon: '🔢', code: 'Chương I', title: 'Tập hợp số tự nhiên ℕ', meta: 'Bài 1–7 · Lab Tháp Lũy thừa & Bóc ngoặc', href: 'chuong-01-so-tu-nhien.html', accent: 'var(--sub-sohoc)' },
+      { id: 'ch02', icon: '🧩', code: 'Chương II', title: 'Tính chia hết & ƯCLN–BCNN', meta: 'Bài 8–12 · Lab Phân tích Thừa số NT', href: 'chuong-02-chia-het.html', accent: 'var(--sub-sohoc)' },
+      { id: 'ch03', icon: '🌡️', code: 'Chương III', title: 'Số nguyên ℤ & Dấu ngoặc', meta: 'Bài 13–17 · Lab Trục số nguyên ℤ', href: 'chuong-03-so-nguyen.html', accent: 'var(--sub-sohoc)' },
+      { id: 'ch04', icon: '📐', code: 'Chương IV', title: 'Hình phẳng trong thực tiễn', meta: 'Bài 18–20 · Lab Diện tích 7 hình phẳng', href: 'chuong-04-hinh-phang.html', accent: 'var(--sub-hinhhoc)' },
+      { id: 'ch05', icon: '🦋', code: 'Chương V', title: 'Tính đối xứng hình phẳng', meta: 'Bài 21–22 · Lab Gấp trục & Quay 180°', href: 'chuong-05-doi-xung.html', accent: 'var(--sub-hinhhoc)' }
     ];
 
-    const TAP2_CHAPTERS = [
-      {
-        id: 'ch6',
-        code: 'Chương VI',
-        title: 'Phân số',
-        icon: '🍕',
-        accentVar: 'var(--sub-tap2)',
-        summary: 'Mở rộng phân số có tử và mẫu nguyên, so sánh, hỗn số dương, 4 phép tính và 2 bài toán cơ bản.',
-        hubAnchor: 'toan-tong-quan-on-thi.html#tab-sim',
-        hubLabel: 'Mở Lab Phân số',
-        lessons: [
-          { num: 'Bài 23', name: 'Mở rộng khái niệm phân số. Phân số bằng nhau', pages: 'tr. 4–8', key: 'a/b = c/d ⇔ a·d = b·c (b, d ≠ 0)', href: 'toan-tong-quan-on-thi.html#tab-sim' },
-          { num: 'Bài 24', name: 'So sánh phân số. Hỗn số dương', pages: 'tr. 9–12', key: 'Đưa về mẫu dương rồi quy đồng BCNN', href: 'toan-tong-quan-on-thi.html#tab-sim' },
-          { num: 'Bài 25', name: 'Phép cộng và phép trừ phân số', pages: 'tr. 15–18', key: 'Quy đồng mẫu chung BCNN, số đối', href: 'toan-tong-quan-on-thi.html#tab-sim' },
-          { num: 'Bài 26', name: 'Phép nhân và phép chia phân số', pages: 'tr. 19–21', key: 'Chia là nhân với số nghịch đảo', href: 'toan-tong-quan-on-thi.html#tab-traps' },
-          { num: 'Bài 27', name: 'Hai bài toán về phân số', pages: 'tr. 22–24', key: 'Tìm m/n của a (×) · Biết m/n bằng b (:)', href: 'toan-tong-quan-on-thi.html#tab-essay' }
-        ]
-      },
-      {
-        id: 'ch7',
-        code: 'Chương VII',
-        title: 'Số thập phân',
-        icon: '💯',
-        accentVar: 'var(--sub-tap2)',
-        summary: 'Số thập phân âm–dương, tính toán nhanh, quy tắc làm tròn – ước lượng và tỉ số phần trăm.',
-        hubAnchor: 'toan-tong-quan-on-thi.html#tab-traps',
-        hubLabel: 'Ôn Làm tròn & %',
-        lessons: [
-          { num: 'Bài 28', name: 'Số thập phân', pages: 'tr. 28–30', key: 'Phân số thập phân, so sánh số âm', href: 'toan-tong-quan-on-thi.html#tab-traps' },
-          { num: 'Bài 29', name: 'Tính toán với số thập phân', pages: 'tr. 31–34', key: 'Cộng, trừ, nhân, chia & quy tắc dấu', href: 'toan-tong-quan-on-thi.html#tab-blitz' },
-          { num: 'Bài 30', name: 'Làm tròn và ước lượng', pages: 'tr. 35–37', key: 'Chữ số bỏ đi ≥ 5 thì cộng 1 vào hàng giữ', href: 'toan-tong-quan-on-thi.html#tab-traps' },
-          { num: 'Bài 31', name: 'Một số bài toán về tỉ số và tỉ số phần trăm', pages: 'tr. 38–40', key: '(a/b)·100%, bài toán giảm giá, lãi suất', href: 'toan-tong-quan-on-thi.html#tab-exam' }
-        ]
-      },
-      {
-        id: 'ch8',
-        code: 'Chương VIII',
-        title: 'Những hình hình học cơ bản',
-        icon: '📏',
-        accentVar: 'var(--sub-hinhhoc)',
-        summary: 'Điểm, đường thẳng, 3 điểm thẳng hàng, tia, đoạn thẳng, trung điểm và thước đo góc 180°.',
-        hubAnchor: 'toan-tong-quan-on-thi.html#tab-sim',
-        hubLabel: 'Mở Lab Thước đo góc',
-        lessons: [
-          { num: 'Bài 32', name: 'Điểm và đường thẳng', pages: 'tr. 43–47', key: 'Thuộc/không thuộc, cắt nhau & song song', href: 'toan-tong-quan-on-thi.html#tab-essay' },
-          { num: 'Bài 33', name: 'Điểm nằm giữa hai điểm. Tia', pages: 'tr. 48–50', key: 'Tia Ox, hai tia đối nhau & trùng nhau', href: 'toan-tong-quan-on-thi.html#tab-mindmap' },
-          { num: 'Bài 34', name: 'Đoạn thẳng. Độ dài đoạn thẳng', pages: 'tr. 51–54', key: 'M nằm giữa A, B ⇒ AM + MB = AB', href: 'toan-tong-quan-on-thi.html#tab-essay' },
-          { num: 'Bài 35', name: 'Trung điểm của đoạn thẳng', pages: 'tr. 55–56', key: 'Đủ 2 ý: nằm giữa & MA = MB = AB/2', href: 'toan-tong-quan-on-thi.html#tab-essay' },
-          { num: 'Bài 36', name: 'Góc', pages: 'tr. 58–60', key: 'Đỉnh O, hai cạnh Ox, Oy, điểm trong góc', href: 'toan-tong-quan-on-thi.html#tab-sim' },
-          { num: 'Bài 37', name: 'Số đo góc', pages: 'tr. 61–64', key: 'Nhọn (<90°), Vuông (90°), Tù, Bẹt (180°)', href: 'toan-tong-quan-on-thi.html#tab-sim' }
-        ]
-      },
-      {
-        id: 'ch9',
-        code: 'Chương IX',
-        title: 'Dữ liệu và xác suất thực nghiệm',
-        icon: '📊',
-        accentVar: 'var(--sub-nangcao)',
-        summary: 'Phân loại dữ liệu, bảng thống kê, biểu đồ tranh/cột/cột kép và công thức xác suất thực nghiệm.',
-        hubAnchor: 'toan-tong-quan-on-thi.html#tab-exam',
-        hubLabel: 'Luyện câu Xác suất',
-        lessons: [
-          { num: 'Bài 38', name: 'Dữ liệu và thu thập dữ liệu', pages: 'tr. 68–72', key: 'Số liệu / không là số liệu, tính hợp lí', href: 'toan-tong-quan-on-thi.html#tab-mindmap' },
-          { num: 'Bài 39', name: 'Bảng thống kê và biểu đồ tranh', pages: 'tr. 73–76', key: 'Đọc ký hiệu quy ước & nửa hình', href: 'toan-tong-quan-on-thi.html#tab-mindmap' },
-          { num: 'Bài 40', name: 'Biểu đồ cột', pages: 'tr. 77–81', key: 'Trục ngang – trục dọc, so sánh cột', href: 'toan-tong-quan-on-thi.html#tab-mindmap' },
-          { num: 'Bài 41', name: 'Biểu đồ cột kép', pages: 'tr. 82–86', key: 'So sánh 2 đối tượng song song', href: 'toan-tong-quan-on-thi.html#tab-mindmap' },
-          { num: 'Bài 42', name: 'Kết quả có thể và sự kiện', pages: 'tr. 89–93', key: 'Chắc chắn, có thể, không thể', href: 'toan-tong-quan-on-thi.html#tab-blitz' },
-          { num: 'Bài 43', name: 'Xác suất thực nghiệm', pages: 'tr. 94–96', key: 'P = Số lần xảy ra / Tổng số lần thử', href: 'toan-tong-quan-on-thi.html#tab-exam' }
-        ]
-      }
+    const CHAPTER_TILES_HK2 = [
+      { id: 'ch06', icon: '🍕', code: 'Chương VI', title: 'Phân số & Hỗn số dương', meta: 'Bài 23–27 · Lab Cắt chia & Quy đồng BCNN', href: 'chuong-06-phan-so.html', accent: 'var(--sub-tap2)' },
+      { id: 'ch07', icon: '💯', code: 'Chương VII', title: 'Số thập phân & Tỉ số %', meta: 'Bài 28–31 · Lab Làm tròn & Giảm giá %', href: 'chuong-07-so-thap-phan.html', accent: 'var(--sub-tap2)' },
+      { id: 'ch08', icon: '📏', code: 'Chương VIII', title: 'Những hình hình học cơ bản', meta: 'Bài 32–37 · Lab Thước góc 180° & Trung điểm', href: 'chuong-08-hinh-co-ban.html', accent: 'var(--sub-hinhhoc)' },
+      { id: 'ch09', icon: '📊', code: 'Chương IX', title: 'Dữ liệu & Xác suất thực nghiệm', meta: 'Bài 38–43 · Lab Tung xu, Xúc xắc & Biểu đồ', href: 'chuong-09-xac-suat.html', accent: 'var(--sub-nangcao)' }
     ];
 
-    const NANG_CAO_TOPICS = [
-      {
-        code: 'Chuyên đề 1 · Chương I',
-        badge: 'Điểm 9–10',
-        title: 'Luỹ thừa, Chữ số tận cùng & Số chính phương',
-        count: '129 bài trong kho NSHM',
-        method: 'Đặt lũy thừa chung aˣ(1 + a + a²), tìm chu kì tận cùng theo mod 10, và biến đổi số lặp 99…9 = 10ⁿ − 1.',
-        sample: 'VD: Tìm x biết 5ˣ + 5ˣ⁺¹ + 5ˣ⁺² = 31; tính tổng chữ số của 88…8 × 99…9.',
-        link: 'toan-tong-quan-on-thi.html#tab-essay'
-      },
-      {
-        code: 'Chuyên đề 2 · Chương II',
-        badge: 'Điểm 9–10',
-        title: 'ƯCLN, BCNN ngược & Hai số nguyên tố cùng nhau',
-        count: '100 bài trong kho NSHM',
-        method: 'Đặt d = ƯCLN(A, B), nhân hệ số để khử n; với bài chia có dư khác nhau, đưa về cùng số dư để dùng BCNN.',
-        sample: 'VD: Tìm n ∈ ℕ để 9n + 24 và 3n + 4 nguyên tố cùng nhau; chia 7, 8, 9 đều dư 1.',
-        link: 'toan-tong-quan-on-thi.html#tab-essay'
-      },
-      {
-        code: 'Chuyên đề 3 · Chương III',
-        badge: 'Điểm 10 phân loại',
-        title: 'Chia hết trong ℤ & Phương trình nghiệm nguyên tích',
-        count: '85 bài trong kho NSHM',
-        method: 'Tách tử thành bội mẫu + hằng số để lập bảng ước nguyên; ghép nhân tử đưa về (ax + b)(cy + d) = k.',
-        sample: 'VD: Tìm n ∈ ℤ để (3n + 5) ⋮ (n + 4); tìm x, y ∈ ℤ thỏa (x − 2)(y + 3) = 7.',
-        link: 'toan-tong-quan-on-thi.html#tab-essay'
-      },
-      {
-        code: 'Chuyên đề 4 · Chương IV–V',
-        badge: 'Vận dụng cao',
-        title: 'Cắt ghép hình phẳng, Lát gạch & Tỉ lệ diện tích',
-        count: '73 bài trong kho NSHM',
-        method: 'Đổi cùng đơn vị đo trước khi tính; tách hình chữ L hoặc lối đi bao quanh thành hiệu 2 hình chữ nhật.',
-        sample: 'VD: Mảnh đất 50m × 30m chừa lối đi rộng 2m xung quanh; tính diện tích phần trồng rau.',
-        link: 'toan-tong-quan-on-thi.html#tab-traps'
-      },
-      {
-        code: 'Chuyên đề 5 · Chương VI',
-        badge: 'Điểm 10 kinh điển',
-        title: 'Tổng phân số theo quy luật & Chứng minh bất đẳng thức',
-        count: '116 bài trong kho NSHM',
-        method: 'Dùng tách khử liên tiếp k / [n(n+k)] = 1/n − 1/(n+k) và kẹp 1/[k(k+1)] < 1/k² < 1/[(k−1)k].',
-        sample: 'VD: Tính A = 10/(5·7) + 10/(7·9) + … + 10/(101·103); chứng minh 2/5 < 1/2² + … + 1/9² < 8/9.',
-        link: 'toan-tong-quan-on-thi.html#tab-essay'
-      },
-      {
-        code: 'Chuyên đề 6 · Chương VI–VII',
-        badge: 'Thực tế & Phân loại',
-        title: 'Hai bài toán phân số ngược & Tỉ số phần trăm nhiều bước',
-        count: '65 bài trong kho NSHM',
-        method: 'Tính lùi từ phần còn lại ở ngày cuối cùng, quy mọi tỉ lệ (% và số thập phân) về cùng đơn vị tổng ban đầu.',
-        sample: 'VD: Ngày 1 bán 25% tấm vải + 15m, ngày 2 bán 1/3 phần còn lại thì dư 28m. Tính dài ban đầu.',
-        link: 'toan-tong-quan-on-thi.html#tab-essay'
-      },
-      {
-        code: 'Chuyên đề 7 · Chương VIII',
-        badge: 'Điểm 9–10 Hình học',
-        title: 'Đếm đường thẳng / giao điểm & Chứng minh trung điểm',
-        count: '86 bài trong kho NSHM',
-        method: 'Áp dụng n(n − 1)/2 (trừ phần thẳng hàng rồi +1); chứng minh trung điểm luôn kiểm tra đủ 2 điều kiện.',
-        sample: 'VD: Có 100 điểm trong đó đúng 4 điểm thẳng hàng, vẽ được bao nhiêu đường thẳng?',
-        link: 'toan-tong-quan-on-thi.html#tab-essay'
-      },
-      {
-        code: 'Chuyên đề 8 · Chương IX',
-        badge: 'Ứng dụng thực tiễn',
-        title: 'Phân tích biểu đồ cột kép & Xác suất thực nghiệm',
-        count: '78 bài trong kho NSHM',
-        method: 'Đọc kỹ đơn vị trục tung, tính tổng & tỉ số phần trăm chênh lệch giữa hai nhóm dữ liệu, xác suất P = k/n.',
-        sample: 'VD: So sánh tăng trưởng theo cột kép và tính xác suất thực nghiệm qua 20–50 lượt thí nghiệm.',
-        link: 'toan-tong-quan-on-thi.html#tab-exam'
-      }
-    ];
-
-    let activeArea = 'all';
-
-    function normSearch(str) {
-      return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
-    }
-
-    function setAreaFilter(area) {
-      activeArea = area;
-      document.querySelectorAll('[data-area-btn]').forEach(btn => {
-        const isCurrent = btn.getAttribute('data-area-btn') === area;
-        btn.classList.toggle('is-active', isCurrent);
-        btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
-      });
-      renderPortal();
-    }
-
-    function resetSearch() {
-      const inp = document.getElementById('searchInput');
-      if (inp) inp.value = '';
-      setAreaFilter('all');
-    }
-
-    function matchQuery(text, q) {
-      if (!q) return true;
-      return normSearch(text).includes(q);
-    }
-
-    function buildChapterCard(ch) {
-      const lessonItems = ch.lessons.map(ls => `
-        <li class="border-t khtn-divider first:border-t-0">
-          <a href="${ls.href}" class="toan-lesson-link">
-            <div class="min-w-0">
-              <div class="text-base font-bold leading-snug">
-                <span style="color: ${ch.accentVar};">${ls.num}.</span> ${ls.name}
-              </div>
-              <div class="text-sm khtn-muted mt-0.5">
-                ${ls.key} · SGK ${ls.pages}
-              </div>
-            </div>
-            <span class="shrink-0 text-sm font-bold self-center" style="color: ${ch.accentVar};" aria-hidden="true">→</span>
-          </a>
-        </li>
-      `).join('');
-
+    function buildTile(ch, api) {
+      const rec = api && api.getLessonStars ? api.getLessonStars(ch.id) : null;
+      const starText = rec && rec.stars > 0 ? ('⭐ ' + rec.stars + '/5') : 'Bắt đầu →';
       return `
-        <article id="${ch.id}" class="toan-chapter-card p-5 flex flex-col justify-between gap-4" style="--card-accent: ${ch.accentVar};">
-          <div class="space-y-3">
-            <div class="flex items-start gap-3">
-              <span class="text-2xl leading-none mt-0.5" aria-hidden="true">${ch.icon}</span>
-              <div>
-                <div class="text-sm font-bold khtn-muted">${ch.code} · ${ch.lessons.length} bài</div>
-                <h3 class="text-lg font-extrabold leading-snug">${ch.title}</h3>
-              </div>
+        <a href="${ch.href}" class="toan-ch-tile" style="--tile-accent: ${ch.accent};">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xl" aria-hidden="true">${ch.icon}</span>
+              <span class="text-sm font-extrabold" style="color: ${ch.accent};">${ch.code}</span>
             </div>
-            <p class="text-base khtn-muted">${ch.summary}</p>
-            <ul class="pt-1">${lessonItems}</ul>
+            <span class="text-sm font-extrabold khtn-nums" style="color: ${rec && rec.stars > 0 ? 'var(--sub-nangcao)' : ch.accent};">${starText}</span>
           </div>
-
-          <div class="pt-3 border-t khtn-divider flex items-center justify-between gap-2">
-            <span class="text-sm khtn-muted">Có sẵn trong Trung tâm Ôn thi</span>
-            <a href="${ch.hubAnchor}" class="khtn-cta-subtle min-h-[44px]">
-              <span>${ch.hubLabel}</span>
-              <span aria-hidden="true">▶</span>
-            </a>
+          <div>
+            <h3 class="text-base font-extrabold leading-snug">${ch.title}</h3>
+            <p class="text-sm khtn-muted mt-1">${ch.meta}</p>
           </div>
-        </article>
+        </a>
       `;
     }
 
-    function buildNangCaoCard(item) {
-      return `
-        <article class="toan-chapter-card p-5 flex flex-col justify-between gap-4" style="--card-accent: var(--sub-nangcao);">
-          <div class="space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-sm font-bold" style="color: var(--sub-nangcao);">
-              <span>${item.code}</span>
-              <span>⭐ ${item.badge}</span>
-            </div>
-            <h3 class="text-lg font-extrabold leading-snug">${item.title}</h3>
-            <p class="text-base">
-              <strong>Chìa khóa giải:</strong> <span class="khtn-muted">${item.method}</span>
-            </p>
-            <p class="text-base khtn-surface-soft p-3 khtn-muted">
-              ${item.sample}
-            </p>
-          </div>
-
-          <div class="pt-3 border-t khtn-divider flex items-center justify-between gap-2">
-            <span class="text-sm khtn-muted">📚 ${item.count}</span>
-            <a href="${item.link}" class="khtn-cta-subtle min-h-[44px]">
-              <span>Luyện dạng này</span>
-              <span aria-hidden="true">▶</span>
-            </a>
-          </div>
-        </article>
-      `;
-    }
-
-    function renderPortal() {
-      const inp = document.getElementById('searchInput');
-      const q = normSearch((inp ? inp.value : '').trim());
-
-      const filterChapters = (chapters) => chapters.map(ch => {
-        const chMatch = matchQuery(ch.code + ' ' + ch.title + ' ' + ch.summary, q);
-        if (chMatch) return ch;
-        const matchedLessons = ch.lessons.filter(ls => matchQuery(ls.num + ' ' + ls.name + ' ' + ls.key, q));
-        if (matchedLessons.length) return Object.assign({}, ch, { lessons: matchedLessons });
-        return null;
-      }).filter(Boolean);
-
-      const tap1List = (activeArea === 'all' || activeArea === 'tap1') ? filterChapters(TAP1_CHAPTERS) : [];
-      const tap2List = (activeArea === 'all' || activeArea === 'tap2') ? filterChapters(TAP2_CHAPTERS) : [];
-      const ncList = (activeArea === 'all' || activeArea === 'nangcao')
-        ? NANG_CAO_TOPICS.filter(t => matchQuery(t.code + ' ' + t.title + ' ' + t.method + ' ' + t.sample, q))
-        : [];
-
-      document.getElementById('khu-vuc-tap-1').classList.toggle('hidden', tap1List.length === 0);
-      document.getElementById('khu-vuc-tap-2').classList.toggle('hidden', tap2List.length === 0);
-      document.getElementById('khu-vuc-nang-cao').classList.toggle('hidden', ncList.length === 0);
-
-      document.getElementById('tap1Container').innerHTML = tap1List.map(buildChapterCard).join('');
-      document.getElementById('tap2Container').innerHTML = tap2List.map(buildChapterCard).join('');
-      document.getElementById('nangCaoContainer').innerHTML = ncList.map(buildNangCaoCard).join('');
-
-      const totalVisible = tap1List.length + tap2List.length + ncList.length;
-      document.getElementById('emptySearch').classList.toggle('hidden', totalVisible > 0);
-    }
-
-    function focusAnchorTarget(hash) {
-      const id = (hash || '').replace(/^#/, '').trim();
-      if (!id) return;
-      if (id === 'khu-vuc-nang-cao') {
-        setAreaFilter('nangcao');
-      } else if (/^ch[1-5]$/.test(id)) {
-        if (activeArea !== 'all' && activeArea !== 'tap1') setAreaFilter('all');
-      } else if (/^ch[6-9]$/.test(id)) {
-        if (activeArea !== 'all' && activeArea !== 'tap2') setAreaFilter('all');
-      }
-      document.querySelectorAll('.toan-chapter-card.is-focused').forEach(el => el.classList.remove('is-focused'));
-      const target = document.getElementById(id);
-      if (target) {
-        if (target.classList.contains('toan-chapter-card')) {
-          target.classList.add('is-focused');
-        }
-        setTimeout(() => {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 60);
-      }
-    }
-
-    function jumpToChapter(chId) {
-      if (window.SubjectAtlas && window.SubjectAtlas.setRoute) {
-        window.SubjectAtlas.setRoute('#' + chId, { scrollTop: false });
-      }
-      focusAnchorTarget('#' + chId);
-    }
-
-    function jumpToArea(area) {
-      setAreaFilter(area);
-      const sec = document.getElementById(area === 'nangcao' ? 'khu-vuc-nang-cao' : area === 'tap2' ? 'khu-vuc-tap-2' : 'khu-vuc-tap-1');
-      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    window.onAtlasRoute = function (hash) {
-      focusAnchorTarget(hash);
-    };
-
-    function renderLiveProgress() {
+    function renderHome() {
       const api = window.SubjectProgress;
+      document.getElementById('hk1Grid').innerHTML = CHAPTER_TILES_HK1.map(c => buildTile(c, api)).join('');
+      document.getElementById('hk2Grid').innerHTML = CHAPTER_TILES_HK2.map(c => buildTile(c, api)).join('');
+
       if (!api) return;
       const sum = api.getSummary();
-      const prinEl = document.getElementById('statPrinciples');
-      const visEl = document.getElementById('statVisited');
-      const examEl = document.getElementById('statExam');
-      const blitzEl = document.getElementById('statBlitz');
-
-      if (prinEl) prinEl.textContent = Math.min(4, sum.hk1Principles) + ' / 4';
-      if (visEl) visEl.textContent = Math.min(15, sum.visitedCount) + ' / 15';
+      document.getElementById('statStars').textContent = Math.min(45, sum.totalStars) + ' / 45 ⭐';
+      document.getElementById('statPrinciples').textContent = Math.min(13, sum.hk1Principles) + ' / 13';
 
       const bestExam = api.getBestScore('tong-quan');
-      if (examEl) {
-        examEl.textContent = bestExam ? (bestExam.best + ' / 10 đ') : 'Chưa thi';
-      }
+      document.getElementById('statExam').textContent = bestExam ? (bestExam.best + ' / 10 đ') : 'Chưa thi';
 
       let blitzBest = 0;
       try { blitzBest = parseInt(localStorage.getItem('toan6_blitz_best') || '0', 10) || 0; } catch (e) {}
-      if (blitzEl) {
-        blitzEl.textContent = blitzBest > 0 ? (blitzBest + ' điểm') : 'Chưa đấu';
-      }
+      document.getElementById('statBlitz').textContent = blitzBest > 0 ? (blitzBest + ' điểm') : 'Chưa đấu';
 
       const last = api.getLastVisited ? api.getLastVisited() : null;
       const resumeCard = document.getElementById('resumeCard');
       if (last && last.href && last.href !== 'index.html' && resumeCard) {
         document.getElementById('resumePath').textContent = last.path ? ('Đang học dở · ' + last.path) : 'Đang học dở';
-        document.getElementById('resumeTitle').textContent = last.title || 'Tiếp tục ôn tập Toán 6';
+        document.getElementById('resumeTitle').textContent = last.title || 'Tiếp tục bài đang dở';
         document.getElementById('resumeHref').setAttribute('href', last.href);
         resumeCard.classList.remove('hidden');
       }
     }
 
-    document.addEventListener('DOMContentLoaded', function () {
-      renderPortal();
-      renderLiveProgress();
-      if (window.location.hash) {
-        focusAnchorTarget(window.location.hash);
-      }
-    });
+    document.addEventListener('DOMContentLoaded', renderHome);
   </script>
 </body>
 </html>

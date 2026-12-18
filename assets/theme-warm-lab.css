@@ -2037,6 +2037,123 @@ html.dark .khtn-mindmap-stage svg .mm-node-group:hover {
   padding: 0.08em 0.2em 0;
 }
 
+/* Shared Quiz, Table & Preset Buttons across all 9 Chapter pages */
+.toan-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.toan-table th,
+.toan-table td {
+  border: 1px solid var(--border);
+  padding: 0.75rem 0.875rem;
+  text-align: left;
+  vertical-align: top;
+}
+.toan-table thead th {
+  background-color: var(--surface-soft);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.toan-preset-btn {
+  min-height: 44px;
+  padding: 0.375rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+}
+.toan-preset-btn:hover {
+  border-color: var(--page-accent);
+  background-color: var(--page-accent-soft);
+}
+.toan-preset-btn.is-active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+html.dark .toan-preset-btn.is-active {
+  color: #0E151E;
+}
+
+.toan-exam-opt {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+.toan-exam-opt:hover:not(:disabled) {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+.toan-exam-opt.is-chosen {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  font-weight: 700;
+}
+.toan-exam-opt.is-ok {
+  border-color: #15803D;
+  background-color: #F0FDF4;
+  color: #14532D;
+  font-weight: 700;
+}
+html.dark .toan-exam-opt.is-ok {
+  border-color: #4ADE80;
+  background-color: rgba(21, 128, 61, 0.24);
+  color: #DCFCE7;
+}
+.toan-exam-opt.is-err {
+  border-color: #BE123C;
+  background-color: #FFF1F2;
+  color: #881337;
+  text-decoration: line-through;
+}
+html.dark .toan-exam-opt.is-err {
+  border-color: #FB7185;
+  background-color: rgba(190, 18, 60, 0.24);
+  color: #FFE4E6;
+}
+
+.toan-ch-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.625rem;
+  padding: 1rem 1.125rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--tile-accent, var(--accent));
+  background-color: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+.toan-ch-tile:hover {
+  border-color: var(--tile-accent, var(--accent));
+  background-color: var(--surface-soft);
+  transform: translateY(-2px);
+}
+
+.svg-ink { fill: var(--ink); }
+.svg-muted { fill: var(--muted); }
+.svg-surface { fill: var(--surface); }
+.svg-border { stroke: var(--border); }
+
 /* ==========================================================================
  * 9. Tôn trọng tùy chọn giảm chuyển động của hệ điều hành
  * ========================================================================== */

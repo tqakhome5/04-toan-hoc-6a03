@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="toan_6_theme" />
+  <title>Chương IV: Một số hình phẳng trong thực tiễn — Toán học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } } };
+  </script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+</head>
+<body id="top" class="khtn-page antialiased" data-subject="hinh-hoc">
+  <header class="khtn-header">
+    <div class="max-w-6xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html" class="khtn-back-link"><span>←</span><span>Bản đồ Toán 6</span></a>
+      <div class="khtn-header-actions">
+        <span id="chStarStatus" class="hidden sm:inline text-sm font-extrabold khtn-nums mr-1" style="color: var(--sub-nangcao);"></span>
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn"><span>🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-pressed="false"><span id="themeIcon">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6 flex-1">
+    <div class="space-y-1">
+      <h1 class="text-2xl sm:text-3xl font-extrabold">📐 Chương IV · Một số hình phẳng trong thực tiễn (Bài 18–20)</h1>
+      <p class="text-base khtn-muted">Học kì I · SGK Toán 6 Tập 1 — Nguyên lý gốc về 7 hình phẳng quen thuộc, Chu vi và Diện tích tứ giác.</p>
+    </div>
+
+    <section id="panel-ly-thuyet" class="space-y-6"><div id="chTheoryMount" class="space-y-6"></div></section>
+
+    <section id="panel-lab" class="hidden space-y-5">
+      <article class="khtn-surface p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold">🧪 Lab Chương IV · Kéo kích thước &amp; Tính Diện tích Tứ giác trực quan</h2>
+            <p class="text-base khtn-muted">Chọn hình rồi kéo thanh trượt cạnh, chiều cao hoặc 2 đường chéo để thấy hình SVG co giãn và công thức tự tính ngay!</p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="geoShapeBtns">
+            <button type="button" data-gshape="thoi" onclick="selectGeoShape('thoi')" class="toan-preset-btn is-active">Hình thoi</button>
+            <button type="button" data-gshape="hbh" onclick="selectGeoShape('hbh')" class="toan-preset-btn">Hình bình hành</button>
+            <button type="button" data-gshape="thang" onclick="selectGeoShape('thang')" class="toan-preset-btn">Hình thang cân</button>
+            <button type="button" data-gshape="hcn" onclick="selectGeoShape('hcn')" class="toan-preset-btn">Hình chữ nhật</button>
+          </div>
+        </div>
+
+        <div class="khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <svg id="geoSvg" viewBox="0 0 540 280" class="w-full h-auto" role="img" aria-label="Mô phỏng co giãn và tính diện tích tứ giác"></svg>
+          </div>
+          <div class="khtn-lab-controls">
+            <div class="khtn-surface-soft p-4 space-y-3">
+              <label class="block text-sm font-bold">
+                <span class="flex justify-between mb-1"><span id="geoL1">Đường chéo m (cm):</span><span id="geoV1" class="text-base font-extrabold khtn-nums" style="color: var(--sub-hinhhoc);">12</span></span>
+                <input id="geoS1" type="range" min="4" max="20" value="12" oninput="updateGeoLab()" class="w-full accent-violet-600" />
+              </label>
+              <label class="block text-sm font-bold">
+                <span class="flex justify-between mb-1"><span id="geoL2">Đường chéo n (cm):</span><span id="geoV2" class="text-base font-extrabold khtn-nums" style="color: var(--sub-sohoc);">8</span></span>
+                <input id="geoS2" type="range" min="4" max="16" value="8" oninput="updateGeoLab()" class="w-full accent-blue-600" />
+              </label>
+              <label id="geoWrap3" class="hidden block text-sm font-bold">
+                <span class="flex justify-between mb-1"><span id="geoL3">Đáy nhỏ a (cm):</span><span id="geoV3" class="text-base font-extrabold khtn-nums" style="color: var(--sub-tap2);">6</span></span>
+                <input id="geoS3" type="range" min="3" max="14" value="6" oninput="updateGeoLab()" class="w-full accent-emerald-600" />
+              </label>
+            </div>
+            <div id="geoReadout" class="khtn-lab-readout space-y-1.5"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-6"><div id="chEssayMount" class="space-y-6"></div></section>
+    <section id="panel-quiz" class="hidden space-y-5"><div id="chQuizMount" class="space-y-5"></div></section>
+  </main>
+
+  <footer class="border-t khtn-divider mt-8" style="background-color: var(--surface);">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2 text-sm khtn-muted">
+      <a href="chuong-03-so-nguyen.html" class="font-bold hover:underline">← Chương III: Số nguyên ℤ</a>
+      <a href="chuong-05-doi-xung.html" class="font-bold hover:underline" style="color: var(--accent);">Sang Chương V: Tính đối xứng →</a>
+    </div>
+  </footer>
+
+  <script>
+    let gShape = 'thoi';
+    function selectGeoShape(s) {
+      gShape = s;
+      document.querySelectorAll('#geoShapeBtns [data-gshape]').forEach(b => b.classList.toggle('is-active', b.getAttribute('data-gshape') === s));
+      const wrap3 = document.getElementById('geoWrap3');
+      if (s === 'thoi') {
+        document.getElementById('geoL1').textContent = 'Đường chéo ngang m (cm):';
+        document.getElementById('geoL2').textContent = 'Đường chéo đứng n (cm):';
+        wrap3.classList.add('hidden');
+      } else if (s === 'hbh') {
+        document.getElementById('geoL1').textContent = 'Độ dài đáy a (cm):';
+        document.getElementById('geoL2').textContent = 'Chiều cao h (cm):';
+        wrap3.classList.add('hidden');
+      } else if (s === 'thang') {
+        document.getElementById('geoL1').textContent = 'Đáy lớn b (cm):';
+        document.getElementById('geoL2').textContent = 'Chiều cao h (cm):';
+        document.getElementById('geoL3').textContent = 'Đáy nhỏ a (cm):';
+        wrap3.classList.remove('hidden');
+      } else {
+        document.getElementById('geoL1').textContent = 'Chiều dài a (cm):';
+        document.getElementById('geoL2').textContent = 'Chiều rộng b (cm):';
+        wrap3.classList.add('hidden');
+      }
+      updateGeoLab();
+    }
+
+    function updateGeoLab() {
+      const v1 = parseInt(document.getElementById('geoS1').value, 10);
+      const v2 = parseInt(document.getElementById('geoS2').value, 10);
+      const v3 = parseInt(document.getElementById('geoS3').value, 10);
+      document.getElementById('geoV1').textContent = v1;
+      document.getElementById('geoV2').textContent = v2;
+      document.getElementById('geoV3').textContent = v3;
+
+      const cx = 270, cy = 140, scale = 12;
+      let svg = '', readout = '';
+      if (gShape === 'thoi') {
+        const hw = (v1 * scale) / 2, hh = (v2 * scale) / 2;
+        const area = (v1 * v2) / 2;
+        svg = `
+          <polygon points="${cx},${cy - hh} ${cx + hw},${cy} ${cx},${cy + hh} ${cx - hw},${cy}" fill="var(--sub-hinhhoc)" fill-opacity="0.2" stroke="var(--sub-hinhhoc)" stroke-width="3" />
+          <line x1="${cx - hw}" y1="${cy}" x2="${cx + hw}" y2="${cy}" stroke="var(--active-beacon)" stroke-width="2.2" stroke-dasharray="6,4" />
+          <line x1="${cx}" y1="${cy - hh}" x2="${cx}" y2="${cy + hh}" stroke="var(--sub-sohoc)" stroke-width="2.2" stroke-dasharray="6,4" />
+          <rect x="${cx}" y="${cy - 12}" width="12" height="12" fill="none" stroke="var(--ink)" stroke-width="1.5" />
+          <text x="${cx + hw / 2}" y="${cy - 8}" text-anchor="middle" fill="var(--active-beacon)" font-size="13.5" font-weight="800">m = ${v1} cm</text>
+          <text x="${cx + 12}" y="${cy - hh / 2}" fill="var(--sub-sohoc)" font-size="13.5" font-weight="800">n = ${v2} cm</text>
+        `;
+        readout = `<div><strong>Công thức Hình thoi:</strong> S = ½ · m · n (hai đường chéo vuông góc nhau)</div>
+                   <div><strong>Tính ngay:</strong> S = ½ · ${v1} · ${v2} = <strong style="color: var(--active-beacon);">${area} cm²</strong></div>`;
+      } else if (gShape === 'hbh') {
+        const w = v1 * scale, h = v2 * scale, skew = 48;
+        const x0 = cx - w / 2 - skew / 2, y0 = cy - h / 2;
+        const area = v1 * v2;
+        svg = `
+          <polygon points="${x0 + skew},${y0} ${x0 + skew + w},${y0} ${x0 + w},${y0 + h} ${x0},${y0 + h}" fill="var(--sub-hinhhoc)" fill-opacity="0.2" stroke="var(--sub-hinhhoc)" stroke-width="3" />
+          <line x1="${x0 + skew}" y1="${y0}" x2="${x0 + skew}" y2="${y0 + h}" stroke="var(--active-beacon)" stroke-width="2.4" stroke-dasharray="6,4" />
+          <rect x="${x0 + skew}" y="${y0 + h - 12}" width="12" height="12" fill="none" stroke="var(--active-beacon)" stroke-width="1.6" />
+          <text x="${x0 + w / 2}" y="${y0 + h + 22}" text-anchor="middle" class="svg-ink" font-size="13.5" font-weight="800">Đáy a = ${v1} cm</text>
+          <text x="${x0 + skew + 12}" y="${cy}" fill="var(--active-beacon)" font-size="13.5" font-weight="800">h = ${v2} cm</text>
+        `;
+        readout = `<div><strong>Công thức Hình bình hành:</strong> S = a · h (đáy × chiều cao, KHÔNG nhân với cạnh bên xiên!)</div>
+                   <div><strong>Tính ngay:</strong> S = ${v1} · ${v2} = <strong style="color: var(--active-beacon);">${area} cm²</strong></div>`;
+      } else if (gShape === 'thang') {
+        const wb = v1 * scale, wa = Math.min(v3, v1) * scale, h = v2 * scale;
+        const topY = cy - h / 2, botY = cy + h / 2;
+        const area = ((v1 + Math.min(v3, v1)) * v2) / 2;
+        svg = `
+          <polygon points="${cx - wa / 2},${topY} ${cx + wa / 2},${topY} ${cx + wb / 2},${botY} ${cx - wb / 2},${botY}" fill="var(--sub-hinhhoc)" fill-opacity="0.2" stroke="var(--sub-hinhhoc)" stroke-width="3" />
+          <line x1="${cx - wa / 2}" y1="${topY}" x2="${cx - wa / 2}" y2="${botY}" stroke="var(--active-beacon)" stroke-width="2.4" stroke-dasharray="6,4" />
+          <text x="${cx}" y="${topY - 10}" text-anchor="middle" fill="var(--sub-tap2)" font-size="13.5" font-weight="800">Đáy nhỏ a = ${Math.min(v3, v1)} cm</text>
+          <text x="${cx}" y="${botY + 22}" text-anchor="middle" class="svg-ink" font-size="13.5" font-weight="800">Đáy lớn b = ${v1} cm</text>
+          <text x="${cx - wa / 2 + 12}" y="${cy}" fill="var(--active-beacon)" font-size="13.5" font-weight="800">h = ${v2} cm</text>
+        `;
+        readout = `<div><strong>Công thức Hình thang cân:</strong> S = ½ · (a + b) · h</div>
+                   <div><strong>Tính ngay:</strong> S = ½ · (${Math.min(v3, v1)} + ${v1}) · ${v2} = <strong style="color: var(--active-beacon);">${area} cm²</strong></div>`;
+      } else {
+        const w = v1 * scale, h = v2 * scale;
+        const x0 = cx - w / 2, y0 = cy - h / 2;
+        svg = `
+          <rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="var(--sub-sohoc)" fill-opacity="0.2" stroke="var(--sub-sohoc)" stroke-width="3" />
+          <text x="${cx}" y="${y0 + h + 22}" text-anchor="middle" class="svg-ink" font-size="13.5" font-weight="800">Dài a = ${v1} cm</text>
+          <text x="${x0 + w + 12}" y="${cy + 5}" fill="var(--sub-sohoc)" font-size="13.5" font-weight="800">Rộng b = ${v2} cm</text>
+        `;
+        readout = `<div><strong>Hình chữ nhật:</strong> Chu vi C = 2(a + b) = <strong>${2 * (v1 + v2)} cm</strong></div>
+                   <div><strong>Diện tích:</strong> S = a · b = ${v1} · ${v2} = <strong style="color: var(--active-beacon);">${v1 * v2} cm²</strong></div>`;
+      }
+      document.getElementById('geoSvg').innerHTML = svg;
+      document.getElementById('geoReadout').innerHTML = readout;
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      window.ChapterEngine.init({
+        id: 'ch04',
+        code: 'Chương IV',
+        title: 'Một số hình phẳng trong thực tiễn',
+        principleTitle: 'Đổi cùng đơn vị đo — Tách hình lạ thành hình quen',
+        principle: 'Mọi bài toán chu vi và diện tích thực tế đều quy về 4 công thức lõi (HCN, Hình bình hành, Hình thoi, Hình thang cân). Luôn <strong>đổi về cùng 1 đơn vị đo</strong> trước khi bấm phép tính!',
+        ttsSummary: 'Chương 4: Một số hình phẳng trong thực tiễn. Hãy nhớ 4 công thức diện tích lõi: Hình chữ nhật dài nhân rộng, hình bình hành đáy nhân chiều cao, hình thoi bằng nửa tích hai đường chéo, và hình thang bằng nửa tổng hai đáy nhân chiều cao. Khi giải toán thực tế luôn đổi cùng đơn vị đo trước.',
+        lessons: [
+          { num: 'Bài 18', name: 'Tam giác đều. Hình vuông. Lục giác đều', pages: 'tr. 77–82', core: 'Các cạnh bằng nhau và các góc bằng nhau: Tam giác đều góc <strong>60°</strong>; Hình vuông góc <strong>90°</strong>; Lục giác đều gồm 6 tam giác đều ghép lại, mỗi góc <strong>120°</strong>.', example: 'Hình vuông cạnh 5 cm có chu vi 20 cm, diện tích 25 cm².' },
+          { num: 'Bài 19', name: 'HCN. Hình thoi. Bình hành. Thang cân', pages: 'tr. 83–89', core: '<strong>HCN &amp; Thang cân:</strong> 2 đường chéo bằng nhau. <strong>Hình thoi:</strong> 4 cạnh bằng nhau, 2 đường chéo vuông góc nhau tại trung điểm mỗi đường. <strong>Hình bình hành:</strong> các cạnh đối song song và bằng nhau.', example: 'Hình bình hành có hai đường chéo cắt nhau tại trung điểm mỗi đường.' },
+          { num: 'Bài 20', name: 'Chu vi và diện tích của một số tứ giác', pages: 'tr. 90–94', core: 'S HCN = a·b · S HBH = a·h · <strong>S thoi = ½·m·n</strong> · <strong>S thang = ½·(a + b)·h</strong>. Chu vi bằng tổng độ dài tất cả các cạnh bao quanh.', example: 'Hình thoi 2 đường chéo 12 cm và 8 cm ⇒ S = ½·12·8 = 48 cm².' }
+        ],
+        formulaTable: [
+          ['Hình chữ nhật (a, b)', 'C = 2(a + b) · S = a · b', '2 đường chéo bằng nhau'],
+          ['Hình bình hành (đáy a, cao h)', 'C = 2(a + b) · S = a · h', 'Nhân với chiều cao h, KHÔNG nhân cạnh bên!'],
+          ['Hình thoi (cạnh a, chéo m, n)', 'C = 4a · S = ½ · m · n', '2 đường chéo vuông góc nhau'],
+          ['Hình thang cân (đáy a, b, cao h)', 'S = ½ · (a + b) · h', '2 cạnh bên bằng nhau, 2 đường chéo bằng nhau']
+        ],
+        traps: [
+          { title: 'Bẫy 1: Quên chia 2 ở diện tích Hình thoi & Hình thang', wrong: 'Tính S hình thoi = m · n = 12 · 8 = 96 cm².', right: 'Phải nhân ½: S hình thoi = ½ · m · n = 48 cm²; S hình thang = ½ · (a + b) · h.' },
+          { title: 'Bẫy 2: Không đổi cùng đơn vị đo (m, dm, cm)', wrong: 'Nhân trực tiếp đáy 2 m với chiều cao 50 cm ra 100.', right: 'Đổi 2 m = 200 cm (hoặc 50 cm = 0,5 m) trước rồi mới tính diện tích!' }
+        ],
+        essays: [
+          {
+            id: 'c4-e1', level: 'basic', badge: 'SGK & NSHM Bài 5 · 8,5 điểm',
+            title: 'Một khu vườn hình chữ nhật dài 30 m, rộng 20 m. Ở giữa khu vườn xây một bồn hoa hình thoi có hai đường chéo là 7 m và 4 m. Tính diện tích phần còn lại của khu vườn.',
+            hint: 'Diện tích phần còn lại = Diện tích khu vườn HCN − Diện tích bồn hoa hình thoi.',
+            steps: [
+              '<strong>Bước 1 (Diện tích cả khu vườn):</strong> S vườn = 30 · 20 = 600 (m²).',
+              '<strong>Bước 2 (Diện tích bồn hoa hình thoi):</strong> S bồn hoa = ½ · 7 · 4 = 14 (m²).',
+              '<strong>Bước 3 (Phần còn lại):</strong> S còn lại = 600 − 14 = <strong>586 (m²)</strong> ✓.'
+            ]
+          },
+          {
+            id: 'c4-e2', level: 'adv', badge: '🚀 Nâng cao 9–10đ (NSHM Bài 4)',
+            title: 'Một mảnh vườn HCN dài 9 m, rộng 7 m chia thành 4 góc gồm hai hình vuông cạnh 3 m, hai hình chữ nhật 5 m × 3 m và phần còn lại ở giữa là lối đi hình chữ thập. Tính diện tích phần lối đi.',
+            hint: 'Lấy tổng diện tích mảnh vườn trừ đi tổng diện tích 4 khu đất ở 4 góc!',
+            steps: [
+              '<strong>Bước 1 (Diện tích mảnh vườn):</strong> S vườn = 9 · 7 = 63 (m²).',
+              '<strong>Bước 2 (Tổng diện tích 2 hình vuông):</strong> 2 · (3 · 3) = 18 (m²).',
+              '<strong>Bước 3 (Tổng diện tích 2 hình chữ nhật):</strong> 2 · (5 · 3) = 30 (m²).',
+              '<strong>Bước 4 (Diện tích lối đi):</strong> S lối đi = 63 − (18 + 30) = <strong>15 (m²)</strong> ✓.'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Hình lục giác đều', q: 'Mỗi góc của hình lục giác đều có số đo bằng:', opts: ['60°', '90°', '120°', '180°'], ans: 2, exp: 'Lục giác đều ghép từ 6 tam giác đều nên mỗi góc = 60° + 60° = 120°.' },
+          { tag: 'Hình thoi', q: 'Diện tích hình thoi có hai đường chéo 14 cm và 10 cm là:', opts: ['140 cm²', '70 cm²', '48 cm²', '24 cm²'], ans: 1, exp: 'S = ½ · 14 · 10 = 70 cm².' },
+          { tag: 'Hình bình hành', q: 'Hình bình hành có đáy 12 cm, cạnh bên 8 cm và chiều cao ứng với đáy là 5 cm. Diện tích hình bình hành là:', opts: ['96 cm²', '60 cm²', '40 cm²', '30 cm²'], ans: 1, exp: 'Diện tích = đáy × chiều cao = 12 · 5 = 60 cm² (cạnh bên 8 cm là dữ kiện nhiễu!).' },
+          { tag: 'Hình thang cân', q: 'Hình thang cân có hai đáy 8 m, 12 m và chiều cao 5 m. Diện tích hình thang là:', opts: ['100 m²', '50 m²', '40 m²', '60 m²'], ans: 1, exp: 'S = ½ · (8 + 12) · 5 = 50 m².' },
+          { tag: 'Đổi đơn vị thực tế', q: 'Một sân HCN dài 6 m, rộng 4 m cần lát gạch hình vuông cạnh 50 cm. Cần bao nhiêu viên gạch?', opts: ['48 viên', '96 viên', '120 viên', '240 viên'], ans: 1, exp: 'S sân = 24 m² = 240 000 cm²; 1 viên gạch = 50·50 = 2 500 cm² ⇒ 240 000 : 2 500 = 96 viên.' }
+        ],
+        onLabInit: function () { updateGeoLab(); if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-ch04', true); }
+      });
+    });
+  </script>
+</body>
+</html>

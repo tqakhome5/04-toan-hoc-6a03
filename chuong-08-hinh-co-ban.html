@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="toan_6_theme" />
+  <title>Chương VIII: Những hình hình học cơ bản — Toán học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } } };
+  </script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+</head>
+<body id="top" class="khtn-page antialiased" data-subject="hinh-hoc">
+  <header class="khtn-header">
+    <div class="max-w-6xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html" class="khtn-back-link"><span>←</span><span>Bản đồ Toán 6</span></a>
+      <div class="khtn-header-actions">
+        <span id="chStarStatus" class="hidden sm:inline text-sm font-extrabold khtn-nums mr-1" style="color: var(--sub-nangcao);"></span>
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn"><span>🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-pressed="false"><span id="themeIcon">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6 flex-1">
+    <div class="space-y-1">
+      <h1 class="text-2xl sm:text-3xl font-extrabold">📏 Chương VIII · Những hình hình học cơ bản (Bài 32–37)</h1>
+      <p class="text-base khtn-muted">Học kì II · SGK Toán 6 Tập 2 — Nguyên lý gốc về Điểm, Đường thẳng, Tia, Đoạn thẳng, Trung điểm và Số đo góc.</p>
+    </div>
+
+    <section id="panel-ly-thuyet" class="space-y-6"><div id="chTheoryMount" class="space-y-6"></div></section>
+
+    <section id="panel-lab" class="hidden space-y-5">
+      <article class="khtn-surface p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold">🧪 Lab Chương VIII · Thước đo góc 180° &amp; Kiểm chứng Trung điểm đoạn thẳng</h2>
+            <p class="text-base khtn-muted">Kéo tia Oy để xem 4 loại góc, hoặc kéo điểm M dọc đoạn thẳng AB = 10 cm để kiểm tra 2 điều kiện Trung điểm!</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="setAnglePreset(45)" class="toan-preset-btn">45° (Nhọn)</button>
+            <button type="button" onclick="setAnglePreset(90)" class="toan-preset-btn">90° (Vuông)</button>
+            <button type="button" onclick="setAnglePreset(135)" class="toan-preset-btn">135° (Tù)</button>
+            <button type="button" onclick="setAnglePreset(180)" class="toan-preset-btn">180° (Bẹt)</button>
+          </div>
+        </div>
+
+        <div class="khtn-lab-split">
+          <div class="khtn-lab-stage space-y-3">
+            <svg id="angleSvg" viewBox="0 0 380 218" class="w-full max-w-[400px] h-auto" role="img" aria-label="Thước đo góc 180 độ tương tác"></svg>
+            <svg id="midSvg" viewBox="0 0 420 90" class="w-full max-w-[420px] h-auto" role="img" aria-label="Kiểm chứng điểm M nằm giữa và trung điểm đoạn AB"></svg>
+          </div>
+          <div class="khtn-lab-controls">
+            <div class="khtn-surface-soft p-4 space-y-3">
+              <label class="block text-sm font-bold">
+                <span class="flex justify-between mb-1"><span>Số đo góc xOy:</span><span id="angleVal" class="text-base font-extrabold khtn-nums" style="color: var(--sub-hinhhoc);">60°</span></span>
+                <input id="angleSlider" type="range" min="10" max="180" step="5" value="60" oninput="updateAngleSim()" class="w-full accent-violet-600" />
+              </label>
+              <label class="block text-sm font-bold">
+                <span class="flex justify-between mb-1"><span>Vị trí điểm M trên AB (10 cm):</span><span id="midVal" class="text-base font-extrabold khtn-nums" style="color: var(--sub-tap2);">AM = 5 cm</span></span>
+                <input id="midSlider" type="range" min="1" max="9" value="5" oninput="updateMidSim()" class="w-full accent-emerald-600" />
+              </label>
+            </div>
+            <div id="angleExplain" class="khtn-lab-readout"></div>
+            <div id="midExplain" class="khtn-lab-readout"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-6"><div id="chEssayMount" class="space-y-6"></div></section>
+    <section id="panel-quiz" class="hidden space-y-5"><div id="chQuizMount" class="space-y-5"></div></section>
+  </main>
+
+  <footer class="border-t khtn-divider mt-8" style="background-color: var(--surface);">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2 text-sm khtn-muted">
+      <a href="chuong-07-so-thap-phan.html" class="font-bold hover:underline">← Chương VII: Số thập phân</a>
+      <a href="chuong-09-xac-suat.html" class="font-bold hover:underline" style="color: var(--accent);">Sang Chương IX: Dữ liệu &amp; Xác suất →</a>
+    </div>
+  </footer>
+
+  <script>
+    function setAnglePreset(deg) {
+      document.getElementById('angleSlider').value = deg;
+      updateAngleSim();
+    }
+    function updateAngleSim() {
+      const deg = parseInt(document.getElementById('angleSlider').value, 10);
+      document.getElementById('angleVal').textContent = deg + '°';
+      const cx = 190, cy = 184, r = 132, rad = (deg * Math.PI) / 180;
+      const x2 = cx + r * Math.cos(rad), y2 = cy - r * Math.sin(rad);
+      let typeName, color, desc;
+      if (deg < 90) { typeName = 'Góc nhọn (0° < α < 90°)'; color = '#1D4ED8'; desc = 'Nhỏ hơn góc vuông — giống mũi kéo đang hé mở.'; }
+      else if (deg === 90) { typeName = 'Góc vuông (α = 90°)'; color = '#047857'; desc = 'Đúng bằng góc ê-ke — góc quyển vở, kim đồng hồ lúc 3 giờ.'; }
+      else if (deg < 180) { typeName = 'Góc tù (90° < α < 180°)'; color = '#B45309'; desc = 'Lớn hơn góc vuông nhưng nhỏ hơn góc bẹt.'; }
+      else { typeName = 'Góc bẹt (α = 180°)'; color = '#C83E2B'; desc = 'Hai cạnh Ox, Oy là hai tia đối nhau tạo thành 1 đường thẳng.'; }
+
+      let ticks = '';
+      for (let d = 0; d <= 180; d += 10) {
+        const a = (d * Math.PI) / 180, inner = d % 30 === 0 ? r - 14 : r - 8;
+        ticks += `<line x1="${(cx + inner * Math.cos(a)).toFixed(1)}" y1="${(cy - inner * Math.sin(a)).toFixed(1)}" x2="${(cx + r * Math.cos(a)).toFixed(1)}" y2="${(cy - r * Math.sin(a)).toFixed(1)}" stroke="#94a3b8" stroke-width="${d % 30 === 0 ? 1.8 : 1}" />`;
+        if (d % 30 === 0) ticks += `<text x="${(cx + (r + 16) * Math.cos(a)).toFixed(1)}" y="${(cy - (r + 16) * Math.sin(a) + 4).toFixed(1)}" text-anchor="middle" class="svg-muted" font-size="11" font-weight="700">${d}°</text>`;
+      }
+      const arcR = 48, ax2 = cx + arcR * Math.cos(rad), ay2 = cy - arcR * Math.sin(rad);
+      const sec = deg === 90
+        ? `<rect x="${cx}" y="${cy - 24}" width="24" height="24" fill="${color}" fill-opacity="0.24" stroke="${color}" stroke-width="2.2" />`
+        : `<path d="M ${cx},${cy} L ${cx + arcR},${cy} A ${arcR},${arcR} 0 0,0 ${ax2.toFixed(1)},${ay2.toFixed(1)} Z" fill="${color}" fill-opacity="0.24" stroke="${color}" stroke-width="2.2" />`;
+      document.getElementById('angleSvg').innerHTML = `
+        <path d="M ${cx - r},${cy} A ${r},${r} 0 0,1 ${cx + r},${cy} Z" class="svg-surface svg-border" stroke-width="2" />
+        ${ticks}${sec}
+        <line x1="${cx}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" />
+        <line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="3.5" stroke-linecap="round" />
+        <circle cx="${cx}" cy="${cy}" r="5.5" fill="var(--ink)" />
+        <text x="${cx}" y="${cy + 20}" text-anchor="middle" class="svg-ink" font-size="13" font-weight="800">O</text>
+        <text x="${cx + r - 4}" y="${cy + 20}" class="svg-ink" font-size="13" font-weight="800">x</text>
+        <text x="${(cx + (r - 22) * Math.cos(rad)).toFixed(1)}" y="${(cy - (r - 22) * Math.sin(rad) - 6).toFixed(1)}" fill="${color}" font-size="13" font-weight="800">y</text>
+      `;
+      document.getElementById('angleExplain').innerHTML = `<div class="font-extrabold" style="color:${color}">${typeName}</div><div class="mt-0.5">${desc}</div>`;
+    }
+
+    function updateMidSim() {
+      const am = parseInt(document.getElementById('midSlider').value, 10);
+      const mb = 10 - am;
+      const isMid = am === mb;
+      document.getElementById('midVal').textContent = `AM = ${am} cm · MB = ${mb} cm`;
+      const xA = 40, xB = 380, xM = xA + (am / 10) * (xB - xA), y = 44;
+      document.getElementById('midSvg').innerHTML = `
+        <line x1="${xA}" y1="${y}" x2="${xM}" y2="${y}" stroke="var(--sub-sohoc)" stroke-width="4" />
+        <line x1="${xM}" y1="${y}" x2="${xB}" y2="${y}" stroke="var(--sub-tap2)" stroke-width="4" />
+        <circle cx="${xA}" cy="${y}" r="6" fill="var(--ink)" /><text x="${xA}" y="${y + 22}" text-anchor="middle" class="svg-ink" font-size="13" font-weight="800">A</text>
+        <circle cx="${xB}" cy="${y}" r="6" fill="var(--ink)" /><text x="${xB}" y="${y + 22}" text-anchor="middle" class="svg-ink" font-size="13" font-weight="800">B</text>
+        <circle cx="${xM}" cy="${y}" r="7.5" fill="${isMid ? '#047857' : 'var(--active-beacon)'}" stroke="#ffffff" stroke-width="2" />
+        <text x="${xM}" y="${y - 14}" text-anchor="middle" fill="${isMid ? '#047857' : 'var(--active-beacon)'}" font-size="13" font-weight="800">M</text>
+        <text x="${(xA + xM) / 2}" y="${y + 22}" text-anchor="middle" fill="var(--sub-sohoc)" font-size="12" font-weight="800">${am} cm</text>
+        <text x="${(xM + xB) / 2}" y="${y + 22}" text-anchor="middle" fill="var(--sub-tap2)" font-size="12" font-weight="800">${mb} cm</text>
+      `;
+      document.getElementById('midExplain').innerHTML = isMid
+        ? `<strong style="color: var(--sub-tap2);">✅ M là TRUNG ĐIỂM của AB!</strong> Đủ cả 2 ý: M nằm giữa A, B và MA = MB = 5 cm (AM + MB = 10 cm).`
+        : `M nằm giữa A, B (AM + MB = 10 cm) nhưng <strong>MA = ${am} cm ≠ MB = ${mb} cm</strong> ⇒ M chưa phải trung điểm AB!`;
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      window.ChapterEngine.init({
+        id: 'ch08',
+        code: 'Chương VIII',
+        title: 'Những hình hình học cơ bản',
+        principleTitle: 'Trung điểm phải đủ 2 ý: Nằm giữa & Cách đều — Phân loại góc theo 90° và 180°',
+        principle: 'Khi M nằm giữa A, B thì <strong>AM + MB = AB</strong>. Muốn chứng minh M là trung điểm AB luôn phải viết đủ 2 điều kiện: <strong>(1) M nằm giữa A và B</strong>, <strong>(2) MA = MB = AB/2</strong>.',
+        ttsSummary: 'Chương 8: Những hình hình học cơ bản. Luôn nhớ hai công cụ cốt lõi: một là chứng minh trung điểm phải có đủ hai ý nằm giữa và cách đều; hai là bốn loại góc: nhọn nhỏ hơn 90 độ, vuông đúng 90 độ, tù từ 90 đến 180 độ, và bẹt đúng 180 độ.',
+        lessons: [
+          { num: 'Bài 32', name: 'Điểm và đường thẳng', pages: 'tr. 43–47', core: 'Qua 2 điểm phân biệt có <strong>duy nhất 1 đường thẳng</strong>. Hai đường thẳng phân biệt chỉ có thể cắt nhau (1 điểm chung) hoặc song song (0 điểm chung).', example: 'A ∈ d (điểm A thuộc đường thẳng d); 3 điểm thẳng hàng cùng nằm trên 1 đường thẳng.' },
+          { num: 'Bài 33', name: 'Điểm nằm giữa hai điểm. Tia', pages: 'tr. 48–50', core: 'Tia Ox có gốc O kéo dài vô hạn về phía x. Hai tia chung gốc O tạo thành một đường thẳng gọi là <strong>hai tia đối nhau</strong>.', example: 'Điểm O nằm trên đường thẳng xy chia thành hai tia đối nhau Ox và Oy.' },
+          { num: 'Bài 34', name: 'Đoạn thẳng. Độ dài đoạn thẳng', pages: 'tr. 51–54', core: 'Đoạn thẳng AB bị giới hạn bởi hai đầu mút A và B. Nếu điểm M nằm giữa A và B thì <strong>AM + MB = AB</strong>.', example: 'Trên tia AB có AC = 3 cm < AB = 8 cm ⇒ C nằm giữa A, B và CB = 5 cm.' },
+          { num: 'Bài 35', name: 'Trung điểm của đoạn thẳng', pages: 'tr. 55–56', core: 'M là trung điểm đoạn AB ⇔ <strong>M nằm giữa A, B</strong> và <strong>MA = MB = AB / 2</strong>.', example: 'AB = 8 cm, M là trung điểm ⇒ MA = MB = 4 cm.' },
+          { num: 'Bài 36', name: 'Góc', pages: 'tr. 58–60', core: 'Góc xOy gồm <strong>đỉnh O</strong> và <strong>hai cạnh là hai tia chung gốc Ox, Oy</strong>. Góc bẹt có hai cạnh là hai tia đối nhau.', example: 'Ký hiệu góc xOy (đỉnh O luôn viết ở chính giữa!).' },
+          { num: 'Bài 37', name: 'Số đo góc', pages: 'tr. 61–64', core: '<strong>Nhọn:</strong> 0° &lt; α &lt; 90° · <strong>Vuông:</strong> α = 90° · <strong>Tù:</strong> 90° &lt; α &lt; 180° · <strong>Bẹt:</strong> α = 180°.', example: 'Góc 125° là góc tù; góc kim đồng hồ lúc 6 giờ là góc bẹt 180°.' }
+        ],
+        formulaTable: [
+          ['Cộng đoạn thẳng', 'M nằm giữa A, B ⇒ AM + MB = AB', 'Cơ sở để tính độ dài đoạn còn lại'],
+          ['Chứng minh Trung điểm M', '1) M nằm giữa A, B · 2) MA = MB', 'Thiếu 1 trong 2 ý là mất nửa số điểm!'],
+          ['4 loại góc chuẩn', 'Nhọn (<90°) · Vuông (90°) · Tù · Bẹt (180°)', 'Đặt tâm thước đo góc trùng đỉnh O'],
+          ['Đếm đường thẳng qua n điểm', 'n(n − 1) / 2 (không có 3 điểm thẳng hàng)', 'Có k điểm thẳng hàng: trừ k(k−1)/2 rồi +1']
+        ],
+        traps: [
+          { title: 'Bẫy 1: Chứng minh Trung điểm thiếu điều kiện nằm giữa', wrong: 'Chỉ tính MA = MB = 4 cm rồi vội kết luận M là trung điểm AB.', right: 'Nếu A, M, B tạo thành tam giác cân thì MA = MB nhưng M không nằm trên AB! Phải chứng minh cả <strong>nằm giữa</strong> và <strong>MA = MB</strong>.' },
+          { title: 'Bẫy 2: Đọc sai vòng số trên thước đo góc', wrong: 'Tia Ox trùng vạch 0° bên phải nhưng lại đọc số vòng bên trái (VD: góc nhọn 60° đọc nhầm thành 120°).', right: 'Tia thứ nhất trùng vạch 0° của vòng nào thì đọc số đo tia thứ hai trên <strong>cùng vòng đó</strong>!' }
+        ],
+        essays: [
+          {
+            id: 'c8-e1', level: 'basic', badge: 'SGK Chuẩn · 8,5 điểm (Trung điểm)',
+            title: 'Cho đoạn thẳng AB = 8 cm. Gọi M là trung điểm AB. Lấy C, D thuộc đoạn AB sao cho AC = BD = 3 cm. Chứng tỏ M là trung điểm CD.',
+            hint: 'Tính MA = MB = 4 cm → tính MC = MD = 1 cm → chỉ ra M nằm giữa C và D nhờ hai tia đối nhau MA, MB!',
+            steps: [
+              '<strong>Bước 1:</strong> M là trung điểm AB ⇒ MA = MB = 8 : 2 = 4 (cm).',
+              '<strong>Bước 2:</strong> Trên tia AB có AC = 3 cm < AM = 4 cm ⇒ C nằm giữa A, M ⇒ MC = 4 − 3 = 1 (cm). Tương tự MD = 4 − 3 = 1 (cm).',
+              '<strong>Bước 3 (Kết luận đủ 2 ý):</strong> Vì C ∈ tia MA, D ∈ tia MB (hai tia đối nhau) nên <strong>M nằm giữa C và D</strong>; lại có <strong>MC = MD = 1 cm</strong> ⇒ M là trung điểm CD (đpcm).'
+            ]
+          },
+          {
+            id: 'c8-e2', level: 'adv', badge: '🚀 Điểm 10 Hình học (NSHM)',
+            title: 'Cho 100 điểm trong đó có đúng 4 điểm thẳng hàng, ngoài ra không có 3 điểm nào thẳng hàng. Qua 2 điểm vẽ 1 đường thẳng, hỏi vẽ được bao nhiêu đường thẳng?',
+            hint: 'Dùng n(n − 1)/2 cho 100 điểm, trừ đi 4·3/2 = 6 đường bị trùng của 4 điểm thẳng hàng rồi cộng lại 1 đường duy nhất!',
+            steps: [
+              '<strong>Bước 1 (Giả sử không có 3 điểm thẳng hàng):</strong> Số đường thẳng là (100 · 99) : 2 = 4 950 (đường).',
+              '<strong>Bước 2 (4 điểm thẳng hàng):</strong> Nếu không thẳng hàng tạo ra (4 · 3) : 2 = 6 đường, nhưng thực tế chập thành đúng <strong>1 đường</strong>.',
+              '<strong>Bước 3 (Kết luận):</strong> Tổng số đường thẳng = 4 950 − 6 + 1 = <strong>4 945 đường thẳng</strong> ✓.'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Phân loại góc', q: 'Góc có số đo 125° thuộc loại góc nào?', opts: ['Góc nhọn', 'Góc vuông', 'Góc tù', 'Góc bẹt'], ans: 2, exp: 'Vì 90° < 125° < 180° nên 125° là góc tù.' },
+          { tag: 'Trung điểm', q: 'Cho điểm I là trung điểm của đoạn thẳng PQ = 14 cm. Độ dài đoạn PI là:', opts: ['28 cm', '7 cm', '14 cm', '6 cm'], ans: 1, exp: 'I là trung điểm PQ nên PI = IQ = PQ / 2 = 14 / 2 = 7 cm.' },
+          { tag: 'Cộng đoạn thẳng', q: 'Điểm K nằm giữa hai điểm E và F. Biết EK = 3,5 cm và EF = 9 cm. Độ dài KF bằng:', opts: ['12,5 cm', '5,5 cm', '6,5 cm', '4,5 cm'], ans: 1, exp: 'EK + KF = EF ⇒ KF = 9 − 3,5 = 5,5 cm.' },
+          { tag: 'Đổi bối cảnh đồng hồ', q: 'Lúc 3 giờ đúng, kim giờ và kim phút của đồng hồ tạo thành góc loại gì?', opts: ['Góc nhọn', 'Góc vuông (90°)', 'Góc tù', 'Góc bẹt (180°)'], ans: 1, exp: 'Mỗi khoảng số là 30° ⇒ từ số 12 đến số 3 là 3 · 30° = 90° (góc vuông).' },
+          { tag: 'Nâng cao đếm đường thẳng', q: 'Qua 10 điểm không có 3 điểm nào thẳng hàng vẽ được tất cả bao nhiêu đường thẳng?', opts: ['90 đường', '45 đường', '55 đường', '20 đường'], ans: 1, exp: 'Áp dụng n(n − 1)/2 = (10 · 9) / 2 = 45 đường thẳng.' }
+        ],
+        onLabInit: function () { updateAngleSim(); updateMidSim(); if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-ch08', true); }
+      });
+    });
+  </script>
+</body>
+</html>

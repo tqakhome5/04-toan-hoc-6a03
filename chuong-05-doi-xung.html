@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="toan_6_theme" />
+  <title>Chương V: Tính đối xứng của hình phẳng — Toán học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } } };
+  </script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <style>
+    #symShapeGroup { transition: transform 0.8s cubic-bezier(0.34, 1.3, 0.64, 1); transform-origin: 180px 125px; }
+  </style>
+</head>
+<body id="top" class="khtn-page antialiased" data-subject="hinh-hoc">
+  <header class="khtn-header">
+    <div class="max-w-6xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html" class="khtn-back-link"><span>←</span><span>Bản đồ Toán 6</span></a>
+      <div class="khtn-header-actions">
+        <span id="chStarStatus" class="hidden sm:inline text-sm font-extrabold khtn-nums mr-1" style="color: var(--sub-nangcao);"></span>
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn"><span>🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-pressed="false"><span id="themeIcon">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6 flex-1">
+    <div class="space-y-1">
+      <h1 class="text-2xl sm:text-3xl font-extrabold">🦋 Chương V · Tính đối xứng của hình phẳng (Bài 21–22)</h1>
+      <p class="text-base khtn-muted">Học kì I · SGK Toán 6 Tập 1 — Nguyên lý gốc phân biệt chính xác Hình có trục đối xứng và Hình có tâm đối xứng.</p>
+    </div>
+
+    <section id="panel-ly-thuyet" class="space-y-6"><div id="chTheoryMount" class="space-y-6"></div></section>
+
+    <section id="panel-lab" class="hidden space-y-5">
+      <article class="khtn-surface p-5 space-y-4">
+        <div>
+          <h2 class="text-xl font-extrabold">🧪 Lab Chương V · Gấp hình tìm Trục đối xứng &amp; Quay 180° kiểm tra Tâm O</h2>
+          <p class="text-base khtn-muted">Chọn từng hình rồi bấm <strong>Quay 180°</strong> để tự mắt nhìn xem hình có trùng khít khung nét đứt không!</p>
+        </div>
+        <div class="khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <svg id="symSvg" viewBox="0 0 360 250" class="w-full max-w-[380px] h-auto" role="img" aria-label="Mô phỏng trục và tâm đối xứng hình phẳng"></svg>
+          </div>
+          <div class="khtn-lab-controls">
+            <div class="flex flex-wrap gap-2" id="symButtons">
+              <button type="button" data-sym="square" onclick="selectSymShape('square')" class="toan-preset-btn is-active">Hình vuông</button>
+              <button type="button" data-sym="rect" onclick="selectSymShape('rect')" class="toan-preset-btn">Hình chữ nhật</button>
+              <button type="button" data-sym="tri" onclick="selectSymShape('tri')" class="toan-preset-btn">Tam giác đều</button>
+              <button type="button" data-sym="rhombus" onclick="selectSymShape('rhombus')" class="toan-preset-btn">Hình thoi</button>
+              <button type="button" data-sym="para" onclick="selectSymShape('para')" class="toan-preset-btn">Hình bình hành</button>
+              <button type="button" data-sym="trap" onclick="selectSymShape('trap')" class="toan-preset-btn">Hình thang cân</button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="toggleSymAxes()" class="khtn-cta-subtle min-h-[44px]">✂️ Ẩn/Hiện Trục ĐX</button>
+              <button type="button" onclick="spinSym180()" class="khtn-cta min-h-[44px]">🔄 Quay 180° kiểm tra Tâm O</button>
+            </div>
+            <div id="symExplain" class="khtn-lab-readout space-y-1"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-6"><div id="chEssayMount" class="space-y-6"></div></section>
+    <section id="panel-quiz" class="hidden space-y-5"><div id="chQuizMount" class="space-y-5"></div></section>
+  </main>
+
+  <footer class="border-t khtn-divider mt-8" style="background-color: var(--surface);">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2 text-sm khtn-muted">
+      <a href="chuong-04-hinh-phang.html" class="font-bold hover:underline">← Chương IV: Hình phẳng</a>
+      <a href="chuong-06-phan-so.html" class="font-bold hover:underline" style="color: var(--accent);">Sang Học kì II · Chương VI: Phân số →</a>
+    </div>
+  </footer>
+
+  <script>
+    const SYM_SHAPES = {
+      square: { name: 'Hình vuông', axesCount: 4, hasCenter: true, polygon: '115,60 245,60 245,190 115,190', axes: [[180,26,180,224],[82,125,278,125],[94,39,266,211],[266,39,94,211]], note: 'Có <strong>4 trục đối xứng</strong> (2 đường qua trung điểm cạnh đối + 2 đường chéo) và <strong>CÓ tâm đối xứng O</strong>.' },
+      rect: { name: 'Hình chữ nhật', axesCount: 2, hasCenter: true, polygon: '85,72 275,72 275,178 85,178', axes: [[180,32,180,218],[55,125,305,125]], note: 'Có đúng <strong>2 trục đối xứng</strong> (2 đường chéo KHÔNG phải trục ĐX!) và <strong>CÓ tâm đối xứng O</strong>.' },
+      tri: { name: 'Hình tam giác đều', axesCount: 3, hasCenter: false, polygon: '180,42 258,177 102,177', axes: [[180,22,180,206],[272,185,124,99],[88,185,236,99]], note: 'Có <strong>3 trục đối xứng</strong> nhưng <strong>KHÔNG có tâm đối xứng</strong> (quay 180° đỉnh lật ngược xuống!).' },
+      rhombus: { name: 'Hình thoi', axesCount: 2, hasCenter: true, polygon: '180,45 270,125 180,205 90,125', axes: [[180,22,180,228],[62,125,298,125]], note: 'Có <strong>2 trục đối xứng</strong> (chính là 2 đường chéo) và <strong>CÓ tâm đối xứng O</strong>.' },
+      para: { name: 'Hình bình hành', axesCount: 0, hasCenter: true, polygon: '115,70 275,70 245,180 85,180', axes: [], note: '<strong>Bẫy kinh điển:</strong> Có <strong>0 trục đối xứng</strong> nhưng <strong>CÓ tâm đối xứng O</strong> (quay 180° trùng khít 100%!).' },
+      trap: { name: 'Hình thang cân', axesCount: 1, hasCenter: false, polygon: '132,68 228,68 272,182 88,182', axes: [[180,32,180,214]], note: 'Có đúng <strong>1 trục đối xứng</strong> (nối trung điểm 2 đáy) nhưng <strong>KHÔNG có tâm đối xứng</strong>.' }
+    };
+    let currentSym = 'square', showSymAxes = true, symAngle = 0;
+    function selectSymShape(k) {
+      currentSym = k; symAngle = 0;
+      document.querySelectorAll('#symButtons [data-sym]').forEach(b => b.classList.toggle('is-active', b.getAttribute('data-sym') === k));
+      renderSymSvg();
+    }
+    function toggleSymAxes() { showSymAxes = !showSymAxes; renderSymSvg(); }
+    function spinSym180() { symAngle += 180; const g = document.getElementById('symShapeGroup'); if (g) g.style.transform = `rotate(${symAngle}deg)`; }
+    function renderSymSvg() {
+      const s = SYM_SHAPES[currentSym];
+      const lines = showSymAxes ? s.axes.map(a => `<line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="var(--active-beacon)" stroke-width="2.4" stroke-dasharray="7,5" />`).join('') : '';
+      document.getElementById('symSvg').innerHTML = `
+        <polygon points="${s.polygon}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4,4" />
+        <g id="symShapeGroup" style="transform: rotate(${symAngle}deg)">
+          <polygon points="${s.polygon}" fill="var(--accent)" fill-opacity="0.22" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" />
+        </g>
+        ${lines}
+        <circle cx="180" cy="125" r="5.5" fill="${s.hasCenter ? '#047857' : '#94a3b8'}" stroke="#ffffff" stroke-width="1.8" />
+        <text x="192" y="121" fill="${s.hasCenter ? '#047857' : 'var(--muted)'}" font-size="12.5" font-weight="800">${s.hasCenter ? 'Tâm O ✓' : 'Không tâm ✗'}</text>
+      `;
+      document.getElementById('symExplain').innerHTML = `
+        <div class="font-extrabold">${s.name} · <span style="color: var(--active-beacon);">${s.axesCount} trục ĐX</span> · <span style="color: ${s.hasCenter ? 'var(--sub-tap2)' : 'var(--muted)'};">${s.hasCenter ? 'Có tâm ĐX ✓' : 'Không tâm ĐX ✗'}</span></div>
+        <div>${s.note}</div>
+      `;
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      window.ChapterEngine.init({
+        id: 'ch05',
+        code: 'Chương V',
+        title: 'Tính đối xứng của hình phẳng trong tự nhiên',
+        principleTitle: 'Trục đối xứng = Gấp đôi trùng khít · Tâm đối xứng = Quay 180° trùng chính nó',
+        principle: 'Hai phép thử bằng tay không bao giờ sai: tưởng tượng <strong>gấp đôi theo đường thẳng d</strong> để kiểm tra Trục đối xứng, và <strong>xoay ngược trang giấy 180° quanh tâm O</strong> để kiểm tra Tâm đối xứng!',
+        ttsSummary: 'Chương 5: Tính đối xứng của hình phẳng. Gấp đôi trùng khít là có trục đối xứng; xoay 180 độ quanh tâm O trùng chính nó là có tâm đối xứng. Nhớ cặp hình dễ nhầm nhất: Hình bình hành có tâm nhưng không có trục; Tam giác đều và hình thang cân có trục nhưng không có tâm.',
+        lessons: [
+          { num: 'Bài 21', name: 'Hình có trục đối xứng', pages: 'tr. 98–102', core: 'Đường thẳng d chia hình thành 2 nửa gấp chồng khít lên nhau gọi là trục đối xứng. Đường tròn có <strong>vô số</strong> trục đối xứng (mọi đường kính).', example: 'Chữ in hoa có trục ĐX: A, H, I, M, O, T, U, V, W, X, Y.' },
+          { num: 'Bài 22', name: 'Hình có tâm đối xứng', pages: 'tr. 103–107', core: 'Điểm O là tâm đối xứng nếu quay hình nửa vòng (180°) quanh O thì hình mới trùng khít hoàn toàn với hình ban đầu.', example: 'Chữ in hoa có tâm ĐX: H, I, N, O, S, X, Z (chú ý N, S, Z chỉ có tâm, không có trục!).' }
+        ],
+        formulaTable: [
+          ['Hình vuông', '4 trục đối xứng', 'Có tâm đối xứng O'],
+          ['Hình chữ nhật & Hình thoi', '2 trục đối xứng', 'Có tâm đối xứng O'],
+          ['Hình bình hành', '0 trục đối xứng', 'Có tâm đối xứng O (hay ra bẫy!)'],
+          ['Tam giác đều & Thang cân', '3 trục (TG đều) / 1 trục (Thang cân)', 'KHÔNG có tâm đối xứng'],
+          ['Đường tròn & Lục giác đều', 'Vô số trục / 6 trục đối xứng', 'Đều CÓ tâm đối xứng O']
+        ],
+        traps: [
+          { title: 'Bẫy 1: Nhầm đường chéo hình chữ nhật là trục đối xứng', wrong: 'Cho rằng hình chữ nhật có 4 trục đối xứng giống hình vuông.', right: 'Gấp tờ giấy HCN theo đường chéo sẽ thấy 2 đỉnh lệch nhau! HCN chỉ có đúng <strong>2 trục ĐX</strong>.' },
+          { title: 'Bẫy 2: Nhầm Hình bình hành và Tam giác đều', wrong: 'Nói hình bình hành có trục đối xứng, tam giác đều có tâm đối xứng.', right: 'Ngược lại: Hình bình hành <strong>chỉ có tâm</strong> (0 trục); Tam giác đều <strong>chỉ có 3 trục</strong> (0 tâm).' }
+        ],
+        essays: [
+          {
+            id: 'c5-e1', level: 'basic', badge: 'SGK & NSHM · 8 điểm',
+            title: 'Phân loại các chữ cái in hoa: H, A, N, S, M, O, X thành 3 nhóm: (1) Chỉ có trục ĐX, (2) Chỉ có tâm ĐX, (3) Có cả trục và tâm ĐX.',
+            hint: 'Dùng 2 phép thử: gấp đôi tờ giấy (trục) và lật ngược giấy 180° (tâm).',
+            steps: [
+              '<strong>Nhóm 1 (Chỉ có trục ĐX):</strong> <strong>A, M</strong> (gấp dọc trùng khít, lật ngược 180° bị chổng ngược).',
+              '<strong>Nhóm 2 (Chỉ có tâm ĐX):</strong> <strong>N, S</strong> (lật ngược 180° vẫn đọc là N, S; gấp kiểu nào cũng lệch).',
+              '<strong>Nhóm 3 (Có cả trục &amp; tâm ĐX):</strong> <strong>H, O, X</strong> ✓.'
+            ]
+          },
+          {
+            id: 'c5-e2', level: 'adv', badge: '🚀 Vận dụng 9 điểm (NSHM)',
+            title: 'Trong 4 hình: Hình lục giác đều, Hình thang cân, Hình bình hành, Hình thoi — hãy chỉ ra số trục đối xứng của từng hình và xác định những hình có cả trục lẫn tâm đối xứng.',
+            hint: 'Kiểm tra cẩn thận lục giác đều (6 trục: 3 qua đỉnh đối + 3 qua trung điểm cạnh đối).',
+            steps: [
+              '<strong>Bước 1 (Đếm trục ĐX):</strong> Lục giác đều: 6 trục · Hình thang cân: 1 trục · Hình bình hành: 0 trục · Hình thoi: 2 trục.',
+              '<strong>Bước 2 (Kiểm tra tâm ĐX):</strong> Lục giác đều (Có) · Hình thang cân (Không) · Hình bình hành (Có) · Hình thoi (Có).',
+              '<strong>Kết luận:</strong> Hai hình có cả trục và tâm đối xứng là <strong>Hình lục giác đều</strong> và <strong>Hình thoi</strong> ✓.'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Bẫy kinh điển', q: 'Hình nào CÓ tâm đối xứng nhưng KHÔNG CÓ trục đối xứng?', opts: ['Hình tam giác đều', 'Hình thang cân', 'Hình bình hành', 'Hình thoi'], ans: 2, exp: 'Hình bình hành có 0 trục ĐX nhưng quay 180° quanh giao 2 đường chéo trùng chính nó.' },
+          { tag: 'Số trục đối xứng', q: 'Hình chữ nhật (không phải hình vuông) có bao nhiêu trục đối xứng?', opts: ['1 trục', '2 trục', '4 trục', 'Vô số trục'], ans: 1, exp: 'HCN chỉ có 2 trục ĐX đi qua trung điểm hai cạnh đối diện.' },
+          { tag: 'Chữ cái thực tế', q: 'Chữ cái in hoa nào sau đây CHỈ CÓ tâm đối xứng (không có trục đối xứng)?', opts: ['Chữ H', 'Chữ M', 'Chữ Z', 'Chữ O'], ans: 2, exp: 'Chữ Z quay 180° vẫn là Z (có tâm ĐX), nhưng gấp dọc hay ngang đều lệch (0 trục).' },
+          { tag: 'Tam giác đều', q: 'Phát biểu nào ĐÚNG về hình tam giác đều?', opts: ['Có 3 trục ĐX và 1 tâm ĐX', 'Có 3 trục ĐX và không có tâm ĐX', 'Có 1 trục ĐX và 1 tâm ĐX', 'Không có trục ĐX nào'], ans: 1, exp: 'Tam giác đều có 3 trục ĐX từ 3 đỉnh xuống trung điểm cạnh đối, nhưng không có tâm ĐX.' },
+          { tag: 'Lục giác đều', q: 'Hình lục giác đều có bao nhiêu trục đối xứng?', opts: ['3 trục', '4 trục', '6 trục', '12 trục'], ans: 2, exp: 'Lục giác đều có 6 trục ĐX (3 đường nối cặp đỉnh đối + 3 đường nối trung điểm cặp cạnh đối).' }
+        ],
+        onLabInit: function () { renderSymSvg(); if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-ch05', true); }
+      });
+    });
+  </script>
+</body>
+</html>

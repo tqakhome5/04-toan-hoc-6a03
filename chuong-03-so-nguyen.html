@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="toan_6_theme" />
+  <title>Chương III: Số nguyên ℤ — Toán học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } } };
+  </script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+</head>
+<body id="top" class="khtn-page antialiased" data-subject="so-hoc">
+  <header class="khtn-header">
+    <div class="max-w-6xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html" class="khtn-back-link"><span>←</span><span>Bản đồ Toán 6</span></a>
+      <div class="khtn-header-actions">
+        <span id="chStarStatus" class="hidden sm:inline text-sm font-extrabold khtn-nums mr-1" style="color: var(--sub-nangcao);"></span>
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn"><span>🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-pressed="false"><span id="themeIcon">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6 flex-1">
+    <div class="space-y-1">
+      <h1 class="text-2xl sm:text-3xl font-extrabold">🌡️ Chương III · Số nguyên ℤ (Bài 13–17)</h1>
+      <p class="text-base khtn-muted">Học kì I · SGK Toán 6 Tập 1 — Mở rộng trục số sang miền âm, quy tắc dấu ngoặc và ước bội số nguyên.</p>
+    </div>
+
+    <section id="panel-ly-thuyet" class="space-y-6"><div id="chTheoryMount" class="space-y-6"></div></section>
+
+    <section id="panel-lab" class="hidden space-y-5">
+      <article class="khtn-surface p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold">🧪 Lab Chương III · Trục số nguyên ℤ — Nhảy bước cộng &amp; trừ không sai dấu</h2>
+            <p class="text-base khtn-muted">Kéo số xuất phát a, chọn phép + hoặc −, kéo số b để nhìn hướng nhảy sang trái/phải trên trục số.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="setIntPreset(-5, '+', 8)" class="toan-preset-btn">−5 + 8</button>
+            <button type="button" onclick="setIntPreset(3, '-', -4)" class="toan-preset-btn">3 − (−4)</button>
+            <button type="button" onclick="setIntPreset(-4, '+', -5)" class="toan-preset-btn">−4 + (−5)</button>
+          </div>
+        </div>
+
+        <div class="khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <svg id="intSvg" viewBox="0 0 820 175" class="w-full h-auto" role="img" aria-label="Mô phỏng trục số nguyên cộng trừ"></svg>
+          </div>
+          <div class="khtn-lab-controls">
+            <div class="space-y-3 khtn-surface-soft p-4">
+              <label class="block text-sm font-bold">
+                <span class="flex justify-between mb-1"><span>Số xuất phát a:</span><span id="intALabel" class="text-base font-extrabold khtn-nums" style="color: var(--sub-sohoc);">-3</span></span>
+                <input id="intA" type="range" min="-8" max="8" value="-3" oninput="updateIntSim()" class="w-full accent-blue-600" />
+              </label>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-bold">Phép toán:</span>
+                <div class="khtn-seg-group">
+                  <button id="opPlus" type="button" onclick="setIntOp('+')" class="khtn-seg-btn is-active">+ Cộng</button>
+                  <button id="opMinus" type="button" onclick="setIntOp('-')" class="khtn-seg-btn">− Trừ</button>
+                </div>
+              </div>
+              <label class="block text-sm font-bold">
+                <span class="flex justify-between mb-1"><span>Số thứ hai b:</span><span id="intBLabel" class="text-base font-extrabold khtn-nums" style="color: var(--sub-nangcao);">7</span></span>
+                <input id="intB" type="range" min="-8" max="8" value="7" oninput="updateIntSim()" class="w-full accent-amber-600" />
+              </label>
+            </div>
+            <div id="intExplain" class="khtn-lab-readout"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-6"><div id="chEssayMount" class="space-y-6"></div></section>
+    <section id="panel-quiz" class="hidden space-y-5"><div id="chQuizMount" class="space-y-5"></div></section>
+  </main>
+
+  <footer class="border-t khtn-divider mt-8" style="background-color: var(--surface);">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2 text-sm khtn-muted">
+      <a href="chuong-02-chia-het.html" class="font-bold hover:underline">← Chương II: Tính chia hết</a>
+      <a href="chuong-04-hinh-phang.html" class="font-bold hover:underline" style="color: var(--accent);">Sang Chương IV: Hình phẳng →</a>
+    </div>
+  </footer>
+
+  <script>
+    let intOp = '+';
+    function setIntOp(op) {
+      intOp = op;
+      document.getElementById('opPlus').classList.toggle('is-active', op === '+');
+      document.getElementById('opMinus').classList.toggle('is-active', op === '-');
+      updateIntSim();
+    }
+    function setIntPreset(a, op, b) {
+      document.getElementById('intA').value = a;
+      document.getElementById('intB').value = b;
+      setIntOp(op);
+    }
+    function fmtNum(n) { return n < 0 ? '(' + n + ')' : String(n); }
+    function updateIntSim() {
+      const a = parseInt(document.getElementById('intA').value, 10);
+      const b = parseInt(document.getElementById('intB').value, 10);
+      const delta = intOp === '+' ? b : -b;
+      const res = a + delta;
+      document.getElementById('intALabel').textContent = a;
+      document.getElementById('intBLabel').textContent = b;
+
+      const minV = -16, maxV = 16, padL = 34, padR = 34, width = 820, axisY = 112;
+      const toX = v => padL + ((v - minV) / (maxV - minV)) * (width - padL - padR);
+      let ticks = '';
+      for (let v = minV; v <= maxV; v++) {
+        const x = toX(v), isMajor = v % 2 === 0, isZero = v === 0;
+        ticks += `<line x1="${x}" y1="${axisY - (isZero ? 11 : isMajor ? 7 : 4)}" x2="${x}" y2="${axisY + (isZero ? 11 : isMajor ? 7 : 4)}" stroke="${isZero ? 'var(--active-beacon)' : 'var(--muted)'}" stroke-width="${isZero ? 2.6 : 1.4}" />`;
+        if (isMajor) ticks += `<text x="${x}" y="${axisY + 28}" text-anchor="middle" fill="${isZero ? 'var(--active-beacon)' : 'var(--muted)'}" font-size="12" font-weight="${isZero ? '800' : '600'}">${v}</text>`;
+      }
+      const xA = toX(a), xR = toX(res), midX = (xA + xR) / 2;
+      const arcH = Math.min(64, Math.max(26, Math.abs(xR - xA) * 0.28));
+      const arcColor = delta >= 0 ? '#047857' : '#D97706';
+      const dir = delta > 0 ? '→ Sang phải +' + delta : delta < 0 ? '← Sang trái ' + Math.abs(delta) : 'Đứng yên (0)';
+      let jump = '';
+      if (delta !== 0) {
+        jump = `<defs><marker id="intArrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="${arcColor}" /></marker></defs>
+          <path d="M ${xA},${axisY - 12} Q ${midX},${axisY - 12 - arcH} ${xR},${axisY - 14}" fill="none" stroke="${arcColor}" stroke-width="3.2" stroke-dasharray="6,4" marker-end="url(#intArrow)" />
+          <rect x="${midX - 66}" y="${Math.max(4, axisY - 36 - arcH * 0.65)}" width="132" height="24" rx="8" fill="${arcColor}" />
+          <text x="${midX}" y="${Math.max(20, axisY - 20 - arcH * 0.65)}" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">${dir}</text>`;
+      }
+      document.getElementById('intSvg').innerHTML = `
+        <line x1="16" y1="${axisY}" x2="804" y2="${axisY}" stroke="var(--muted)" stroke-width="2.5" />
+        <polygon points="808,${axisY} 798,${axisY - 5} 798,${axisY + 5}" fill="var(--muted)" />
+        <polygon points="12,${axisY} 22,${axisY - 5} 22,${axisY + 5}" fill="var(--muted)" />
+        ${ticks}${jump}
+        <circle cx="${xA}" cy="${axisY}" r="7.5" fill="var(--sub-sohoc)" stroke="#ffffff" stroke-width="2" />
+        <text x="${xA}" y="${axisY - 16}" text-anchor="middle" fill="var(--sub-sohoc)" font-size="12.5" font-weight="800">a = ${a}</text>
+        <circle cx="${xR}" cy="${axisY}" r="9.5" fill="var(--active-beacon)" stroke="#ffffff" stroke-width="2.5" />
+        <text x="${xR}" y="${axisY + 48}" text-anchor="middle" fill="var(--active-beacon)" font-size="13.5" font-weight="800">KQ = ${res}</text>
+      `;
+      const tNote = intOp === '-' ? `Đổi trừ sang cộng số đối: <strong>${a} − ${fmtNum(b)} = ${a} + ${fmtNum(-b)} = ${res}</strong>.` : `Phép cộng trực tiếp: <strong>${a} + ${fmtNum(b)} = ${res}</strong>.`;
+      const mNote = delta > 0 ? `Từ <strong>${a}</strong> nhảy sang <strong>phải ${delta} bước</strong> → dừng ở <strong>${res}</strong>.` : delta < 0 ? `Từ <strong>${a}</strong> nhảy sang <strong>trái ${Math.abs(delta)} bước</strong> → dừng ở <strong>${res}</strong>.` : `Giữ nguyên tại <strong>${a}</strong>.`;
+      document.getElementById('intExplain').innerHTML = `${tNote} ${mNote}`;
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      window.ChapterEngine.init({
+        id: 'ch03',
+        code: 'Chương III',
+        title: 'Số nguyên ℤ',
+        principleTitle: 'Trừ là cộng số đối — Trước ngoặc dấu "−" đổi dấu tất cả',
+        principle: 'Trên trục số nằm ngang, số bên trái luôn nhỏ hơn số bên phải. Luôn đổi phép trừ <strong>a − b = a + (−b)</strong>; khi bỏ ngoặc có dấu <strong>"−"</strong> đứng trước phải <strong>đổi dấu mọi số hạng</strong> bên trong.',
+        ttsSummary: 'Chương 3: Số nguyên. Nguyên lý gốc: Trên trục số, số bên trái nhỏ hơn số bên phải. Trừ một số là cộng với số đối của nó. Khi phá ngoặc có dấu trừ đứng trước, phải đổi dấu tất cả số hạng bên trong. Nhân hai số cùng dấu ra dương, khác dấu ra âm.',
+        lessons: [
+          { num: 'Bài 13', name: 'Tập hợp các số nguyên ℤ', pages: 'tr. 57–61', core: 'ℤ gồm số nguyên âm, số 0 và số nguyên dương. Hai số đối nhau nằm đối xứng qua 0 và có tổng bằng 0.', example: '−15 < −3 < 0 < 5 ; số đối của −7 là 7.' },
+          { num: 'Bài 14', name: 'Phép cộng và phép trừ số nguyên', pages: 'tr. 62–66', core: 'Cộng cùng dấu: cộng phần số tự nhiên, giữ dấu chung. Cộng khác dấu: lấy số lớn trừ số bé, mang dấu số lớn. Trừ: <strong>a − b = a + (−b)</strong>.', example: '(−4) + (−5) = −9 ; (−12) + 5 = −7 ; 3 − (−4) = 7.' },
+          { num: 'Bài 15', name: 'Quy tắc dấu ngoặc', pages: 'tr. 67–68', core: 'Trước ngoặc dấu <strong>"+"</strong>: giữ nguyên dấu bên trong. Trước ngoặc dấu <strong>"−"</strong>: đổi "+" thành "−", đổi "−" thành "+".', example: '25 − (25 − 17) = 25 − 25 + 17 = 17.' },
+          { num: 'Bài 16', name: 'Phép nhân số nguyên', pages: 'tr. 70–72', core: 'Nhân hai số <strong>cùng dấu</strong> ra kết quả <strong>dương (+)</strong>; nhân hai số <strong>khác dấu</strong> ra kết quả <strong>âm (−)</strong>.', example: '(−4)·(−25) = +100 ; (−3)·7 = −21.' },
+          { num: 'Bài 17', name: 'Phép chia hết. Ước và bội số nguyên', pages: 'tr. 73–74', core: 'Quy tắc dấu phép chia giống phép nhân. Đặc biệt: <strong>Ước trong ℤ gồm cả số dương lẫn số âm đối của nó!</strong>', example: 'Ư(7) trong ℤ = {−7; −1; 1; 7}.' }
+        ],
+        formulaTable: [
+          ['Trừ số nguyên', 'a − b = a + (−b)', 'Trừ số âm thành cộng số dương'],
+          ['Phá ngoặc dấu trừ', '−(a − b + c) = −a + b − c', 'Đổi dấu TẤT CẢ số hạng trong ngoặc'],
+          ['Nhân / Chia số nguyên', '(−)·(−) = (+) ; (+)·(−) = (−)', 'Tích có số lẻ thừa số âm → kết quả âm'],
+          ['Ước của số nguyên k', 'Gồm cả +d và −d', 'Đừng quên các ước âm khi giải bài tìm x ∈ ℤ!']
+        ],
+        traps: [
+          { title: 'Bẫy 1: So sánh hai số nguyên âm bị ngược', wrong: 'Thấy 15 > 3 nên viết −15 > −3.', right: 'Với số nguyên âm, phần số càng lớn thì số đó càng nhỏ: −15 < −3 (nằm bên trái hơn trên trục số).' },
+          { title: 'Bẫy 2: Quên các ước âm khi tìm x ∈ ℤ', wrong: 'Với (x − 2) ∈ Ư(7) chỉ xét x − 2 ∈ {1; 7} nên thiếu nửa số nghiệm.', right: 'Trong tập hợp ℤ, Ư(7) = {−7; −1; 1; 7} gồm đủ 4 giá trị!' }
+        ],
+        essays: [
+          {
+            id: 'c3-e1', level: 'basic', badge: 'SGK Chuẩn · 8 điểm (Dấu ngoặc)',
+            title: 'Tính hợp lí: A = (135 − 47) − (35 + 53)',
+            hint: 'Bỏ cả hai ngoặc chú ý đổi dấu cả 35 và +53, rồi ghép 135 − 35 và −47 − 53.',
+            steps: [
+              '<strong>Bước 1 (Phá ngoặc đổi dấu):</strong> A = 135 − 47 − 35 − 53.',
+              '<strong>Bước 2 (Ghép cặp tròn trăm):</strong> A = (135 − 35) − (47 + 53).',
+              '<strong>Bước 3 (Tính kết quả):</strong> A = 100 − 100 = <strong>0</strong> ✓.'
+            ]
+          },
+          {
+            id: 'c3-e2', level: 'adv', badge: '🚀 Nâng cao 10 điểm (NSHM)',
+            title: 'a) Tìm n ∈ ℤ để (3n + 5) ⋮ (n + 4).   b) Tìm cặp số nguyên (x; y) thỏa (x − 2)(y + 3) = 7.',
+            hint: 'Ý a tách 3n + 5 = 3(n + 4) − 7. Ý b lập bảng đủ 4 cặp ước nguyên (cả dương và âm) của 7.',
+            steps: [
+              '<strong>Bước 1 (Ý a — Tách bội mẫu):</strong> 3n + 5 = 3(n + 4) − 7. Để (3n + 5) ⋮ (n + 4) thì 7 ⋮ (n + 4).',
+              '<strong>Bước 2 (Ý a — Lập ước nguyên):</strong> n + 4 ∈ {−7; −1; 1; 7} ⇒ <strong>n ∈ {−11; −5; −3; 3}</strong>.',
+              '<strong>Bước 3 (Ý b — 4 cặp ước của 7):</strong> (x − 2; y + 3) ∈ {(1; 7), (7; 1), (−1; −7), (−7; −1)}.',
+              '<strong>Bước 4 (Ý b — Kết luận):</strong> <strong>(x; y) ∈ {(3; 4), (9; −2), (1; −10), (−5; −4)}</strong>.'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'So sánh ℤ', q: 'Thứ tự tăng dần đúng của các số −12; 5; 0; −3; −18 là:', opts: ['−3; −12; −18; 0; 5', '−18; −12; −3; 0; 5', '0; −3; −12; −18; 5', '5; 0; −3; −12; −18'], ans: 1, exp: 'Từ trái sang phải trên trục số: −18 < −12 < −3 < 0 < 5.' },
+          { tag: 'Dấu ngoặc', q: 'Giá trị của 25 − (25 − 17) + (−17) bằng:', opts: ['0', '34', '−34', '50'], ans: 0, exp: 'Phá ngoặc đổi dấu: 25 − 25 + 17 − 17 = 0.' },
+          { tag: 'Nhân số nguyên', q: 'Tích (−4) · (−25) · (−7) bằng:', opts: ['700', '−700', '−175', '175'], ans: 1, exp: '(−4)·(−25) = +100; sau đó 100·(−7) = −700.' },
+          { tag: 'Đổi bối cảnh thực tế', q: 'Nhiệt độ Sapa lúc tối là −2°C, đến sáng giảm thêm 5°C. Nhiệt độ lúc sáng là:', opts: ['3°C', '−7°C', '7°C', '−3°C'], ans: 1, exp: 'Giảm thêm 5°C là −2 − 5 = −2 + (−5) = −7°C.' },
+          { tag: 'Ước nguyên', q: 'Số nguyên 5 có tất cả bao nhiêu ước trong tập hợp ℤ?', opts: ['2 ước', '3 ước', '4 ước', '5 ước'], ans: 2, exp: 'Trong ℤ, Ư(5) = {−5; −1; 1; 5} có đúng 4 ước.' }
+        ],
+        onLabInit: function () { updateIntSim(); if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-ch03', true); }
+      });
+    });
+  </script>
+</body>
+</html>

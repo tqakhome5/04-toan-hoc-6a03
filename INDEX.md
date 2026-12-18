@@ -9,35 +9,33 @@
 
 | STT | Chủ đề / Phân môn | Tên sản phẩm / Bài học | File nguồn | Trạng thái | Ghi chú |
 | :---: | :---: | :--- | :--- | :---: | :--- |
-| 1 | Hạ tầng | Cổng Học Tập Toán 6 (Atlas v3.3.2) | [index.html](index.html) | ✅ Sẵn sàng | Mindmap Stage SVG (Desktop ngang + Mobile dọc), `SubjectProgress` sống, thẻ `▶️ Học tiếp`, 9 chương SGK & 8 chuyên đề Nâng cao (0 thẻ chết) |
-| 2 | Ôn thi tổng hợp | Trung tâm Tổng quan & Ôn thi 10 điểm Toán 6 (Atlas v3.3.2) | [toan-tong-quan-on-thi.html](toan-tong-quan-on-thi.html) | ✅ Sẵn sàng | Thanh Cấp bậc 4 hạng, 4 Nguyên lý gốc + Transfer Check, Mind Map Stage 9 chương, Đấu Phản xạ 60s (24 câu Combo Streak), 5 Lab SVG Split-Workbench (Trục số · TSNT/ƯCLN–BCNN · Phân số · Thước đo góc · Đối xứng), 6 Bẫy + Bảng Che Ô + 16 Flashcard, 9 Tự luận (Step-by-step ↔ Flashcard Active Recall), Đề thi thử 20 câu thang 10 |
-| 3 | Hạ tầng Atlas v3.3.2 | Giao diện Warm Interactive Lab v3.3.2 (Toán 6) | [assets/theme-warm-lab.css](assets/theme-warm-lab.css) | ✅ Sẵn sàng | Sidebar liền mạch `100vh` kéo giãn `256–390px`, Active Path Beacon đỏ trầm, Mindmap Stage AA, Split-Workbench & bảng màu Toán 6 |
-| 4 | Hạ tầng Atlas v3.3.2 | Cấu hình Cây Tri Thức & Chỉ mục Toán 6 | [assets/atlas-data.js](assets/atlas-data.js) | ✅ Sẵn sàng | `currentSlug: 'toan-hoc-6'`, `storagePrefix: 'toan6'`, 43 bài SGK + 8 CĐ Nâng cao trong `lessonsIndex`, `legacyHashMap` |
-| 5 | Hạ tầng Atlas v3.3.2 | Động cơ Cây Tri Thức Atlas v3.3.1 (Dùng chung 6A03) | [assets/atlas-nav.js](assets/atlas-nav.js) | ✅ Sẵn sàng | Sidebar kéo giãn `#atlasResizeHandle`, Breadcrumb 4 tầng, Bottom Pager, Mobile Node Bar, Smart Search `Ctrl K` |
-| 6 | Hạ tầng | Thư viện dùng chung (Dark Mode + TTS + `SubjectProgress` v3.1+) | [assets/common.js](assets/common.js) | ✅ Sẵn sàng | Key `toan_6_theme`, TTS `< 170` ký tự, `#ttsBar`, lưu tiến độ xuyên trang & lá `✓` |
-| 7 | Hạ tầng | Quy tắc Fast-Path, Atlas v3.3.2 & GitHub Issues | [GEMINI.md](GEMINI.md) | ✅ Sẵn sàng | 6 quy tắc tối ưu tốc độ, 9 Luật Thép & xuất bản |
-| 8 | Tư liệu nền | Thông tin sách, hướng dẫn & offset 3 cuốn | [00-thong-tin-sach.md](00-mo-dau/00-thong-tin-sach.md) | ✅ Sẵn sàng | Đã kiểm chứng offset cả 3 cuốn |
+| 1 | Hạ tầng | Cổng Bản đồ Toán 6 (Gọn 1,5 màn hình · 45 ⭐) | [index.html](index.html) | ✅ Sẵn sàng | Mindmap Stage SVG 9 chương click vào thẳng trang học, `▶️ Học tiếp`, lưới 9 chương HK1/HK2 |
+| 2 | Học kì I · Tập 1 | Chương I: Tập hợp số tự nhiên ℕ (Bài 1–7) | [chuong-01-so-tu-nhien.html](chuong-01-so-tu-nhien.html) | ✅ Sẵn sàng | 4 chặng: Lý thuyết + Che ô · Lab Tháp Lũy thừa & Bóc ngoặc · Bẫy & Tự luận 9–10đ · Quiz 5⭐ |
+| 3 | Học kì I · Tập 1 | Chương II: Tính chia hết & ƯCLN–BCNN (Bài 8–12) | [chuong-02-chia-het.html](chuong-02-chia-het.html) | ✅ Sẵn sàng | 4 chặng: Lý thuyết + Che ô · Lab Phân tích TSNT ƯCLN–BCNN · Bẫy & Tự luận NSHM · Quiz 5⭐ |
+| 4 | Học kì I · Tập 1 | Chương III: Số nguyên ℤ (Bài 13–17) | [chuong-03-so-nguyen.html](chuong-03-so-nguyen.html) | ✅ Sẵn sàng | 4 chặng: Lý thuyết + Che ô · Lab Trục số nguyên ℤ · Bẫy & Nghiệm nguyên NSHM · Quiz 5⭐ |
+| 5 | Học kì I · Tập 1 | Chương IV: Hình phẳng thực tiễn (Bài 18–20) | [chuong-04-hinh-phang.html](chuong-04-hinh-phang.html) | ✅ Sẵn sàng | 4 chặng: Lý thuyết + Che ô · Lab Co giãn Diện tích 4 tứ giác · Bẫy & Cắt ghép NSHM · Quiz 5⭐ |
+| 6 | Học kì I · Tập 1 | Chương V: Tính đối xứng hình phẳng (Bài 21–22) | [chuong-05-doi-xung.html](chuong-05-doi-xung.html) | ✅ Sẵn sàng | 4 chặng: Lý thuyết + Che ô · Lab Gấp trục & Quay 180° Tâm O · Bẫy & Chữ cái ĐX · Quiz 5⭐ |
+| 7 | Học kì II · Tập 2 | Chương VI: Phân số & Hỗn số dương (Bài 23–27) | [chuong-06-phan-so.html](chuong-06-phan-so.html) | ✅ Sẵn sàng | 4 chặng: Lý thuyết + Che ô · Lab Cắt chia & Quy đồng BCNN · Khử liên tiếp 10đ · Quiz 5⭐ |
+| 8 | Học kì II · Tập 2 | Chương VII: Số thập phân & Tỉ số % (Bài 28–31) | [chuong-07-so-thap-phan.html](chuong-07-so-thap-phan.html) | ✅ Sẵn sàng | 4 chặng: Lý thuyết + Che ô · Lab Trục Làm tròn & Thanh Giảm giá % · Bài Dưa hấu NSHM · Quiz 5⭐ |
+| 9 | Học kì II · Tập 2 | Chương VIII: Hình học cơ bản (Bài 32–37) | [chuong-08-hinh-co-ban.html](chuong-08-hinh-co-ban.html) | ✅ Sẵn sàng | 4 chặng: Lý thuyết + Che ô · Lab Thước góc 180° & Trung điểm · Đếm đường thẳng 10đ · Quiz 5⭐ |
+| 10 | Học kì II · Tập 2 | Chương IX: Dữ liệu & Xác suất thực nghiệm (Bài 38–43) | [chuong-09-xac-suat.html](chuong-09-xac-suat.html) | ✅ Sẵn sàng | 4 chặng: Lý thuyết + Che ô · Lab Tung xu/Xúc xắc & Biểu đồ cột sống · Bài 2 xúc xắc · Quiz 5⭐ |
+| 11 | Đấu trường Tổng ôn | Trung tâm Ôn thi 10 điểm Toán 6 (4 chặng gọn) | [toan-tong-quan-on-thi.html](toan-tong-quan-on-thi.html) | ✅ Sẵn sàng | Thanh Cấp bậc 4 hạng, 4 Nguyên lý + Che ô + Lối tắt 9 Lab, Phản xạ 60s (24 câu), 16 Flashcard + 9 Tự luận, Đề thi thử 20 câu (1 câu/màn) |
+| 12 | Hạ tầng Atlas v3.3.2 | Động cơ dùng chung 9 Chương (`ChapterEngine`) | [assets/chapter-engine.js](assets/chapter-engine.js) | ✅ Sẵn sàng | Render thống nhất 4 chặng, Che ô, Tự luận Step-by-step, Quiz 5⭐ đồng bộ `SubjectProgress` |
+| 13 | Hạ tầng Atlas v3.3.2 | Giao diện, Cây Tri Thức & Tiện ích dùng chung | [assets/theme-warm-lab.css](assets/theme-warm-lab.css), [assets/atlas-data.js](assets/atlas-data.js), [assets/atlas-nav.js](assets/atlas-nav.js), [assets/common.js](assets/common.js) | ✅ Sẵn sàng | Cây HK1 (Ch. I–V) · HK2 (Ch. VI–IX) · Ôn thi 10đ, 51 chỉ mục 1-1, `SubjectProgress` v3.1+ |
+| 14 | Hạ tầng & Tư liệu | Quy tắc Fast-Path & Thông tin 3 cuốn sách | [GEMINI.md](GEMINI.md), [00-thong-tin-sach.md](00-mo-dau/00-thong-tin-sach.md) | ✅ Sẵn sàng | Chuẩn Atlas v3.3.2, 9 Luật Thép & offset 3 cuốn |
 
-### CODE MAP (Định vị mã nguồn cho các file HTML tổng hợp > 500 dòng)
+### CODE MAP (Định vị mã nguồn cho các file HTML > 500 dòng)
+
+*(Lưu ý: `index.html` và cả 9 trang Chương `chuong-01` → `chuong-09` đều tinh gọn `< 400` dòng nhờ động cơ dùng chung `assets/chapter-engine.js`.)*
 
 | File HTML | Khu vực / Section | Khoảng dòng (`StartLine–EndLine`) | Ghi chú nhanh |
 | :--- | :--- | :---: | :--- |
-| `index.html` | Header, Masthead, `▶️ Học tiếp` & Thanh tiến độ sống | `L89–L192` | `khtn-header`, `resumeCard`, `SubjectProgress` 4 chỉ số, 4 lối tắt |
-| `index.html` | Mindmap Stage SVG tổng 4 trụ cột (Desktop & Mobile) | `L194–L352` | `.khtn-mindmap-stage` tự thích ứng Light/Dark AA, click nhảy chương |
-| `index.html` | Bộ lọc Segmented & 3 Khu vực (Tập 1, Tập 2, Nâng cao) | `L354–L427` | `setAreaFilter()`, 9 chương SGK & 8 chuyên đề Nâng cao |
-| `index.html` | JS: Dữ liệu 9 Chương, 8 CĐ Nâng cao, Atlas Route & Progress | `L439–L878` | `TAP1_CHAPTERS`, `TAP2_CHAPTERS`, `NANG_CAO_TOPICS`, `onAtlasRoute`, `renderLiveProgress` |
-| `toan-tong-quan-on-thi.html` | Header, Masthead & Thanh Cấp bậc 4 hạng (Lớp 1) | `L199–L263` | `khtn-rank-card`, 4 hạng `0%–100%` |
-| `toan-tong-quan-on-thi.html` | Chặng 1: 4 Nguyên lý gốc, Transfer Check & Mind Map Stage | `L265–L421` | `principlesGrid`, `transferCheckList`, `#mindmapSvg` trong `.khtn-mindmap-stage` |
-| `toan-tong-quan-on-thi.html` | Chặng 2: Đấu Phản xạ 60 giây Combo Streak (Lớp 2) | `L423–L465` | `.khtn-blitz-box`, HUD, nút Bật/Tắt âm thanh Web Audio |
-| `toan-tong-quan-on-thi.html` | Chặng 3: 5 Phòng Lab SVG Split-Workbench (`.khtn-lab-split`) | `L467–L687` | Trục số · TSNT/ƯCLN–BCNN · Phân số · Thước đo góc 180° · Đối xứng |
-| `toan-tong-quan-on-thi.html` | Chặng 4: 6 Bẫy, Bảng Che Ô tự kiểm tra & 16 Flashcard | `L689–L790` | `trapsGrid`, `#formulaMaskTable` (`.khtn-mask-active`), `flashcardsGrid` |
-| `toan-tong-quan-on-thi.html` | Chặng 5: 9 Tự luận song song (Step-by-step ↔ Flashcard) | `L792–L826` | `essayList` & `essayFlashcardStage` |
-| `toan-tong-quan-on-thi.html` | Chặng 6: Đề thi thử 20 câu thang 10 (1 câu / Cả đề) | `L828–L877` | `examScoreBox`, `examQuestionsContainer`, `retryWrongBtnBottom` |
-| `toan-tong-quan-on-thi.html` | JS: Atlas Route, Cấp bậc, Nguyên lý gốc & Mind Map | `L888–L1244` | `switchTab`, `onAtlasRoute`, `PRINCIPLES`, `TRANSFER_CHECKS`, `updateRankBar`, `MIND_NODES` |
-| `toan-tong-quan-on-thi.html` | JS: Đấu Phản xạ 60s Combo Streak (24 câu + Web Audio) | `L1246–L1483` | `BLITZ_BANK`, `playTone`, `startBlitz`, `answerBlitz`, `finishBlitz` |
-| `toan-tong-quan-on-thi.html` | JS: 5 Phòng Lab SVG tương tác | `L1485–L1930` | `updateIntSim`, `updatePrimeSim`, `updateFracSim`, `updateAngleSim`, `renderSymSvg` |
-| `toan-tong-quan-on-thi.html` | JS: 6 Bẫy, Bảng Che Ô, 16 Flashcard & 9 Tự luận | `L1932–L2341` | `TRAPS`, `toggleMaskTable`, `FLASHCARDS`, `ESSAYS`, `rateEssayMastery` |
-| `toan-tong-quan-on-thi.html` | JS: Đề thi thử 20 câu, Chấm thang 10 & Khởi tạo | `L2343–L2564` | `EXAM_QUESTIONS`, `gradeExam`, `retryWrongQuestions`, `SubjectProgress.saveExamScore` |
+| `toan-tong-quan-on-thi.html` | Header, Masthead & Thanh Cấp bậc 4 hạng | `L47–L89` | `khtn-rank-card`, tích lũy sao 9 chương + điểm thi |
+| `toan-tong-quan-on-thi.html` | Chặng 1: 4 Nguyên lý gốc, Transfer Check, Che ô & Cổng 9 Lab | `L91–L159` | `principlesGrid`, `#formulaMaskTable`, 9 lối tắt sang 9 Lab Chương |
+| `toan-tong-quan-on-thi.html` | Chặng 2: Đấu Phản xạ 60s Combo Streak (24 câu) | `L161–L192` | `.khtn-blitz-box`, HUD, Web Audio bật/tắt |
+| `toan-tong-quan-on-thi.html` | Chặng 3: 16 Flashcard Công thức & 9 Tự luận Active Recall | `L194–L217` | 1 chế độ/lần (`essays-fc` / `essays-list` / `cards-16`) |
+| `toan-tong-quan-on-thi.html` | Chặng 4: Đề thi thử 20 câu (Mặc định 1 câu/màn) | `L219–L253` | `examViewMode='single'`, chấm thang 10, làm lại câu sai |
+| `toan-tong-quan-on-thi.html` | JS: Atlas Route, Nguyên lý, Blitz 60s, Active Recall & Exam | `L266–L707` | `BLITZ_BANK` (`L359`), `FLASHCARDS`/`ESSAYS` (`L461`), `EXAM_QUESTIONS` (`L577`) |
 
 ---
 

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="toan_6_theme" />
+  <title>Chương VII: Số thập phân &amp; Tỉ số % — Toán học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } } };
+  </script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+</head>
+<body id="top" class="khtn-page antialiased" data-subject="tap-2">
+  <header class="khtn-header">
+    <div class="max-w-6xl mx-auto px-4 khtn-header-inner">
+      <a href="index.html" class="khtn-back-link"><span>←</span><span>Bản đồ Toán 6</span></a>
+      <div class="khtn-header-actions">
+        <span id="chStarStatus" class="hidden sm:inline text-sm font-extrabold khtn-nums mr-1" style="color: var(--sub-nangcao);"></span>
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn"><span>🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-pressed="false"><span id="themeIcon">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6 flex-1">
+    <div class="space-y-1">
+      <h1 class="text-2xl sm:text-3xl font-extrabold">💯 Chương VII · Số thập phân &amp; Tỉ số phần trăm (Bài 28–31)</h1>
+      <p class="text-base khtn-muted">Học kì II · SGK Toán 6 Tập 2 — Nguyên lý gốc về số thập phân âm–dương, quy tắc làm tròn, ước lượng và tỉ số phần trăm.</p>
+    </div>
+
+    <section id="panel-ly-thuyet" class="space-y-6"><div id="chTheoryMount" class="space-y-6"></div></section>
+
+    <section id="panel-lab" class="hidden space-y-5">
+      <article class="khtn-surface p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold">🧪 Lab Chương VII · Trục Làm tròn số &amp; Thanh Giảm giá % trực quan</h2>
+            <p class="text-base khtn-muted">Kéo số thập phân để xem quy tắc làm tròn ≥ 5 hút về mốc nào, hoặc thử mô phỏng giá mua hàng sau giảm %!</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="setDecPreset(14.27, 400, 15)" class="toan-preset-btn">14,27 &amp; Giảm 15%</button>
+            <button type="button" onclick="setDecPreset(14.54, 500, 20)" class="toan-preset-btn">14,54 &amp; Giảm 20%</button>
+            <button type="button" onclick="setDecPreset(14.85, 800, 35)" class="toan-preset-btn">14,85 &amp; Giảm 35%</button>
+          </div>
+        </div>
+
+        <div class="khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <svg id="decSvg" viewBox="0 0 580 265" class="w-full h-auto" role="img" aria-label="Trục làm tròn số thập phân và thanh tỉ lệ giảm giá phần trăm"></svg>
+          </div>
+          <div class="khtn-lab-controls">
+            <div class="khtn-surface-soft p-4 space-y-3">
+              <label class="block text-sm font-bold">
+                <span class="flex justify-between mb-1"><span>Số thập phân x (làm tròn phần mười &amp; đơn vị):</span><span id="decXVal" class="text-base font-extrabold khtn-nums" style="color: var(--sub-sohoc);">14,27</span></span>
+                <input id="decX" type="range" min="1400" max="1500" value="1427" oninput="updateDecLab()" class="w-full accent-blue-600" />
+              </label>
+              <label class="block text-sm font-bold">
+                <span class="flex justify-between mb-1"><span>Giá gốc (nghìn đồng):</span><span id="decPriceVal" class="text-base font-extrabold khtn-nums" style="color: var(--sub-tap2);">400 000 đ</span></span>
+                <input id="decPrice" type="range" min="100" max="1000" step="50" value="400" oninput="updateDecLab()" class="w-full accent-emerald-600" />
+              </label>
+              <label class="block text-sm font-bold">
+                <span class="flex justify-between mb-1"><span>Mức giảm giá (%):</span><span id="decPctVal" class="text-base font-extrabold khtn-nums" style="color: var(--active-beacon);">15%</span></span>
+                <input id="decPct" type="range" min="5" max="60" step="5" value="15" oninput="updateDecLab()" class="w-full accent-amber-600" />
+              </label>
+            </div>
+            <div id="decReadout" class="khtn-lab-readout space-y-1.5"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-6"><div id="chEssayMount" class="space-y-6"></div></section>
+    <section id="panel-quiz" class="hidden space-y-5"><div id="chQuizMount" class="space-y-5"></div></section>
+  </main>
+
+  <footer class="border-t khtn-divider mt-8" style="background-color: var(--surface);">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2 text-sm khtn-muted">
+      <a href="chuong-06-phan-so.html" class="font-bold hover:underline">← Chương VI: Phân số</a>
+      <a href="chuong-08-hinh-co-ban.html" class="font-bold hover:underline" style="color: var(--accent);">Sang Chương VIII: Hình học cơ bản →</a>
+    </div>
+  </footer>
+
+  <script>
+    function setDecPreset(x, price, pct) {
+      document.getElementById('decX').value = Math.round(x * 100);
+      document.getElementById('decPrice').value = price;
+      document.getElementById('decPct').value = pct;
+      updateDecLab();
+    }
+    function fmtVn(n) { return String(n).replace('.', ','); }
+    function fmtMoney(k) { return (k * 1000).toLocaleString('vi-VN') + ' đ'; }
+
+    function updateDecLab() {
+      const raw = parseInt(document.getElementById('decX').value, 10);
+      const x = raw / 100;
+      const priceK = parseInt(document.getElementById('decPrice').value, 10);
+      const pct = parseInt(document.getElementById('decPct').value, 10);
+
+      const roundUnit = Math.round(x);
+      const roundTenth = Math.round(x * 10) / 10;
+      const hundredthDigit = raw % 10;
+      const tenthDigit = Math.floor((raw % 100) / 10);
+
+      document.getElementById('decXVal').textContent = fmtVn(x.toFixed(2));
+      document.getElementById('decPriceVal').textContent = fmtMoney(priceK);
+      document.getElementById('decPctVal').textContent = pct + '%';
+
+      const xPos = 45 + ((x - 14) / 1) * 490;
+      const targetUnitX = 45 + (roundUnit - 14) * 490;
+      const payPct = 100 - pct;
+      const payW = (payPct / 100) * 490;
+      const saveW = 490 - payW;
+      const saveK = (priceK * pct) / 100;
+      const payK = priceK - saveK;
+
+      let ticks = '';
+      for (let i = 0; i <= 10; i++) {
+        const tx = 45 + i * 49;
+        const isMid = i === 5;
+        ticks += `<line x1="${tx}" y1="${isMid ? 50 : 56}" x2="${tx}" y2="${isMid ? 74 : 68}" stroke="${isMid ? 'var(--active-beacon)' : 'var(--muted)'}" stroke-width="${isMid ? 2.4 : 1.4}" />`;
+        if (i === 0 || i === 5 || i === 10) {
+          ticks += `<text x="${tx}" y="90" text-anchor="middle" fill="${isMid ? 'var(--active-beacon)' : 'var(--muted)'}" font-size="12" font-weight="700">${fmtVn((14 + i * 0.1).toFixed(1))}</text>`;
+        }
+      }
+
+      document.getElementById('decSvg').innerHTML = `
+        <text x="45" y="26" class="svg-ink" font-size="14" font-weight="800">1) Trục làm tròn số x = ${fmtVn(x.toFixed(2))} (mốc giữa 14,5 là ranh giới làm tròn lên)</text>
+        <line x1="45" y1="62" x2="535" y2="62" stroke="var(--muted)" stroke-width="2.5" />
+        ${ticks}
+        <path d="M ${xPos.toFixed(1)},52 Q ${((xPos + targetUnitX) / 2).toFixed(1)},26 ${targetUnitX.toFixed(1)},52" fill="none" stroke="var(--sub-sohoc)" stroke-width="2.4" stroke-dasharray="5,3" />
+        <circle cx="${xPos.toFixed(1)}" cy="62" r="7.5" fill="var(--sub-sohoc)" stroke="#ffffff" stroke-width="2" />
+        <text x="${xPos.toFixed(1)}" y="110" text-anchor="middle" fill="var(--sub-sohoc)" font-size="12.5" font-weight="800">→ Đơn vị: ${roundUnit} · Phần mười: ${fmtVn(roundTenth.toFixed(1))}</text>
+
+        <line x1="20" y1="138" x2="560" y2="138" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="5,4" />
+        <text x="45" y="166" class="svg-ink" font-size="14" font-weight="800">2) Thanh Tỉ số % (Giá gốc 100% = ${fmtMoney(priceK)})</text>
+        <rect x="45" y="182" width="${payW.toFixed(1)}" height="40" rx="8" fill="var(--sub-tap2)" fill-opacity="0.88" />
+        <rect x="${(45 + payW).toFixed(1)}" y="182" width="${saveW.toFixed(1)}" height="40" rx="8" fill="var(--active-beacon)" fill-opacity="0.88" />
+        <text x="${(45 + payW / 2).toFixed(1)}" y="207" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">Phải trả ${payPct}% (${fmtMoney(payK)})</text>
+        <text x="${(45 + payW + saveW / 2).toFixed(1)}" y="207" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="800">−${pct}%</text>
+        <text x="45" y="246" class="svg-muted" font-size="12.5" font-weight="700">Tiết kiệm được: ${fmtMoney(saveK)} · Phải thanh toán: ${fmtMoney(payK)}</text>
+      `;
+
+      document.getElementById('decReadout').innerHTML = `
+        <div><strong>Làm tròn phần mười:</strong> Chữ số hàng phần trăm là <strong>${hundredthDigit}</strong> (${hundredthDigit >= 5 ? '≥ 5 nên cộng 1' : '< 5 nên giữ nguyên'}) ⇒ <strong>${fmtVn(roundTenth.toFixed(1))}</strong>.</div>
+        <div><strong>Làm tròn hàng đơn vị:</strong> Chữ số hàng phần mười là <strong>${tenthDigit}</strong> (${tenthDigit >= 5 ? '≥ 5 → lên ' + roundUnit : '< 5 → giữ ' + roundUnit}).</div>
+        <div><strong>Giảm giá ${pct}%:</strong> Tiền giảm = ${fmtMoney(saveK)} ⇒ Phải trả <strong style="color: var(--sub-tap2);">${fmtMoney(payK)}</strong>.</div>
+      `;
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      window.ChapterEngine.init({
+        id: 'ch07',
+        code: 'Chương VII',
+        title: 'Số thập phân & Tỉ số phần trăm',
+        principleTitle: 'Nhìn chữ số ngay bên phải để làm tròn — Tính % luôn gắn đúng mốc 100%',
+        principle: 'Khi làm tròn số: chữ số đầu tiên bỏ đi <strong>&lt; 5 thì giữ nguyên</strong>, <strong>≥ 5 thì cộng 1</strong> vào hàng giữ lại. Trong bài toán tăng/giảm phần trăm nhiều bước, mỗi bước % tính trên <strong>giá trị mới ngay trước đó</strong>!',
+        ttsSummary: 'Chương 7: Số thập phân và tỉ số phần trăm. Khi làm tròn số, nhìn chữ số ngay bên phải hàng làm tròn: nhỏ hơn 5 giữ nguyên, từ 5 trở lên cộng thêm 1. Tỉ số phần trăm của a và b bằng a chia b nhân 100 phần trăm. Chú ý tăng 20 phần trăm rồi giảm 20 phần trăm sẽ không về lại giá ban đầu.',
+        lessons: [
+          { num: 'Bài 28', name: 'Số thập phân', pages: 'tr. 28–30', core: 'Phân số thập phân có mẫu là 10, 100, 1000… viết gọn thành số thập phân. Số thập phân âm có số đối dương; so sánh hai số âm thì số có phần số lớn hơn sẽ nhỏ hơn.', example: '−35/100 = −0,35 ; −4,25 < −4,1.' },
+          { num: 'Bài 29', name: 'Tính toán với số thập phân', pages: 'tr. 31–34', core: 'Cộng, trừ, nhân, chia số thập phân âm–dương áp dụng y hệt quy tắc dấu của số nguyên ℤ.', example: '(−2,5) · (−4) = +10 ; (−7,2) : 0,9 = −8.' },
+          { num: 'Bài 30', name: 'Làm tròn và ước lượng', pages: 'tr. 35–37', core: 'Bỏ các chữ số sau hàng làm tròn (nếu ở phần thập phân) hoặc thay bằng chữ số 0 (nếu ở phần nguyên). Chữ số đầu bỏ đi ≥ 5 thì cộng 1 vào hàng giữ lại.', example: '96,367 làm tròn đến hàng phần mười → 96,4; làm tròn đến hàng chục → 100.' },
+          { num: 'Bài 31', name: 'Tỉ số và tỉ số phần trăm', pages: 'tr. 38–40', core: 'Tỉ số % của a và b là <strong>(a / b) · 100%</strong> (nhớ đổi cùng đơn vị!). Tìm a% của M: lấy M · a/100. Tìm M biết a% của M là B: lấy B : (a/100).', example: 'Ba lô 400 000đ giảm 15% ⇒ còn 400 000 · 85% = 340 000đ.' }
+        ],
+        formulaTable: [
+          ['Tỉ số % của a và b', '(a / b) · 100%', 'Luôn đổi a và b về cùng đơn vị đo trước'],
+          ['Tìm a% của số M', 'M · (a / 100)', 'VD: 15% của 400 000đ = 60 000đ'],
+          ['Tìm M biết a% của M là B', 'M = B : (a / 100)', 'VD: Lãi 120 000đ bằng 20% vốn ⇒ Vốn = 600 000đ'],
+          ['Làm tròn đến hàng k', 'Chữ số k+1 ≥ 5 ⇒ cộng 1', 'Phần nguyên thay chữ số bỏ đi bằng số 0']
+        ],
+        traps: [
+          { title: 'Bẫy 1: Quên thay bằng số 0 khi làm tròn phần nguyên', wrong: 'Làm tròn 4 382 đến hàng trăm viết thành 44.', right: 'Phải giữ nguyên độ lớn hàng trăm: 4 382 ≈ <strong>4 400</strong>!' },
+          { title: 'Bẫy 2: Tưởng tăng 20% rồi giảm 20% thì giá không đổi', wrong: 'Nghĩ +20% − 20% = 0% nên giá cuối bằng giá đầu.', right: 'Giảm 20% lần sau tính trên giá 120% (cao hơn!) nên giá cuối chỉ còn 120% · 80% = <strong>96%</strong> (rẻ hơn 4%).' }
+        ],
+        essays: [
+          {
+            id: 'c7-e1', level: 'basic', badge: 'SGK & NSHM Bài 3 · 8 điểm',
+            title: 'Một người bán 4 chiếc đồng hồ cùng loại được tổng tiền lãi 120 000 đồng. Biết tiền lãi bằng 20% giá vốn, tính giá vốn mỗi chiếc đồng hồ.',
+            hint: 'Tìm tiền lãi của 1 chiếc đồng hồ trước, rồi dùng bài toán ngược tìm 100% giá vốn!',
+            steps: [
+              '<strong>Bước 1 (Tiền lãi mỗi chiếc):</strong> 120 000 : 4 = 30 000 (đồng).',
+              '<strong>Bước 2 (Tìm giá vốn 100%):</strong> Vì 30 000 đồng bằng 20% giá vốn nên giá vốn 1 chiếc là: 30 000 : 20% = 30 000 · 100 : 20 = <strong>150 000 (đồng)</strong> ✓.'
+            ]
+          },
+          {
+            id: 'c7-e2', level: 'adv', badge: '🚀 Nâng cao 9–10đ (NSHM Bài 15 & 17)',
+            title: 'Một quả dưa hấu nặng 1 kg chứa 93% nước. Một tuần sau phơi bớt hơi nước, tỉ lệ nước còn 90%. Hỏi quả dưa lúc này nặng bao nhiêu gam?',
+            hint: 'Tìm đại lượng KHÔNG ĐỔI: phần "cùi dưa khô" (không phải nước) không hề bay hơi!',
+            steps: [
+              '<strong>Bước 1 (Tìm khối lượng phần khô không đổi):</strong> Đổi 1 kg = 1 000 g. Lúc đầu phần khô chiếm 100% − 93% = 7% ⇒ Khối lượng phần khô = 1 000 · 7% = <strong>70 (g)</strong>.',
+              '<strong>Bước 2 (Tỉ lệ phần khô sau 1 tuần):</strong> Lúc sau nước chiếm 90% nên 70 g phần khô ứng với 100% − 90% = <strong>10%</strong> khối lượng mới.',
+              '<strong>Bước 3 (Tính khối lượng quả dưa mới):</strong> 70 : 10% = <strong>700 (gam)</strong> ✓.'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Làm tròn số', q: 'Làm tròn số 96,367 đến hàng phần mười ta được:', opts: ['96,3', '96,4', '96,37', '100'], ans: 1, exp: 'Chữ số hàng phần trăm là 6 ≥ 5 nên cộng 1 vào hàng phần mười → 96,4.' },
+          { tag: 'Làm tròn phần nguyên', q: 'Làm tròn số 25 480 đến hàng nghìn ta được:', opts: ['25', '25 000', '25 500', '26 000'], ans: 1, exp: 'Chữ số hàng trăm là 4 < 5 nên giữ nguyên hàng nghìn và thay 3 số sau bằng 0 → 25 000.' },
+          { tag: 'Giảm giá thực tế', q: 'Chiếc ba lô giá 400 000đ giảm giá 15%. Số tiền phải trả là:', opts: ['385 000đ', '340 000đ', '360 000đ', '60 000đ'], ans: 1, exp: 'Tiền giảm 60 000đ ⇒ phải trả 400 000 − 60 000 = 340 000đ.' },
+          { tag: 'Đổi đơn vị tỉ số %', q: 'Tỉ số phần trăm của 30 cm và 1,5 m là:', opts: ['20%', '2%', '50%', '30%'], ans: 0, exp: 'Đổi 1,5 m = 150 cm ⇒ (30 / 150) · 100% = 20%.' },
+          { tag: 'Bẫy tăng giảm %', q: 'Giá món đồ tăng 20% rồi sau đó giảm 20%. So với giá ban đầu, giá cuối cùng:', opts: ['Bằng giá ban đầu', 'Rẻ hơn 4%', 'Đắt hơn 4%', 'Rẻ hơn 2%'], ans: 1, exp: '100% → tăng 20% thành 120% → giảm 20% còn 120% · 80% = 96% (rẻ hơn 4%).' }
+        ],
+        onLabInit: function () { updateDecLab(); if (window.SubjectProgress) window.SubjectProgress.markTaskDone('lab-ch07', true); }
+      });
+    });
+  </script>
+</body>
+</html>
