@@ -119,6 +119,11 @@
     document.addEventListener('DOMContentLoaded', function () {
       window.ChapterEngine.init({
         id: 'ch05',
+        bridge: {
+          prev: { href: 'chuong-04-hinh-phang.html', label: 'Ch. IV · Hình phẳng thực tiễn' },
+          next: { href: 'chuong-08-hinh-co-ban.html', label: 'Ch. VIII · Hình học cơ bản (HK2)' },
+          why: 'Khám phá vẻ đẹp cân bằng của các hình Chương IV qua phép gấp đôi (trục) và quay 180° (tâm).'
+        },
         code: 'Chương V',
         title: 'Tính đối xứng của hình phẳng trong tự nhiên',
         principleTitle: 'Trục đối xứng = Gấp đôi trùng khít · Tâm đối xứng = Quay 180° trùng chính nó',

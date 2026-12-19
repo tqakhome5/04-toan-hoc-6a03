@@ -183,6 +183,11 @@
     document.addEventListener('DOMContentLoaded', function () {
       window.ChapterEngine.init({
         id: 'ch04',
+        bridge: {
+          prev: { href: 'chuong-01-so-tu-nhien.html', label: 'Ch. I · Phép tính & Đơn vị đo' },
+          next: { href: 'chuong-05-doi-xung.html', label: 'Ch. V · Tính đối xứng hình phẳng' },
+          why: 'Kết nối hình học thực tiễn quanh ta: nhận dạng đa giác đều, tứ giác và quy diện tích về cắt ghép.'
+        },
         code: 'Chương IV',
         title: 'Một số hình phẳng trong thực tiễn',
         principleTitle: 'Đổi cùng đơn vị đo — Tách hình lạ thành hình quen',

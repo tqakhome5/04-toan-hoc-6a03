@@ -162,6 +162,11 @@
     document.addEventListener('DOMContentLoaded', function () {
       window.ChapterEngine.init({
         id: 'ch01',
+        bridge: {
+          prev: null,
+          next: { href: 'chuong-02-chia-het.html', label: 'Ch. II · Tính chia hết & ƯCLN–BCNN' },
+          why: 'Nền móng số học lớp 6: tập hợp, lũy thừa và thứ tự phép tính dùng xuyên suốt mọi chương sau.'
+        },
         code: 'Chương I',
         title: 'Tập hợp các số tự nhiên ℕ',
         principleTitle: 'Nhân lặp là Lũy thừa — Tính đúng thứ tự là bất bại',

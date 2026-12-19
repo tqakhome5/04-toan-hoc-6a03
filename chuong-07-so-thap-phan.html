@@ -158,6 +158,11 @@
     document.addEventListener('DOMContentLoaded', function () {
       window.ChapterEngine.init({
         id: 'ch07',
+        bridge: {
+          prev: { href: 'chuong-06-phan-so.html', label: 'Ch. VI · Phân số' },
+          next: { href: 'chuong-09-xac-suat.html', label: 'Ch. IX · Dữ liệu & Xác suất' },
+          why: 'Viết gọn phân số mẫu 10, 100 thành số thập phân để tính tiền, giảm giá %, lãi suất và tỉ lệ thống kê.'
+        },
         code: 'Chương VII',
         title: 'Số thập phân & Tỉ số phần trăm',
         principleTitle: 'Nhìn chữ số ngay bên phải để làm tròn — Tính % luôn gắn đúng mốc 100%',

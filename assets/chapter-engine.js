@@ -1,8 +1,10 @@
 /**
- * assets/chapter-engine.js — Động Cơ Dùng Chung Cho 9 Trang Chương Toán Học 6 (6A03)
- * Chuẩn Atlas v3.3.2 & 9 Luật Thép:
- * - 1 Màn hình = 1 Chặng gọn (#ly-thuyet | #lab | #tu-luan | #quiz) chuyển bằng Cây Tri Thức dọc + Bottom Pager
- * - 0 thanh tab ngang trùng lặp, Typography 16px / sàn >= 14px, SubjectProgress lưu sao ⭐ xuyên trang
+ * assets/chapter-engine.js — Động Cơ Chương Dùng Chung Đa Môn (sgk-to-web v4.0 · Atlas v3.3.2)
+ * Áp dụng đồng nhất cho mọi môn lớp 6A03 (Toán, KHTN, Tin học, Lịch sử & Địa lí, Ngữ văn, Tiếng Anh):
+ * - 1 Màn hình = 1 Chặng bất biến (#ly-thuyet | #lab | #tu-luan | #quiz) nối 2 chiều với Cây Tri Thức dọc + Bottom Pager
+ * - Nhịp 1 (Ôn nhanh 5 phút trước khi làm phiếu): Dải Nhảy nhanh theo Bài (.ch-lesson-jump) + Thanh Cầu nối nhân–quả Chương (.ch-bridge-bar)
+ * - Nhịp 2 (Chốt cả Chương): Nguyên lý gốc + Bảng Che ô + Lab Split-Workbench + Bẫy & Tự luận song song (SGK + Nâng cao) + Quiz 5 sao
+ * - 0 thanh tab ngang trùng lặp, Typography 16px / sàn >= 14px, SubjectProgress lưu bền vững xuyên trang
  */
 (function () {
   'use strict';
@@ -14,7 +16,8 @@
     maskOn: false,
     quizAnswers: {},
     quizGraded: false,
-    activeQuizIdxList: []
+    activeQuizIdxList: [],
+    focusedLessonIdx: -1
   };
 
   function esc(s) {
@@ -25,12 +28,9 @@
       .replace(/"/g, '&quot;');
   }
 
-  function escAttr(s) {
-    return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ');
-  }
-
   function resolvePanel(rawHash) {
     var clean = String(rawHash || '').replace(/^#/, '').trim();
+    if (clean.indexOf('bai-') === 0) return 'ly-thuyet';
     return PANELS.indexOf(clean) !== -1 ? clean : 'ly-thuyet';
   }
 
@@ -45,6 +45,29 @@
     }
   }
 
+  function focusLessonByIndex(idx, shouldScroll) {
+    var box = document.getElementById('chTheoryMount');
+    if (!box) return;
+    state.focusedLessonIdx = idx;
+
+    box.querySelectorAll('.ch-jump-pill').forEach(function (btn) {
+      var bi = parseInt(btn.getAttribute('data-jump-lesson'), 10);
+      var active = bi === idx;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    box.querySelectorAll('.ch-lesson-card').forEach(function (card) {
+      var ci = parseInt(card.getAttribute('data-lesson-idx'), 10);
+      card.classList.toggle('is-jump-focus', ci === idx);
+    });
+
+    var targetCard = document.getElementById('ch-bai-' + idx);
+    if (targetCard && shouldScroll) {
+      targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
   function renderHeaderStats() {
     var cfg = state.cfg;
     var api = window.SubjectProgress;
@@ -52,7 +75,8 @@
     var prinBtn = document.getElementById('chPrincipleBtn');
     if (api && starEl) {
       var rec = api.getLessonStars(cfg.id);
-      starEl.textContent = rec && rec.stars > 0 ? ('⭐ ' + rec.stars + ' / 5 sao') : 'Chưa làm Quiz (0/5 ⭐)';
+      var totalQ = (cfg.quiz && cfg.quiz.length) ? cfg.quiz.length : 5;
+      starEl.textContent = rec && rec.stars > 0 ? ('⭐ ' + rec.stars + ' / ' + totalQ + ' sao') : ('Chưa làm Quiz (0/' + totalQ + ' ⭐)');
     }
     if (api && prinBtn) {
       var all = api.getAll();
@@ -62,18 +86,52 @@
     }
   }
 
+  function renderBridgeHtml(cfg) {
+    var br = cfg.bridge;
+    if (!br) return '';
+    var prevHtml = br.prev
+      ? '<a href="' + esc(br.prev.href) + '" class="ch-bridge-link"><span class="ch-bridge-meta">← Nền tảng trước</span><span class="ch-bridge-label">' + esc(br.prev.label) + '</span></a>'
+      : '<div class="ch-bridge-edge"><span class="ch-bridge-meta">🚩 Điểm xuất phát</span><span class="ch-bridge-label">Chương mở đầu năm học</span></div>';
+    var nextHtml = br.next
+      ? '<a href="' + esc(br.next.href) + '" class="ch-bridge-link ch-bridge-link-right"><span class="ch-bridge-meta">Mở đường sang →</span><span class="ch-bridge-label">' + esc(br.next.label) + '</span></a>'
+      : '<div class="ch-bridge-edge ch-bridge-link-right"><span class="ch-bridge-meta">🏆 Chặng về đích</span><span class="ch-bridge-label">Tổng ôn &amp; Luyện thi 10đ</span></div>';
+    var midHtml =
+      '<div class="ch-bridge-center">' +
+        '<span class="ch-bridge-meta">🧭 Vị trí trên Cây Tri Thức · ' + esc(cfg.code) + '</span>' +
+        '<p class="text-base font-semibold leading-snug">' + esc(br.why) + '</p>' +
+      '</div>';
+
+    return '<section aria-label="Cầu nối liên chương" class="ch-bridge-bar">' + prevHtml + midHtml + nextHtml + '</section>';
+  }
+
   function renderTheory() {
     var cfg = state.cfg;
     var box = document.getElementById('chTheoryMount');
     if (!box) return;
 
+    var lessons = cfg.lessons || [];
     var ttsFull = cfg.ttsSummary || (cfg.title + '. Nguyên lý gốc: ' + cfg.principle);
-    var lessonsHtml = (cfg.lessons || []).map(function (ls) {
+
+    var jumpHtml = lessons.length > 1 ? (
+      '<div class="ch-lesson-jump" role="region" aria-label="Nhảy nhanh tới bài học tối nay">' +
+        '<div class="ch-lesson-jump-head">' +
+          '<span class="text-sm font-extrabold" style="color: var(--page-accent);">⚡ Ôn nhanh 5 phút trước khi làm phiếu:</span>' +
+          '<span class="text-sm khtn-muted">Bấm đúng bài học hôm nay để nhảy thẳng tới khung kiến thức</span>' +
+        '</div>' +
+        '<div class="ch-lesson-jump-list">' +
+          lessons.map(function (ls, idx) {
+            return '<button type="button" class="ch-jump-pill" data-jump-lesson="' + idx + '" aria-pressed="false" title="' + esc(ls.num + ': ' + ls.name) + '">' + esc(ls.num) + '</button>';
+          }).join('') +
+        '</div>' +
+      '</div>'
+    ) : '';
+
+    var lessonsHtml = lessons.map(function (ls, idx) {
       return (
-        '<article class="khtn-surface p-4 sm:p-5 space-y-2.5" style="border-top: 2.5px solid var(--page-accent);">' +
+        '<article id="ch-bai-' + idx + '" data-lesson-idx="' + idx + '" class="khtn-surface ch-lesson-card p-4 sm:p-5 space-y-2.5" style="border-top: 2.5px solid var(--page-accent);">' +
           '<div class="flex flex-wrap items-baseline justify-between gap-2">' +
             '<h3 class="text-lg font-extrabold leading-snug"><span style="color: var(--page-accent);">' + esc(ls.num) + '.</span> ' + esc(ls.name) + '</h3>' +
-            '<span class="text-sm font-semibold khtn-muted">SGK ' + esc(ls.pages) + '</span>' +
+            '<span class="text-sm font-semibold khtn-muted">' + esc(ls.pages ? ('SGK ' + ls.pages) : '') + '</span>' +
           '</div>' +
           '<p class="text-base">' + ls.core + '</p>' +
           '<div class="khtn-surface-soft p-3 text-base"><strong>Ví dụ mẫu:</strong> ' + ls.example + '</div>' +
@@ -91,6 +149,9 @@
       );
     }).join('');
 
+    var formulaHeading = cfg.formulaHeading || '🙈 Bảng Công thức nhanh — Chế độ Che ô tự kiểm tra';
+    var formulaCols = cfg.formulaCols || ['Nội dung', 'Công thức / Quy tắc chuẩn', 'Ghi nhớ nhanh'];
+
     box.innerHTML =
       '<div class="khtn-masthead space-y-3">' +
         '<div class="flex flex-wrap items-start justify-between gap-3">' +
@@ -105,15 +166,17 @@
           '</div>' +
         '</div>' +
       '</div>' +
+      renderBridgeHtml(cfg) +
       '<div class="space-y-3">' +
-        '<h2 class="text-xl font-extrabold">📖 Hệ thống kiến thức cốt lõi (' + (cfg.lessons || []).length + ' bài SGK)</h2>' +
+        '<h2 class="text-xl font-extrabold">📖 Hệ thống kiến thức cốt lõi (' + lessons.length + ' bài SGK)</h2>' +
+        jumpHtml +
         '<div class="grid md:grid-cols-2 gap-4">' + lessonsHtml + '</div>' +
       '</div>' +
       (maskRows ? (
         '<div class="khtn-surface p-5 space-y-3">' +
           '<div class="khtn-mask-bar">' +
             '<div>' +
-              '<h2 class="text-xl font-extrabold">🙈 Bảng Công thức nhanh — Chế độ Che ô tự kiểm tra</h2>' +
+              '<h2 class="text-xl font-extrabold">' + formulaHeading + '</h2>' +
               '<p class="text-base khtn-muted">Bật che ô, tự nhẩm rồi chạm từng ô để mở đáp án.</p>' +
             '</div>' +
             '<div class="flex flex-wrap gap-2">' +
@@ -123,12 +186,19 @@
           '</div>' +
           '<div class="overflow-x-auto">' +
             '<table id="chMaskTable" class="toan-table">' +
-              '<thead><tr><th>Nội dung</th><th>Công thức / Quy tắc chuẩn</th><th>Ghi nhớ nhanh</th></tr></thead>' +
+              '<thead><tr><th>' + esc(formulaCols[0]) + '</th><th>' + esc(formulaCols[1]) + '</th><th>' + esc(formulaCols[2]) + '</th></tr></thead>' +
               '<tbody>' + maskRows + '</tbody>' +
             '</table>' +
           '</div>' +
         '</div>'
       ) : '');
+
+    box.querySelectorAll('.ch-jump-pill').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var idx = parseInt(btn.getAttribute('data-jump-lesson'), 10);
+        focusLessonByIndex(idx, true);
+      });
+    });
 
     var pBtn = document.getElementById('chPrincipleBtn');
     if (pBtn) {
@@ -179,6 +249,9 @@
     var box = document.getElementById('chEssayMount');
     if (!box) return;
 
+    var trapsHeading = cfg.trapsHeading || ('⚠️ Bẫy hay mất điểm ở ' + esc(cfg.code));
+    var essaysHeading = cfg.essaysHeading || '✍️ Tự luận chuẩn Barem (SGK &amp; Nâng cao 9–10đ)';
+
     var trapsHtml = (cfg.traps || []).map(function (t) {
       return (
         '<article class="khtn-surface p-5 space-y-3">' +
@@ -209,9 +282,9 @@
           }).join('') + '</div>';
 
       return (
-        '<article class="khtn-surface p-5 space-y-4" style="border-top: 3px solid ' + (isAdv ? 'var(--sub-nangcao)' : 'var(--page-accent)') + ';">' +
+        '<article class="khtn-surface p-5 space-y-4" style="border-top: 3px solid ' + (isAdv ? 'var(--sub-nangcao, var(--active-beacon))' : 'var(--page-accent)') + ';">' +
           '<div class="flex flex-wrap items-center justify-between gap-2">' +
-            '<span class="text-sm font-extrabold" style="color: ' + (isAdv ? 'var(--sub-nangcao)' : 'var(--page-accent)') + ';">Bài ' + (idx + 1) + ' · ' + esc(e.badge) + (mastered ? ' · ✅ Đã vững' : '') + '</span>' +
+            '<span class="text-sm font-extrabold" style="color: ' + (isAdv ? 'var(--sub-nangcao, var(--active-beacon))' : 'var(--page-accent)') + ';">Bài ' + (idx + 1) + ' · ' + esc(e.badge) + (mastered ? ' · ✅ Đã vững' : '') + '</span>' +
             '<button type="button" data-es-tts="' + idx + '" class="khtn-cta-subtle min-h-[44px]">🔊 Nghe gợi ý</button>' +
           '</div>' +
           '<h3 class="text-lg font-extrabold leading-snug">' + e.title + '</h3>' +
@@ -233,14 +306,14 @@
     box.innerHTML =
       '<div class="space-y-4">' +
         '<div>' +
-          '<h2 class="text-xl sm:text-2xl font-extrabold">⚠️ Bẫy hay mất điểm ở ' + esc(cfg.code) + '</h2>' +
+          '<h2 class="text-xl sm:text-2xl font-extrabold">' + trapsHeading + '</h2>' +
           '<p class="text-base khtn-muted">Nhìn kỹ điểm dễ nhầm để tránh mất điểm oan khi làm bài kiểm tra.</p>' +
         '</div>' +
         '<div class="grid md:grid-cols-2 gap-4">' + trapsHtml + '</div>' +
       '</div>' +
       '<div class="space-y-4 pt-2">' +
         '<div>' +
-          '<h2 class="text-xl sm:text-2xl font-extrabold">✍️ Tự luận chuẩn Barem (SGK &amp; Nâng cao 9–10đ NSHM)</h2>' +
+          '<h2 class="text-xl sm:text-2xl font-extrabold">' + essaysHeading + '</h2>' +
           '<p class="text-base khtn-muted">Khải tự nháp ra giấy trước rồi bấm mở từng bước một để kiểm tra cách trình bày nhé!</p>' +
         '</div>' +
         '<div class="space-y-4">' + essaysHtml + '</div>' +
@@ -295,6 +368,7 @@
     var letters = ['A', 'B', 'C', 'D'];
     var list = state.activeQuizIdxList.map(function (i) { return { idx: i, item: cfg.quiz[i] }; });
     var answered = list.filter(function (x) { return state.quizAnswers[x.idx] !== undefined; }).length;
+    var totalQ = cfg.quiz.length;
 
     var bannerHtml = '';
     if (state.quizGraded) {
@@ -304,20 +378,18 @@
         if (state.quizAnswers[x.idx] === x.item.ans) correct++;
         else wrongIdx.push(x.idx);
       });
-      var allTotal = cfg.quiz.length;
-      var stars = list.length === allTotal ? correct : Math.min(allTotal, (window.SubjectProgress && window.SubjectProgress.getLessonStars(cfg.id) ? window.SubjectProgress.getLessonStars(cfg.id).stars : 0));
-      var starStr = '⭐'.repeat(Math.max(1, correct)) + (correct === 0 ? '' : '');
+      var starStr = correct > 0 ? '⭐'.repeat(correct) : '';
       bannerHtml =
-        '<div class="khtn-surface p-5 space-y-3" style="border: 2px solid ' + (correct === list.length ? 'var(--sub-tap2)' : 'var(--sub-nangcao)') + ';">' +
+        '<div class="khtn-surface p-5 space-y-3" style="border: 2px solid ' + (correct === list.length ? 'var(--sub-tap2, #059669)' : 'var(--sub-nangcao, #D97706)') + ';">' +
           '<div class="flex flex-wrap items-center justify-between gap-3">' +
             '<div>' +
               '<div class="text-sm font-bold khtn-muted">Kết quả Thử thách ' + esc(cfg.code) + '</div>' +
-              '<div class="text-2xl font-extrabold khtn-nums">' + (correct > 0 ? starStr + ' ' : '') + correct + ' / ' + list.length + ' câu đúng</div>' +
-              '<p class="text-base khtn-muted mt-1">' + (correct === list.length ? 'Xuất sắc! Khải đã chinh phục trọn vẹn 5 sao chương này!' : 'Xem giải thích nhanh bên dưới rồi bấm Làm lại câu sai để gom đủ 5 sao nhé!') + '</p>' +
+              '<div class="text-2xl font-extrabold khtn-nums">' + (starStr ? starStr + ' ' : '') + correct + ' / ' + list.length + ' câu đúng</div>' +
+              '<p class="text-base khtn-muted mt-1">' + (correct === list.length ? 'Xuất sắc! Khải đã chinh phục trọn vẹn ' + totalQ + ' sao chương này!' : 'Xem giải thích nhanh bên dưới rồi bấm Làm lại câu sai để gom đủ ' + totalQ + ' sao nhé!') + '</p>' +
             '</div>' +
             '<div class="flex flex-wrap gap-2">' +
               (wrongIdx.length > 0 ? '<button id="chQuizRetryWrong" type="button" class="khtn-cta min-h-[44px]">🔁 Làm lại ' + wrongIdx.length + ' câu sai</button>' : '') +
-              '<button id="chQuizReset" type="button" class="khtn-cta-subtle min-h-[44px]">🔄 Làm lại đủ 5 câu</button>' +
+              '<button id="chQuizReset" type="button" class="khtn-cta-subtle min-h-[44px]">🔄 Làm lại đủ ' + totalQ + ' câu</button>' +
             '</div>' +
           '</div>' +
         '</div>';
@@ -329,10 +401,10 @@
       var isOk = state.quizGraded && chosen === q.ans;
       var isErr = state.quizGraded && chosen !== q.ans;
       return (
-        '<article class="khtn-surface p-5 space-y-3.5" style="border-left: 3.5px solid ' + (isOk ? 'var(--sub-tap2)' : isErr ? 'var(--active-beacon)' : 'var(--page-accent)') + ';">' +
+        '<article class="khtn-surface p-5 space-y-3.5" style="border-left: 3.5px solid ' + (isOk ? 'var(--sub-tap2, #059669)' : isErr ? 'var(--active-beacon)' : 'var(--page-accent)') + ';">' +
           '<div class="flex items-center justify-between gap-2 text-sm font-extrabold">' +
             '<span style="color: var(--page-accent);">Câu ' + (pos + 1) + ' / ' + list.length + (q.tag ? ' · ' + esc(q.tag) : '') + '</span>' +
-            (state.quizGraded ? '<span style="color: ' + (isOk ? 'var(--sub-tap2)' : 'var(--active-beacon)') + ';">' + (isOk ? '✅ +1 ⭐' : '❌ Chưa đúng') + '</span>' : '') +
+            (state.quizGraded ? '<span style="color: ' + (isOk ? 'var(--sub-tap2, #059669)' : 'var(--active-beacon)') + ';">' + (isOk ? '✅ +1 ⭐' : '❌ Chưa đúng') + '</span>' : '') +
           '</div>' +
           '<div class="text-base sm:text-lg font-bold leading-snug">' + q.q + '</div>' +
           '<div class="grid sm:grid-cols-2 gap-2.5">' +
@@ -354,12 +426,12 @@
     box.innerHTML =
       '<div class="khtn-surface p-5 flex flex-wrap items-center justify-between gap-3">' +
         '<div>' +
-          '<h2 class="text-xl sm:text-2xl font-extrabold">⭐ Thử thách 5 câu kiếm 5 sao — ' + esc(cfg.code) + '</h2>' +
+          '<h2 class="text-xl sm:text-2xl font-extrabold">⭐ Thử thách ' + totalQ + ' câu kiếm ' + totalQ + ' sao — ' + esc(cfg.code) + '</h2>' +
           '<p class="text-base khtn-muted">Kiểm tra hiểu bản chất (có đổi bối cảnh thực tế). Điểm sao tự lưu bền vững lên Cây Tri Thức!</p>' +
         '</div>' +
         '<div class="flex items-center gap-3">' +
           '<span class="text-base font-extrabold khtn-nums" style="color: var(--page-accent);">' + answered + ' / ' + list.length + ' câu</span>' +
-          '<button id="chQuizSubmitTop" type="button" class="khtn-cta min-h-[44px]">✅ Chấm 5 sao ngay</button>' +
+          '<button id="chQuizSubmitTop" type="button" class="khtn-cta min-h-[44px]">✅ Chấm ' + totalQ + ' sao ngay</button>' +
         '</div>' +
       '</div>' +
       bannerHtml +
@@ -425,6 +497,30 @@
     }
   }
 
+  function handleQueryOrHashLesson() {
+    var cfg = state.cfg;
+    if (!cfg || !cfg.lessons || !cfg.lessons.length) return;
+    var targetNum = null;
+    var hash = String(window.location.hash || '').replace(/^#/, '').trim();
+    var hm = hash.match(/^bai-(\d+)$/);
+    if (hm) targetNum = parseInt(hm[1], 10);
+    if (targetNum === null && window.URLSearchParams) {
+      var qp = new URLSearchParams(window.location.search).get('bai');
+      if (qp && /^\d+$/.test(qp)) targetNum = parseInt(qp, 10);
+    }
+    if (targetNum !== null) {
+      var matchIdx = -1;
+      cfg.lessons.forEach(function (ls, i) {
+        var lm = String(ls.num || '').match(/(\d+)/);
+        if (lm && parseInt(lm[1], 10) === targetNum) matchIdx = i;
+      });
+      if (matchIdx !== -1) {
+        showPanel('ly-thuyet');
+        setTimeout(function () { focusLessonByIndex(matchIdx, true); }, 140);
+      }
+    }
+  }
+
   function initChapter(cfg) {
     state.cfg = cfg;
     state.activeQuizIdxList = (cfg.quiz || []).map(function (_, i) { return i; });
@@ -435,14 +531,17 @@
 
     window.onAtlasRoute = function (hash) {
       showPanel(hash);
+      handleQueryOrHashLesson();
     };
 
     showPanel(window.location.hash || '#ly-thuyet');
+    handleQueryOrHashLesson();
     if (typeof cfg.onLabInit === 'function') cfg.onLabInit();
   }
 
   window.ChapterEngine = {
     init: initChapter,
-    showPanel: showPanel
+    showPanel: showPanel,
+    focusLesson: focusLessonByIndex
   };
 })();

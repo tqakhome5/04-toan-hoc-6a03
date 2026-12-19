@@ -1,6 +1,9 @@
 /**
- * assets/atlas-data.js — Cấu Hình Cây Tri Thức & Chỉ Mục 1-1 Toàn Khóa Toán Học 6 (Lớp 6A03)
- * Chuẩn Atlas v3.3.2 Data-Driven (1-to-1 Knowledge Tree: HK1 Ch. I–V · HK2 Ch. VI–IX · Ôn thi 10 điểm)
+ * assets/atlas-data.js — Cấu Hình Cây Tri Thức 3 Nhánh Sống & Chỉ Mục 1-1 Toán Học 6 (Lớp 6A03)
+ * Chuẩn sgk-to-web v4.0 + Atlas v3.3.2 Data-Driven (Bản Mẫu Chuẩn Vàng):
+ * - Nhánh B (section: 'core'): Trọng tâm & Các đợt Ôn thi (ghim on-tap-<dot>.html khi có đề cương trường) + Đấu trường 10 điểm
+ * - Nhánh A (section: 'subjects'): Khung sách cố định 9 Chương (HK1 Tập 1 Ch. I–V · HK2 Tập 2 Ch. VI–IX), mỗi chương 4 chặng bất biến
+ * - Nhánh C (tùy chọn khi có chuyên đề lẻ): 💡 Chuyên đề Mở rộng & Giải đáp (chuyen-de-<slug>.html)
  */
 (function () {
   function makeChapterNode(ch) {
@@ -148,8 +151,11 @@
     },
     flattenPagerFiles: ['toan-tong-quan-on-thi.html'],
 
-    /* Cây Tri Thức 4 Tầng chuẩn tiến trình học trên lớp */
+    /* Cây Tri Thức 3 Nhánh Sống v4.0 chuẩn tiến trình học trên lớp */
     atlas: [
+      /* ===== NHÁNH B: TRỌNG TÂM & 6+ ĐỢT ÔN THI (section: 'core') =====
+       * Khi có đề cương đợt mới (on-tap-gk1.html, on-tap-hk1.html, on-tap-gk2.html, on-tap-hk2.html...),
+       * ghim đợt sắp thi lên đầu mục này theo chuẩn sgk-to-web v4.0 (02b-exam-sprint-workflow.md). */
       {
         key: 'on-thi',
         section: 'core',
@@ -208,6 +214,16 @@
         accent: 'var(--sub-tap2)',
         items: HK2_CHAPTERS.map(makeChapterNode)
       }
+      /* ===== NHÁNH C: CHUYÊN ĐỀ MỞ RỘNG & GIẢI ĐÁP RỜI RẠC (Mở khi tạo trang chuyen-de-<slug>.html đầu tiên) =====
+      ,{
+        key: 'chuyen-de-mo-rong',
+        section: 'subjects',
+        title: 'Chuyên đề Mở rộng & Giải đáp',
+        icon: '💡',
+        accent: 'var(--sub-nangcao)',
+        items: []
+      }
+      */
     ],
 
     /* Chỉ mục sâu 1-1 đủ 43 Bài học SGK + 8 Chuyên đề Nâng cao NSHM */

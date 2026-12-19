@@ -144,6 +144,11 @@
     document.addEventListener('DOMContentLoaded', function () {
       window.ChapterEngine.init({
         id: 'ch06',
+        bridge: {
+          prev: { href: 'chuong-03-so-nguyen.html', label: 'Ch. II–III · BCNN & Số nguyên âm' },
+          next: { href: 'chuong-07-so-thap-phan.html', label: 'Ch. VII · Số thập phân & Tỉ số %' },
+          why: 'Kết hợp ƯCLN/BCNN (Ch. II) và dấu âm (Ch. III) để tính phân số chuẩn — bước đệm sang số thập phân.'
+        },
         code: 'Chương VI',
         title: 'Phân số',
         principleTitle: 'Đưa về mẫu dương trước — Tích chéo quyết định bằng nhau',

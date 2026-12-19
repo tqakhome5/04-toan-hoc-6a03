@@ -167,6 +167,11 @@
     document.addEventListener('DOMContentLoaded', function () {
       window.ChapterEngine.init({
         id: 'ch02',
+        bridge: {
+          prev: { href: 'chuong-01-so-tu-nhien.html', label: 'Ch. I · Số tự nhiên & Lũy thừa' },
+          next: { href: 'chuong-03-so-nguyen.html', label: 'Ch. III · Số nguyên ℤ (và Ch. VI Phân số)' },
+          why: 'Phân tích thừa số nguyên tố tạo ra công cụ ƯCLN (rút gọn) & BCNN (quy đồng mẫu phân số ở HK2).'
+        },
         code: 'Chương II',
         title: 'Tính chia hết trong tập hợp các số tự nhiên',
         principleTitle: 'Mọi số tự nhiên > 1 đều có "DNA nguyên tố" duy nhất',

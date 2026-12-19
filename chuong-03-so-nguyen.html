@@ -150,6 +150,11 @@
     document.addEventListener('DOMContentLoaded', function () {
       window.ChapterEngine.init({
         id: 'ch03',
+        bridge: {
+          prev: { href: 'chuong-02-chia-het.html', label: 'Ch. II · Tính chia hết & ƯCLN–BCNN' },
+          next: { href: 'chuong-06-phan-so.html', label: 'Ch. VI · Phân số (và Ch. VII Thập phân âm)' },
+          why: 'Mở rộng trục số sang chiều âm: quy tắc dấu và phá ngoặc quyết định toàn bộ tính toán đại số cấp 2.'
+        },
         code: 'Chương III',
         title: 'Số nguyên ℤ',
         principleTitle: 'Trừ là cộng số đối — Trước ngoặc dấu "−" đổi dấu tất cả',
