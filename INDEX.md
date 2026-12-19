@@ -10,7 +10,7 @@
 | STT | Chủ đề / Phân môn | Tên sản phẩm / Bài học | File nguồn | Trạng thái | Ghi chú |
 | :---: | :---: | :--- | :--- | :---: | :--- |
 | 1 | Hạ tầng | Cổng Bản đồ Toán 6 (Gọn 1,5 màn hình · 45 ⭐) | [index.html](index.html) | ✅ Sẵn sàng | Mindmap Stage SVG 9 chương click vào thẳng trang học, `▶️ Học tiếp`, lưới 9 chương HK1/HK2 |
-| 2 | Học kì I · Tập 1 | Chương I: Tập hợp số tự nhiên ℕ (Bài 1–7) | [chuong-01-so-tu-nhien.html](chuong-01-so-tu-nhien.html) | ✅ Sẵn sàng | 4 chặng: Lý thuyết + Che ô · Lab Tháp Lũy thừa & Bóc ngoặc · Bẫy & Tự luận 9–10đ · Quiz 5⭐ |
+| 2 | Học kì I · Tập 1 | Chương I: Tập hợp số tự nhiên ℕ (Bài 1–7 · **Chuẩn v4.1**) | [chuong-01-so-tu-nhien.html](chuong-01-so-tu-nhien.html) + [ch01-data.js](assets/data/ch01-data.js) | ✅ Sẵn sàng | **7/7 Bài Ôn Nhanh 5 Phút (5 Mảnh + SVG + 17 Dạng phiếu + 21 Mini-Check)** · Lab Tháp Lũy thừa · Tự luận 9–10đ · Quiz 5⭐ |
 | 3 | Học kì I · Tập 1 | Chương II: Tính chia hết & ƯCLN–BCNN (Bài 8–12) | [chuong-02-chia-het.html](chuong-02-chia-het.html) | ✅ Sẵn sàng | 4 chặng: Lý thuyết + Che ô · Lab Phân tích TSNT ƯCLN–BCNN · Bẫy & Tự luận NSHM · Quiz 5⭐ |
 | 4 | Học kì I · Tập 1 | Chương III: Số nguyên ℤ (Bài 13–17) | [chuong-03-so-nguyen.html](chuong-03-so-nguyen.html) | ✅ Sẵn sàng | 4 chặng: Lý thuyết + Che ô · Lab Trục số nguyên ℤ · Bẫy & Nghiệm nguyên NSHM · Quiz 5⭐ |
 | 5 | Học kì I · Tập 1 | Chương IV: Hình phẳng thực tiễn (Bài 18–20) | [chuong-04-hinh-phang.html](chuong-04-hinh-phang.html) | ✅ Sẵn sàng | 4 chặng: Lý thuyết + Che ô · Lab Co giãn Diện tích 4 tứ giác · Bẫy & Cắt ghép NSHM · Quiz 5⭐ |

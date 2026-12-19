@@ -1,9 +1,12 @@
 /**
- * assets/chapter-engine.js — Động Cơ Chương Dùng Chung Đa Môn (sgk-to-web v4.0 · Atlas v3.3.2)
+ * assets/chapter-engine.js — Động Cơ Chương Dùng Chung Đa Môn (sgk-to-web v4.1 · Atlas v3.3.2)
  * Áp dụng đồng nhất cho mọi môn lớp 6A03 (Toán, KHTN, Tin học, Lịch sử & Địa lí, Ngữ văn, Tiếng Anh):
  * - 1 Màn hình = 1 Chặng bất biến (#ly-thuyet | #lab | #tu-luan | #quiz) nối 2 chiều với Cây Tri Thức dọc + Bottom Pager
- * - Nhịp 1 (Ôn nhanh 5 phút trước khi làm phiếu): Dải Nhảy nhanh theo Bài (.ch-lesson-jump) + Thanh Cầu nối nhân–quả Chương (.ch-bridge-bar)
- * - Nhịp 2 (Chốt cả Chương): Nguyên lý gốc + Bảng Che ô + Lab Split-Workbench + Bẫy & Tự luận song song (SGK + Nâng cao) + Quiz 5 sao
+ * - Nhịp 1 (Ôn nhanh 5 phút trước khi làm phiếu — v4.1):
+ *   Progressive Disclosure 2 tầng: Tổng quan Chương ↔ Không gian Tập trung Ôn Nhanh 5 Phút cho từng Bài (?bai=N)
+ *   gồm đủ 5 Mảnh chuẩn: ① Bản chất + SVG trực quan + TTS · ② 100% Kiến thức & Quy ước SGK ·
+ *   ③ Dạng bài Phiếu tối (Worked Examples mở từng bước) · ④ Bẫy riêng bài · ⑤ Tự kiểm tra nhanh 3 câu lưu dấu ✓
+ * - Nhịp 2 (Chốt cả Chương): Cầu nối liên chương + Bảng Che ô + Lab Split-Workbench + Tự luận song song (SGK + Nâng cao) + Quiz 5 sao
  * - 0 thanh tab ngang trùng lặp, Typography 16px / sàn >= 14px, SubjectProgress lưu bền vững xuyên trang
  */
 (function () {
@@ -13,10 +16,13 @@
   var state = {
     cfg: null,
     essaySteps: {},
+    weSteps: {},
+    qcAnswers: {},
     maskOn: false,
     quizAnswers: {},
     quizGraded: false,
     activeQuizIdxList: [],
+    activeLessonIdx: -1,
     focusedLessonIdx: -1
   };
 
@@ -26,6 +32,24 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  function stripHtml(s) {
+    return String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function isRichLesson(ls) {
+    return !!(ls && ((ls.points && ls.points.length) || (ls.workedExamples && ls.workedExamples.length) || (ls.quickCheck && ls.quickCheck.length)));
+  }
+
+  function getLessonTaskKey(idx) {
+    return 'lesson-' + (state.cfg ? state.cfg.id : 'ch') + '-' + idx;
+  }
+
+  function isLessonDone(idx) {
+    if (!window.SubjectProgress || !window.SubjectProgress.getAll) return false;
+    var all = window.SubjectProgress.getAll();
+    return !!(all.hk1Tasks && all.hk1Tasks[getLessonTaskKey(idx)]);
   }
 
   function resolvePanel(rawHash) {
@@ -45,14 +69,41 @@
     }
   }
 
-  function focusLessonByIndex(idx, shouldScroll) {
+  function openLessonStudio(idx, shouldScroll) {
+    var cfg = state.cfg;
+    if (!cfg || !cfg.lessons || idx < 0 || idx >= cfg.lessons.length) return;
+    var ls = cfg.lessons[idx];
+    if (isRichLesson(ls)) {
+      state.activeLessonIdx = idx;
+      state.focusedLessonIdx = idx;
+      renderTheory();
+      if (shouldScroll) {
+        var topAnchor = document.getElementById('chLessonStudioTop') || document.getElementById('panel-ly-thuyet');
+        if (topAnchor) topAnchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      return;
+    }
+    state.activeLessonIdx = -1;
+    focusLessonCardOverview(idx, shouldScroll);
+  }
+
+  function openOverview(shouldScroll) {
+    state.activeLessonIdx = -1;
+    state.focusedLessonIdx = -1;
+    renderTheory();
+    if (shouldScroll) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function focusLessonCardOverview(idx, shouldScroll) {
     var box = document.getElementById('chTheoryMount');
     if (!box) return;
     state.focusedLessonIdx = idx;
 
     box.querySelectorAll('.ch-jump-pill').forEach(function (btn) {
-      var bi = parseInt(btn.getAttribute('data-jump-lesson'), 10);
-      var active = bi === idx;
+      var raw = btn.getAttribute('data-jump-lesson');
+      var active = raw !== 'overview' && parseInt(raw, 10) === idx;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
@@ -104,37 +155,356 @@
     return '<section aria-label="Cầu nối liên chương" class="ch-bridge-bar">' + prevHtml + midHtml + nextHtml + '</section>';
   }
 
+  function renderLessonJumpBar(lessons) {
+    if (!lessons || !lessons.length) return '';
+    var hasAnyRich = lessons.some(isRichLesson);
+    var doneCount = 0;
+    lessons.forEach(function (_, idx) { if (isLessonDone(idx)) doneCount++; });
+
+    var overviewBtn = hasAnyRich
+      ? '<button type="button" class="ch-jump-pill' + (state.activeLessonIdx === -1 ? ' is-active' : '') + '" data-jump-lesson="overview" aria-pressed="' + (state.activeLessonIdx === -1 ? 'true' : 'false') + '">📋 Tổng quan</button>'
+      : '';
+
+    var pillsHtml = lessons.map(function (ls, idx) {
+      var active = state.activeLessonIdx === idx || (state.activeLessonIdx === -1 && state.focusedLessonIdx === idx);
+      var done = isLessonDone(idx);
+      var cls = 'ch-jump-pill' + (active ? ' is-active' : '') + (done ? ' is-done' : '');
+      return '<button type="button" class="' + cls + '" data-jump-lesson="' + idx + '" aria-pressed="' + (active ? 'true' : 'false') + '" title="' + esc(ls.num + ': ' + ls.name) + '">' + esc(ls.num) + (done ? ' ✓' : '') + '</button>';
+    }).join('');
+
+    return (
+      '<div class="ch-lesson-jump" role="region" aria-label="Chọn bài học tối nay để ôn nhanh 5 phút">' +
+        '<div class="ch-lesson-jump-head">' +
+          '<span class="text-sm font-extrabold" style="color: var(--page-accent);">⚡ Ôn nhanh 5 phút trước khi làm phiếu:</span>' +
+          '<span class="text-sm khtn-muted">' +
+            (hasAnyRich
+              ? ('Bấm đúng bài học tối nay để mở không gian ôn kỹ 5 mảnh' + (doneCount > 0 ? (' · <strong class="khtn-nums">Đã ôn ' + doneCount + '/' + lessons.length + ' bài</strong>') : ''))
+              : 'Bấm đúng bài học hôm nay để nhảy thẳng tới khung kiến thức') +
+          '</span>' +
+        '</div>' +
+        '<div class="ch-lesson-jump-list">' + overviewBtn + pillsHtml + '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderLessonStudioHtml(cfg, idx) {
+    var lessons = cfg.lessons || [];
+    var ls = lessons[idx];
+    var done = isLessonDone(idx);
+    var letters = ['A', 'B', 'C', 'D'];
+
+    /* Mảnh 1: Bản chất 1 câu + Trực quan hóa SVG */
+    var hookText = ls.hook || ls.core;
+    var piece1 = ls.visualSvg
+      ? (
+        '<div class="grid lg:grid-cols-12 gap-4 items-center">' +
+          '<div class="lg:col-span-7 space-y-2.5">' +
+            '<div class="text-sm font-extrabold" style="color: var(--page-accent);">1️⃣ Bản chất cần nhớ nhất trong 1 câu</div>' +
+            '<p class="text-base leading-relaxed">' + hookText + '</p>' +
+            (ls.whenUsed ? '<div class="khtn-surface-soft p-3 text-base"><strong>🎯 Khi làm phiếu gặp dạng nào?</strong> ' + ls.whenUsed + '</div>' : '') +
+          '</div>' +
+          '<div class="lg:col-span-5">' +
+            '<div class="khtn-svg-canvas ch-lesson-visual">' + ls.visualSvg + '</div>' +
+          '</div>' +
+        '</div>'
+      )
+      : (
+        '<div class="space-y-2.5">' +
+          '<div class="text-sm font-extrabold" style="color: var(--page-accent);">1️⃣ Bản chất cần nhớ nhất trong 1 câu</div>' +
+          '<p class="text-base leading-relaxed">' + hookText + '</p>' +
+          (ls.whenUsed ? '<div class="khtn-surface-soft p-3 text-base"><strong>🎯 Khi làm phiếu gặp dạng nào?</strong> ' + ls.whenUsed + '</div>' : '') +
+        '</div>'
+      );
+
+    /* Mảnh 2: Trọn bộ Kiến thức & Quy ước SGK */
+    var pointsHtml = (ls.points || []).map(function (pt, pi) {
+      return (
+        '<div class="ch-lesson-point">' +
+          '<div class="text-base font-extrabold" style="color: var(--page-accent);">' + (pi + 1) + '. ' + esc(pt.label) + '</div>' +
+          '<p class="text-base mt-1 leading-relaxed">' + pt.body + '</p>' +
+        '</div>'
+      );
+    }).join('');
+
+    /* Mảnh 3: Các Dạng Bài Phiếu Tối (Worked Examples mở từng bước) */
+    var weHtml = (ls.workedExamples || []).map(function (we, wi) {
+      var weKey = cfg.id + '-l' + idx + '-we' + wi;
+      var shown = state.weSteps[weKey] || 0;
+      var total = we.steps.length;
+      var stepsBody = shown === 0
+        ? '<div class="khtn-surface-soft p-3.5 text-base khtn-muted">💡 <strong>Gợi ý tư duy 5 giây:</strong> ' + we.hint + '</div>'
+        : '<div class="space-y-2">' + we.steps.slice(0, shown).map(function (st) {
+            return '<div class="khtn-lab-readout">' + st + '</div>';
+          }).join('') + '</div>';
+
+      return (
+        '<article class="ch-we-card">' +
+          '<div class="text-sm font-extrabold" style="color: var(--page-accent);">' + esc(we.type) + '</div>' +
+          '<div class="text-base font-bold leading-snug">' + we.problem + '</div>' +
+          stepsBody +
+          '<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t khtn-divider">' +
+            '<div class="flex flex-wrap gap-2">' +
+              (shown < total
+                ? '<button type="button" data-we-next="' + esc(weKey) + '" data-we-total="' + total + '" class="khtn-cta min-h-[44px]">👉 Mở Bước ' + (shown + 1) + '/' + total + '</button>'
+                : '<span class="text-sm font-extrabold" style="color: var(--ok);">✅ Đã mở trọn lời giải mẫu</span>') +
+              (shown < total ? '<button type="button" data-we-all="' + esc(weKey) + '" data-we-total="' + total + '" class="khtn-cta-subtle min-h-[44px]">🔓 Mở hết</button>' : '') +
+              (shown > 0 ? '<button type="button" data-we-reset="' + esc(weKey) + '" class="khtn-cta-subtle min-h-[44px]">↺ Ẩn tự làm</button>' : '') +
+            '</div>' +
+            '<span class="text-sm font-semibold khtn-muted khtn-nums">' + shown + '/' + total + ' bước</span>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+
+    /* Mảnh 4: Bẫy hay sai riêng Bài này */
+    var pitfallsHtml = (ls.pitfalls || []).map(function (pf) {
+      return (
+        '<article class="khtn-surface p-4 space-y-2.5">' +
+          '<h4 class="text-base font-extrabold">' + esc(pf.title) + '</h4>' +
+          '<div class="rounded-xl border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 p-3 text-base text-rose-900 dark:text-rose-100"><strong>❌ Hay nhầm:</strong> ' + pf.wrong + '</div>' +
+          '<div class="rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 p-3 text-base text-emerald-900 dark:text-emerald-100"><strong>✅ Nhớ chuẩn:</strong> ' + pf.right + '</div>' +
+        '</article>'
+      );
+    }).join('');
+
+    /* Mảnh 5: Mini-Check 3 câu riêng Bài này (chấm tức thì + lưu dấu ✓) */
+    var qcList = ls.quickCheck || [];
+    var qcCorrect = 0;
+    var qcAnswered = 0;
+    var qcHtml = qcList.map(function (q, qi) {
+      var qKey = cfg.id + '-l' + idx + '-qc' + qi;
+      var chosen = state.qcAnswers[qKey];
+      var hasChosen = chosen !== undefined;
+      var isRight = hasChosen && chosen === q.ans;
+      if (hasChosen) qcAnswered++;
+      if (isRight) qcCorrect++;
+
+      return (
+        '<div class="ch-qc-item">' +
+          '<div class="flex items-center justify-between gap-2 text-sm font-extrabold">' +
+            '<span style="color: var(--page-accent);">Câu ' + (qi + 1) + ' / ' + qcList.length + '</span>' +
+            (hasChosen ? '<span style="color: ' + (isRight ? 'var(--ok)' : 'var(--active-beacon)') + ';">' + (isRight ? '✅ Chuẩn xác!' : '❌ Thử xem lại nhé') + '</span>' : '') +
+          '</div>' +
+          '<div class="text-base font-bold leading-snug">' + q.q + '</div>' +
+          '<div class="grid sm:grid-cols-2 gap-2">' +
+            q.opts.map(function (opt, oi) {
+              var cls = 'ch-qc-opt';
+              if (hasChosen) {
+                if (oi === q.ans) cls += ' is-ok';
+                else if (chosen === oi) cls += ' is-err';
+              }
+              return '<button type="button" data-qc-key="' + esc(qKey) + '" data-qc-opt="' + oi + '" class="' + cls + '"><span class="font-extrabold">' + letters[oi] + '.</span><span>' + opt + '</span></button>';
+            }).join('') +
+          '</div>' +
+          (hasChosen ? '<div class="khtn-lab-readout"><strong>💡 Chốt nhanh:</strong> ' + q.exp + '</div>' : '') +
+        '</div>'
+      );
+    }).join('');
+
+    var qcAllRight = qcList.length > 0 && qcCorrect === qcList.length;
+    var qcBanner = qcAllRight
+      ? '<div class="ch-qc-banner is-ok">🎉 <strong>Xuất sắc!</strong> Khải đúng trọn ' + qcCorrect + '/' + qcList.length + ' câu — đã đánh dấu <strong>✅ Hoàn thành ' + esc(ls.num) + '</strong>. Tự tin làm phiếu bài tập ngay thôi!</div>'
+      : (qcAnswered === qcList.length && qcList.length > 0
+        ? '<div class="ch-qc-banner">Khải đúng <strong>' + qcCorrect + '/' + qcList.length + '</strong> câu. Xem chốt nhanh rồi bấm chọn lại câu chưa đúng để đạt ' + qcList.length + '/' + qcList.length + ' nhé!</div>'
+        : '');
+
+    var prevBtn = idx > 0
+      ? '<button type="button" data-studio-nav="' + (idx - 1) + '" class="khtn-cta-subtle min-h-[44px]">← ' + esc(lessons[idx - 1].num) + '</button>'
+      : '';
+    var nextBtn = idx < lessons.length - 1
+      ? '<button type="button" data-studio-nav="' + (idx + 1) + '" class="khtn-cta min-h-[44px]">' + esc(lessons[idx + 1].num) + ' →</button>'
+      : '';
+
+    return (
+      '<div id="chLessonStudioTop" class="space-y-4">' +
+        renderLessonJumpBar(lessons) +
+        '<section class="ch-lesson-studio space-y-5" aria-label="Không gian Ôn nhanh 5 phút ' + esc(ls.num) + '">' +
+          '<div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b khtn-divider">' +
+            '<div class="space-y-1">' +
+              '<div class="text-sm font-extrabold" style="color: var(--page-accent);">⚡ Ôn nhanh 5 phút · ' + esc(cfg.code) + (ls.pages ? (' · SGK ' + esc(ls.pages)) : '') + (done ? ' · ✅ Đã ôn xong' : '') + '</div>' +
+              '<h2 class="text-xl sm:text-2xl font-extrabold leading-snug">' + esc(ls.num) + '. ' + esc(ls.name) + '</h2>' +
+            '</div>' +
+            '<div class="flex flex-wrap gap-2 shrink-0">' +
+              '<button type="button" id="chLessonTtsBtn" class="khtn-cta-subtle min-h-[44px]">🔊 Nghe tóm tắt bài</button>' +
+              '<button type="button" id="chBackOverviewTop" class="khtn-cta-subtle min-h-[44px]">📋 Về Tổng quan</button>' +
+            '</div>' +
+          '</div>' +
+
+          /* Mảnh 1 */
+          '<div class="khtn-surface-soft p-4 sm:p-5 rounded-2xl">' + piece1 + '</div>' +
+
+          /* Mảnh 2 */
+          (pointsHtml ? (
+            '<div class="space-y-3">' +
+              '<h3 class="text-lg sm:text-xl font-extrabold">2️⃣ Trọn bộ Kiến thức &amp; Quy ước SGK (100% không sót ý)</h3>' +
+              '<div class="grid md:grid-cols-2 gap-3">' + pointsHtml + '</div>' +
+            '</div>'
+          ) : '') +
+
+          /* Mảnh 3 */
+          (weHtml ? (
+            '<div class="space-y-3">' +
+              '<div>' +
+                '<h3 class="text-lg sm:text-xl font-extrabold">3️⃣ Các Dạng Bài Phiếu Tối &amp; Cách Trình Bày Mẫu</h3>' +
+                '<p class="text-base khtn-muted">Tự nghĩ hướng làm trong 5 giây rồi bấm mở từng bước chuẩn cách trình bày vở.</p>' +
+              '</div>' +
+              '<div class="space-y-3">' + weHtml + '</div>' +
+            '</div>'
+          ) : '') +
+
+          /* Mảnh 4 */
+          (pitfallsHtml ? (
+            '<div class="space-y-3">' +
+              '<h3 class="text-lg sm:text-xl font-extrabold">4️⃣ Bẫy hay mất điểm riêng của ' + esc(ls.num) + '</h3>' +
+              '<div class="grid md:grid-cols-2 gap-3">' + pitfallsHtml + '</div>' +
+            '</div>'
+          ) : '') +
+
+          /* Mảnh 5 */
+          (qcHtml ? (
+            '<div class="space-y-3 pt-1">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div>' +
+                  '<h3 class="text-lg sm:text-xl font-extrabold">5️⃣ Tự kiểm tra nhanh 1 phút (' + qcList.length + ' câu chốt bài)</h3>' +
+                  '<p class="text-base khtn-muted">Chạm đáp án để kiểm tra ngay — đúng đủ ' + qcList.length + '/' + qcList.length + ' câu tự lưu dấu ✅ Hoàn thành bài!</p>' +
+                '</div>' +
+                (qcAnswered > 0 ? '<button type="button" id="chQcResetBtn" class="khtn-cta-subtle min-h-[44px]">↺ Làm lại 3 câu</button>' : '') +
+              '</div>' +
+              qcBanner +
+              '<div class="space-y-3">' + qcHtml + '</div>' +
+            '</div>'
+          ) : '') +
+
+          /* Thanh chuyển bài cuối khung */
+          '<div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t khtn-divider">' +
+            '<div class="flex flex-wrap gap-2">' +
+              prevBtn +
+              '<button type="button" id="chBackOverviewBot" class="khtn-cta-subtle min-h-[44px]">📋 Tổng quan ' + esc(cfg.code) + '</button>' +
+              '<a href="#lab" class="khtn-cta-subtle min-h-[44px] inline-flex items-center">🧪 Vào Lab SVG</a>' +
+            '</div>' +
+            '<div>' + nextBtn + '</div>' +
+          '</div>' +
+        '</section>' +
+      '</div>'
+    );
+  }
+
+  function bindLessonStudioEvents(box, cfg, idx) {
+    var ls = cfg.lessons[idx];
+
+    box.querySelectorAll('.ch-jump-pill').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var raw = btn.getAttribute('data-jump-lesson');
+        if (raw === 'overview') openOverview(true);
+        else openLessonStudio(parseInt(raw, 10), true);
+      });
+    });
+
+    var bTop = document.getElementById('chBackOverviewTop');
+    var bBot = document.getElementById('chBackOverviewBot');
+    if (bTop) bTop.addEventListener('click', function () { openOverview(true); });
+    if (bBot) bBot.addEventListener('click', function () { openOverview(true); });
+
+    box.querySelectorAll('[data-studio-nav]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        openLessonStudio(parseInt(btn.getAttribute('data-studio-nav'), 10), true);
+      });
+    });
+
+    var ttsBtn = document.getElementById('chLessonTtsBtn');
+    if (ttsBtn) {
+      ttsBtn.addEventListener('click', function () {
+        var spoken = ls.tts || (ls.num + ': ' + ls.name + '. ' + stripHtml(ls.hook || ls.core) + ' ' + (ls.points || []).map(function (p) { return p.label + ': ' + stripHtml(p.body); }).join('. '));
+        if (window.startTTS) window.startTTS('ch-ls-tts-' + cfg.id + '-' + idx, ls.num + ' · ' + ls.name, spoken);
+      });
+    }
+
+    box.querySelectorAll('[data-we-next]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-we-next');
+        var tot = parseInt(btn.getAttribute('data-we-total'), 10);
+        state.weSteps[key] = Math.min(tot, (state.weSteps[key] || 0) + 1);
+        renderTheory();
+      });
+    });
+    box.querySelectorAll('[data-we-all]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-we-all');
+        state.weSteps[key] = parseInt(btn.getAttribute('data-we-total'), 10);
+        renderTheory();
+      });
+    });
+    box.querySelectorAll('[data-we-reset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.weSteps[btn.getAttribute('data-we-reset')] = 0;
+        renderTheory();
+      });
+    });
+
+    box.querySelectorAll('[data-qc-key]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var qKey = btn.getAttribute('data-qc-key');
+        var opt = parseInt(btn.getAttribute('data-qc-opt'), 10);
+        state.qcAnswers[qKey] = opt;
+
+        var qcList = ls.quickCheck || [];
+        var allCorrect = qcList.length > 0 && qcList.every(function (q, qi) {
+          return state.qcAnswers[cfg.id + '-l' + idx + '-qc' + qi] === q.ans;
+        });
+        if (allCorrect && window.SubjectProgress && window.SubjectProgress.markTaskDone) {
+          window.SubjectProgress.markTaskDone(getLessonTaskKey(idx), true);
+          if (window.SubjectAtlas && window.SubjectAtlas.refresh) window.SubjectAtlas.refresh();
+        }
+        renderTheory();
+      });
+    });
+
+    var qcReset = document.getElementById('chQcResetBtn');
+    if (qcReset) {
+      qcReset.addEventListener('click', function () {
+        (ls.quickCheck || []).forEach(function (_, qi) {
+          delete state.qcAnswers[cfg.id + '-l' + idx + '-qc' + qi];
+        });
+        renderTheory();
+      });
+    }
+  }
+
   function renderTheory() {
     var cfg = state.cfg;
     var box = document.getElementById('chTheoryMount');
     if (!box) return;
 
     var lessons = cfg.lessons || [];
-    var ttsFull = cfg.ttsSummary || (cfg.title + '. Nguyên lý gốc: ' + cfg.principle);
+    if (state.activeLessonIdx >= 0 && state.activeLessonIdx < lessons.length && isRichLesson(lessons[state.activeLessonIdx])) {
+      box.innerHTML = renderLessonStudioHtml(cfg, state.activeLessonIdx);
+      bindLessonStudioEvents(box, cfg, state.activeLessonIdx);
+      renderHeaderStats();
+      return;
+    }
 
-    var jumpHtml = lessons.length > 1 ? (
-      '<div class="ch-lesson-jump" role="region" aria-label="Nhảy nhanh tới bài học tối nay">' +
-        '<div class="ch-lesson-jump-head">' +
-          '<span class="text-sm font-extrabold" style="color: var(--page-accent);">⚡ Ôn nhanh 5 phút trước khi làm phiếu:</span>' +
-          '<span class="text-sm khtn-muted">Bấm đúng bài học hôm nay để nhảy thẳng tới khung kiến thức</span>' +
-        '</div>' +
-        '<div class="ch-lesson-jump-list">' +
-          lessons.map(function (ls, idx) {
-            return '<button type="button" class="ch-jump-pill" data-jump-lesson="' + idx + '" aria-pressed="false" title="' + esc(ls.num + ': ' + ls.name) + '">' + esc(ls.num) + '</button>';
-          }).join('') +
-        '</div>' +
-      '</div>'
-    ) : '';
+    var ttsFull = cfg.ttsSummary || (cfg.title + '. Nguyên lý gốc: ' + cfg.principle);
+    var jumpHtml = renderLessonJumpBar(lessons);
 
     var lessonsHtml = lessons.map(function (ls, idx) {
+      var rich = isRichLesson(ls);
+      var done = isLessonDone(idx);
+      var richBtn = rich
+        ? '<div class="pt-1 flex flex-wrap items-center justify-between gap-2">' +
+            '<span class="text-sm font-semibold khtn-muted">' + (done ? '✅ Đã ôn xong 5 mảnh' : '5 mảnh · Ví dụ mẫu · 3 câu kiểm tra') + '</span>' +
+            '<button type="button" data-open-lesson="' + idx + '" class="' + (done ? 'khtn-cta-subtle' : 'khtn-cta') + ' min-h-[44px]">📖 Ôn kỹ 5 phút →</button>' +
+          '</div>'
+        : '';
+
       return (
         '<article id="ch-bai-' + idx + '" data-lesson-idx="' + idx + '" class="khtn-surface ch-lesson-card p-4 sm:p-5 space-y-2.5" style="border-top: 2.5px solid var(--page-accent);">' +
           '<div class="flex flex-wrap items-baseline justify-between gap-2">' +
-            '<h3 class="text-lg font-extrabold leading-snug"><span style="color: var(--page-accent);">' + esc(ls.num) + '.</span> ' + esc(ls.name) + '</h3>' +
+            '<h3 class="text-lg font-extrabold leading-snug"><span style="color: var(--page-accent);">' + esc(ls.num) + '.</span> ' + esc(ls.name) + (done ? ' ✅' : '') + '</h3>' +
             '<span class="text-sm font-semibold khtn-muted">' + esc(ls.pages ? ('SGK ' + ls.pages) : '') + '</span>' +
           '</div>' +
           '<p class="text-base">' + ls.core + '</p>' +
           '<div class="khtn-surface-soft p-3 text-base"><strong>Ví dụ mẫu:</strong> ' + ls.example + '</div>' +
+          richBtn +
         '</article>'
       );
     }).join('');
@@ -195,8 +565,15 @@
 
     box.querySelectorAll('.ch-jump-pill').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var idx = parseInt(btn.getAttribute('data-jump-lesson'), 10);
-        focusLessonByIndex(idx, true);
+        var raw = btn.getAttribute('data-jump-lesson');
+        if (raw === 'overview') openOverview(false);
+        else openLessonStudio(parseInt(raw, 10), true);
+      });
+    });
+
+    box.querySelectorAll('[data-open-lesson]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        openLessonStudio(parseInt(btn.getAttribute('data-open-lesson'), 10), true);
       });
     });
 
@@ -355,7 +732,7 @@
         var idx = parseInt(btn.getAttribute('data-es-tts'), 10);
         var e = cfg.essays[idx];
         if (e && window.startTTS) {
-          window.startTTS('ch-es-tts-' + e.id, 'Gợi ý Bài ' + (idx + 1), e.title.replace(/<[^>]+>/g, '') + '. Gợi ý: ' + e.hint.replace(/<[^>]+>/g, ''));
+          window.startTTS('ch-es-tts-' + e.id, 'Gợi ý Bài ' + (idx + 1), stripHtml(e.title) + '. Gợi ý: ' + stripHtml(e.hint));
         }
       });
     });
@@ -516,7 +893,7 @@
       });
       if (matchIdx !== -1) {
         showPanel('ly-thuyet');
-        setTimeout(function () { focusLessonByIndex(matchIdx, true); }, 140);
+        setTimeout(function () { openLessonStudio(matchIdx, true); }, 100);
       }
     }
   }
@@ -542,6 +919,7 @@
   window.ChapterEngine = {
     init: initChapter,
     showPanel: showPanel,
-    focusLesson: focusLessonByIndex
+    openLesson: openLessonStudio,
+    openOverview: openOverview
   };
 })();

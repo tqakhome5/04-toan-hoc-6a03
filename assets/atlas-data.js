@@ -228,14 +228,14 @@
 
     /* Chỉ mục sâu 1-1 đủ 43 Bài học SGK + 8 Chuyên đề Nâng cao NSHM */
     lessonsIndex: [
-      /* Chương I */
-      { title: 'Bài 1. Tập hợp', cat: 'hk1', path: 'HK1 · Ch. I · Số tự nhiên (tr. 5–8)', href: 'chuong-01-so-tu-nhien.html#ly-thuyet', keywords: 'bai 1 tap hop phan tu thuoc khong thuoc liet ke' },
-      { title: 'Bài 2. Cách ghi số tự nhiên', cat: 'hk1', path: 'HK1 · Ch. I · Số tự nhiên (tr. 9–12)', href: 'chuong-01-so-tu-nhien.html#ly-thuyet', keywords: 'bai 2 cach ghi so tu nhien he thap phan so la ma' },
-      { title: 'Bài 3. Thứ tự trong tập hợp các số tự nhiên', cat: 'hk1', path: 'HK1 · Ch. I · Số tự nhiên (tr. 13–14)', href: 'chuong-01-so-tu-nhien.html#ly-thuyet', keywords: 'bai 3 thu tu so tu nhien tia so so sanh' },
-      { title: 'Bài 4. Phép cộng và phép trừ số tự nhiên', cat: 'hk1', path: 'HK1 · Ch. I · Số tự nhiên (tr. 15–16)', href: 'chuong-01-so-tu-nhien.html#ly-thuyet', keywords: 'bai 4 phep cong phep tru giao hoan ket hop tinh nham' },
-      { title: 'Bài 5. Phép nhân và phép chia số tự nhiên', cat: 'hk1', path: 'HK1 · Ch. I · Số tự nhiên (tr. 17–19)', href: 'chuong-01-so-tu-nhien.html#ly-thuyet', keywords: 'bai 5 phep nhan phep chia phan phoi chia co du' },
-      { title: 'Bài 6. Luỹ thừa với số mũ tự nhiên', cat: 'hk1', path: 'HK1 · Ch. I · Số tự nhiên (tr. 22–24)', href: 'chuong-01-so-tu-nhien.html#lab', keywords: 'bai 6 luy thua so mu tu nhien co so binh phuong lap phuong' },
-      { title: 'Bài 7. Thứ tự thực hiện các phép tính', cat: 'hk1', path: 'HK1 · Ch. I · Số tự nhiên (tr. 25–26)', href: 'chuong-01-so-tu-nhien.html#lab', keywords: 'bai 7 thu tu thuc hien phep tinh ngoac tron vuong nhon' },
+      /* Chương I — Trỏ thẳng Không gian Ôn Nhanh 5 Phút từng Bài (v4.1) */
+      { title: 'Bài 1. Tập hợp', cat: 'hk1', path: 'HK1 · Ch. I · Ôn nhanh 5 phút (tr. 5–8)', href: 'chuong-01-so-tu-nhien.html?bai=1#ly-thuyet', keywords: 'bai 1 tap hop phan tu thuoc khong thuoc liet ke so do ven' },
+      { title: 'Bài 2. Cách ghi số tự nhiên', cat: 'hk1', path: 'HK1 · Ch. I · Ôn nhanh 5 phút (tr. 9–12)', href: 'chuong-01-so-tu-nhien.html?bai=2#ly-thuyet', keywords: 'bai 2 cach ghi so tu nhien he thap phan so la ma tach lop' },
+      { title: 'Bài 3. Thứ tự trong tập hợp các số tự nhiên', cat: 'hk1', path: 'HK1 · Ch. I · Ôn nhanh 5 phút (tr. 13–14)', href: 'chuong-01-so-tu-nhien.html?bai=3#ly-thuyet', keywords: 'bai 3 thu tu so tu nhien tia so so sanh lien truoc lien sau bac cau' },
+      { title: 'Bài 4. Phép cộng và phép trừ số tự nhiên', cat: 'hk1', path: 'HK1 · Ch. I · Ôn nhanh 5 phút (tr. 15–16)', href: 'chuong-01-so-tu-nhien.html?bai=4#ly-thuyet', keywords: 'bai 4 phep cong phep tru giao hoan ket hop tinh nham tim x' },
+      { title: 'Bài 5. Phép nhân và phép chia số tự nhiên', cat: 'hk1', path: 'HK1 · Ch. I · Ôn nhanh 5 phút (tr. 17–19)', href: 'chuong-01-so-tu-nhien.html?bai=5#ly-thuyet', keywords: 'bai 5 phep nhan phep chia phan phoi chia co du cap so vang' },
+      { title: 'Bài 6. Luỹ thừa với số mũ tự nhiên', cat: 'hk1', path: 'HK1 · Ch. I · Ôn nhanh 5 phút (tr. 22–24)', href: 'chuong-01-so-tu-nhien.html?bai=6#ly-thuyet', keywords: 'bai 6 luy thua so mu tu nhien co so binh phuong lap phuong so chinh phuong' },
+      { title: 'Bài 7. Thứ tự thực hiện các phép tính', cat: 'hk1', path: 'HK1 · Ch. I · Ôn nhanh 5 phút (tr. 25–26)', href: 'chuong-01-so-tu-nhien.html?bai=7#ly-thuyet', keywords: 'bai 7 thu tu thuc hien phep tinh ngoac tron vuong nhon bieu thuc chua chu' },
       /* Chương II */
       { title: 'Bài 8. Quan hệ chia hết và tính chất', cat: 'hk1', path: 'HK1 · Ch. II · Tính chia hết (tr. 29–33)', href: 'chuong-02-chia-het.html#ly-thuyet', keywords: 'bai 8 quan he chia het tinh chat chia het cua tong uoc boi' },
       { title: 'Bài 9. Dấu hiệu chia hết', cat: 'hk1', path: 'HK1 · Ch. II · Tính chia hết (tr. 34–37)', href: 'chuong-02-chia-het.html#ly-thuyet', keywords: 'bai 9 dau hieu chia het cho 2 3 5 9 tong chu so' },

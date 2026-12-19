@@ -17,6 +17,7 @@
   <script src="assets/atlas-data.js"></script>
   <script src="assets/atlas-nav.js"></script>
   <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/ch01-data.js"></script>
 </head>
 <body id="top" class="khtn-page antialiased" data-subject="so-hoc">
   <header class="khtn-header">
@@ -172,15 +173,7 @@
         principleTitle: 'Nhân lặp là Lũy thừa — Tính đúng thứ tự là bất bại',
         principle: 'Luỹ thừa là phép nhân lặp cùng cơ số (aⁿ = a·a·…·a, n thừa số; a⁰ = 1 với a ≠ 0). Mọi biểu thức luôn tính theo trục ưu tiên: <strong>( ) → [ ] → { }</strong> và <strong>Lũy thừa → Nhân, Chia → Cộng, Trừ</strong>.',
         ttsSummary: 'Chương 1: Tập hợp các số tự nhiên. Nguyên lý gốc: Lũy thừa là phép nhân lặp cùng cơ số, a mũ m nhân a mũ n bằng a mũ m cộng n, chia thì trừ số mũ, và a mũ 0 luôn bằng 1 với a khác 0. Thứ tự phép tính luôn làm ngoặc tròn trước, đến ngoặc vuông, ngoặc nhọn, và ưu tiên lũy thừa rồi nhân chia mới đến cộng trừ.',
-        lessons: [
-          { num: 'Bài 1', name: 'Tập hợp', pages: 'tr. 5–8', core: 'Dùng chữ in hoa đặt tên tập hợp, ký hiệu <strong>∈</strong> (thuộc) và <strong>∉</strong> (không thuộc). Hai cách viết: liệt kê phần tử hoặc chỉ ra tính chất đặc trưng.', example: 'A = {x ∈ ℕ | 3 < x ≤ 7} = {4; 5; 6; 7}.' },
-          { num: 'Bài 2', name: 'Cách ghi số tự nhiên', pages: 'tr. 9–12', core: 'Trong hệ thập phân, mỗi chữ số có giá trị gấp 10 lần hàng liền sau. Số La Mã cơ bản: I (1), V (5), X (10) ghép đến XXX (30).', example: '2 405 = 2·1000 + 4·100 + 5; XXIV = 24.' },
-          { num: 'Bài 3', name: 'Thứ tự trong tập hợp số tự nhiên', pages: 'tr. 13–14', core: 'Trên tia số nằm ngang, số đứng bên trái nhỏ hơn số đứng bên phải. Hai số tự nhiên liên tiếp hơn kém nhau đúng 1 đơn vị.', example: 'Số liền trước 100 là 99; ℕ* là tập số tự nhiên khác 0.' },
-          { num: 'Bài 4', name: 'Phép cộng và phép trừ số tự nhiên', pages: 'tr. 15–16', core: 'Tính chất giao hoán, kết hợp giúp ghép cặp tròn chục, tròn trăm để tính nhẩm siêu nhanh. Phép trừ a − b thực hiện trong ℕ khi a ≥ b.', example: '37 + 185 + 63 = (37 + 63) + 185 = 100 + 185 = 285.' },
-          { num: 'Bài 5', name: 'Phép nhân và phép chia số tự nhiên', pages: 'tr. 17–19', core: 'Tính chất phân phối: <strong>a·(b + c) = a·b + a·c</strong>. Phép chia có dư: <strong>a = b·q + r</strong> với 0 ≤ r < b.', example: '25 · 47 + 25 · 53 = 25 · (47 + 53) = 2 500.' },
-          { num: 'Bài 6', name: 'Luỹ thừa với số mũ tự nhiên', pages: 'tr. 22–24', core: 'Nhân cùng cơ số → cộng mũ: <strong>aᵐ · aⁿ = aᵐ⁺ⁿ</strong>. Chia cùng cơ số → trừ mũ: <strong>aᵐ : aⁿ = aᵐ⁻ⁿ</strong> (a ≠ 0, m ≥ n). Quy ước <strong>a⁰ = 1</strong>.', example: '5⁴ · 5² = 5⁶ ; 7⁵ : 7² = 7³ = 343 ; 2026⁰ = 1.' },
-          { num: 'Bài 7', name: 'Thứ tự thực hiện các phép tính', pages: 'tr. 25–26', core: 'Không ngoặc: <strong>Lũy thừa → ×, : → +, −</strong> (cùng bậc tính từ trái sang phải). Có ngoặc: phá theo thứ tự <strong>( ) → [ ] → { }</strong>.', example: '2³ · 3 − 5⁰ = 8 · 3 − 1 = 24 − 1 = 23.' }
-        ],
+        lessons: window.TOAN6_CHAPTER_LESSONS.ch01,
         formulaTable: [
           ['Nhân 2 lũy thừa cùng cơ số', 'aᵐ · aⁿ = aᵐ⁺ⁿ', 'Giữ nguyên cơ số, cộng hai số mũ'],
           ['Chia 2 lũy thừa cùng cơ số', 'aᵐ : aⁿ = aᵐ⁻ⁿ (a ≠ 0, m ≥ n)', 'Giữ nguyên cơ số, trừ số mũ'],
