@@ -1,12 +1,13 @@
 /**
- * assets/chapter-engine.js — Động Cơ Chương Dùng Chung Đa Môn (sgk-to-web v4.1 · Atlas v3.3.2)
+ * assets/chapter-engine.js — Động Cơ Chương Dùng Chung Đa Môn (sgk-to-web v4.2 · Atlas v3.3.2)
  * Áp dụng đồng nhất cho mọi môn lớp 6A03 (Toán, KHTN, Tin học, Lịch sử & Địa lí, Ngữ văn, Tiếng Anh):
- * - 1 Màn hình = 1 Chặng bất biến (#ly-thuyet | #lab | #tu-luan | #quiz) nối 2 chiều với Cây Tri Thức dọc + Bottom Pager
+ * - 1 Màn hình = 1 Chặng bất biến (#ly-thuyet | #lab | #tu-luan | #nang-cao | #quiz) nối 2 chiều với Cây Tri Thức dọc + Bottom Pager
  * - Nhịp 1 (Ôn nhanh 5 phút trước khi làm phiếu — v4.1):
  *   Progressive Disclosure 2 tầng: Tổng quan Chương ↔ Không gian Tập trung Ôn Nhanh 5 Phút cho từng Bài (?bai=N)
- *   gồm đủ 5 Mảnh chuẩn: ① Bản chất + SVG trực quan + TTS · ② 100% Kiến thức & Quy ước SGK ·
- *   ③ Dạng bài Phiếu tối (Worked Examples mở từng bước) · ④ Bẫy riêng bài · ⑤ Tự kiểm tra nhanh 3 câu lưu dấu ✓
- * - Nhịp 2 (Chốt cả Chương): Cầu nối liên chương + Bảng Che ô + Lab Split-Workbench + Tự luận song song (SGK + Nâng cao) + Quiz 5 sao
+ *   gồm đủ 5 Mảnh chuẩn + nút nhảy thẳng sang 🚀 Nâng cao 9–10đ (#nang-cao)
+ * - Nhịp 2 (Chốt cả Chương & Luyện Nâng cao 9–10đ — v4.2):
+ *   Phòng Luyện Dạng Bài Nâng Cao (advModules từ assets/data/adv/ch0X-adv.js) gồm Dấu hiệu nhận diện + Chiêu giải gốc +
+ *   Ví dụ mở từng bước + Thực chiến đổi số chấm tức thì lưu dấu ✓ + Bộ lọc gọn (Tất cả · Chuẩn SGK · Nâng cao 9–10đ)
  * - 0 thanh tab ngang trùng lặp, Typography 16px / sàn >= 14px, SubjectProgress lưu bền vững xuyên trang
  */
 (function () {
@@ -18,6 +19,9 @@
     essaySteps: {},
     weSteps: {},
     qcAnswers: {},
+    advSteps: {},
+    advPractice: {},
+    essayFilter: 'all',
     maskOn: false,
     quizAnswers: {},
     quizGraded: false,
@@ -55,11 +59,26 @@
   function resolvePanel(rawHash) {
     var clean = String(rawHash || '').replace(/^#/, '').trim();
     if (clean.indexOf('bai-') === 0) return 'ly-thuyet';
+    if (clean === 'nang-cao') return 'tu-luan';
     return PANELS.indexOf(clean) !== -1 ? clean : 'ly-thuyet';
   }
 
   function showPanel(panelKey) {
+    var clean = String(panelKey || '').replace(/^#/, '').trim();
     var target = resolvePanel(panelKey);
+    var advParam = false;
+    if (window.URLSearchParams) {
+      advParam = new URLSearchParams(window.location.search).get('level') === 'adv';
+    }
+    if (clean === 'nang-cao' || (target === 'tu-luan' && advParam)) {
+      if (state.essayFilter !== 'adv') {
+        state.essayFilter = 'adv';
+        renderTrapsAndEssays();
+      }
+    } else if (clean === 'tu-luan' && !advParam && state.essayFilter === 'adv') {
+      state.essayFilter = 'all';
+      renderTrapsAndEssays();
+    }
     PANELS.forEach(function (key) {
       var el = document.getElementById('panel-' + key);
       if (el) el.classList.toggle('hidden', key !== target);
@@ -381,6 +400,7 @@
               prevBtn +
               '<button type="button" id="chBackOverviewBot" class="khtn-cta-subtle min-h-[44px]">📋 Tổng quan ' + esc(cfg.code) + '</button>' +
               '<a href="#lab" class="khtn-cta-subtle min-h-[44px] inline-flex items-center">🧪 Vào Lab SVG</a>' +
+              ((cfg.advModules && cfg.advModules.length) ? '<a href="#nang-cao" class="khtn-cta-subtle min-h-[44px] inline-flex items-center" style="border-color: var(--sub-nangcao); color: var(--sub-nangcao);">🚀 Luyện Nâng cao 9–10đ</a>' : '') +
             '</div>' +
             '<div>' + nextBtn + '</div>' +
           '</div>' +
@@ -626,6 +646,28 @@
     var box = document.getElementById('chEssayMount');
     if (!box) return;
 
+    var advMods = cfg.advModules || [];
+    var hasAdv = advMods.length > 0;
+    var filter = hasAdv ? (state.essayFilter || 'all') : 'all';
+    var letters = ['A', 'B', 'C', 'D'];
+
+    var allProg = window.SubjectProgress ? window.SubjectProgress.getAll() : { hk1Tasks: {} };
+    var tasks = allProg.hk1Tasks || {};
+
+    var advDoneCount = 0;
+    advMods.forEach(function (m) { if (tasks['adv-' + m.id]) advDoneCount++; });
+
+    var filterBarHtml = hasAdv ? (
+      '<div class="ch-adv-filter-bar" role="region" aria-label="Chọn chế độ luyện tập cơ bản hoặc nâng cao">' +
+        '<div class="flex flex-wrap gap-2">' +
+          '<button type="button" data-es-filter="all" class="ch-jump-pill' + (filter === 'all' ? ' is-active' : '') + '">📋 Tất cả</button>' +
+          '<button type="button" data-es-filter="basic" class="ch-jump-pill' + (filter === 'basic' ? ' is-active' : '') + '">📘 Bẫy &amp; Chuẩn SGK</button>' +
+          '<button type="button" data-es-filter="adv" class="ch-jump-pill ch-jump-pill-adv' + (filter === 'adv' ? ' is-active' : '') + '">🚀 Nâng cao 9–10đ (' + advMods.length + ' chiêu)</button>' +
+        '</div>' +
+        '<span class="text-sm font-bold khtn-muted khtn-nums">🏅 Đã vững <strong style="color: var(--sub-nangcao);">' + advDoneCount + ' / ' + advMods.length + '</strong> chiêu nâng cao</span>' +
+      '</div>'
+    ) : '';
+
     var trapsHeading = cfg.trapsHeading || ('⚠️ Bẫy hay mất điểm ở ' + esc(cfg.code));
     var essaysHeading = cfg.essaysHeading || '✍️ Tự luận chuẩn Barem (SGK &amp; Nâng cao 9–10đ)';
 
@@ -643,10 +685,15 @@
       );
     }).join('');
 
-    var allProg = window.SubjectProgress ? window.SubjectProgress.getAll() : { hk1Tasks: {} };
-    var tasks = allProg.hk1Tasks || {};
+    var filteredEssays = (cfg.essays || []).map(function (e, idx) { return { e: e, idx: idx }; }).filter(function (entry) {
+      if (filter === 'basic') return entry.e.level !== 'adv';
+      if (filter === 'adv') return entry.e.level === 'adv';
+      return true;
+    });
 
-    var essaysHtml = (cfg.essays || []).map(function (e, idx) {
+    var essaysHtml = filteredEssays.map(function (entry) {
+      var e = entry.e;
+      var idx = entry.idx;
       var shown = state.essaySteps[e.id] || 0;
       var total = e.steps.length;
       var isAdv = e.level === 'adv';
@@ -680,21 +727,168 @@
       );
     }).join('');
 
-    box.innerHTML =
+    var advCardsHtml = advMods.map(function (m, mi) {
+      var shown = state.advSteps[m.id] || 0;
+      var steps = (m.example && m.example.steps) ? m.example.steps : [];
+      var total = steps.length;
+      var mastered = !!tasks['adv-' + m.id];
+      var chosen = state.advPractice[m.id];
+      var hasChosen = chosen !== undefined;
+      var prac = m.practice;
+      var isRight = hasChosen && prac && chosen === prac.ans;
+
+      var exBody = shown === 0
+        ? '<div class="khtn-surface-soft p-3.5 text-base khtn-muted">💡 <strong>Gợi ý tư duy 10 giây:</strong> ' + (m.example ? m.example.hint : '') + '</div>'
+        : '<div class="space-y-2">' + steps.slice(0, shown).map(function (st) {
+            return '<div class="khtn-lab-readout">' + st + '</div>';
+          }).join('') + '</div>';
+
+      var pracHtml = prac ? (
+        '<div class="ch-qc-item">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2 text-sm font-extrabold">' +
+            '<span style="color: var(--sub-nangcao);">⚡ Thực chiến đổi số (Chấm tức thì)</span>' +
+            (hasChosen ? '<span style="color: ' + (isRight ? 'var(--ok)' : 'var(--active-beacon)') + ';">' + (isRight ? '✅ Chuẩn 9–10đ! Đã lưu ✓' : '❌ Chưa trúng — thử lại nhé!') + '</span>' : '') +
+          '</div>' +
+          '<div class="text-base font-bold leading-snug">' + prac.q + '</div>' +
+          '<div class="grid sm:grid-cols-2 gap-2">' +
+            prac.opts.map(function (opt, oi) {
+              var cls = 'ch-qc-opt';
+              if (hasChosen) {
+                if (oi === prac.ans) cls += ' is-ok';
+                else if (chosen === oi) cls += ' is-err';
+              }
+              return '<button type="button" data-adv-prac="' + esc(m.id) + '" data-adv-opt="' + oi + '" class="' + cls + '"><span class="font-extrabold">' + letters[oi] + '.</span><span>' + opt + '</span></button>';
+            }).join('') +
+          '</div>' +
+          (hasChosen ? '<div class="khtn-lab-readout"><strong>💡 Chốt chiêu:</strong> ' + prac.exp + '</div>' : '') +
+        '</div>'
+      ) : '';
+
+      return (
+        '<article class="ch-adv-card' + (mastered ? ' is-done' : '') + '">' +
+          '<div class="flex flex-wrap items-start justify-between gap-2">' +
+            '<div class="space-y-1">' +
+              '<div class="text-sm font-extrabold" style="color: var(--sub-nangcao);">🚀 ' + esc(m.badge) + (mastered ? ' · ✅ Đã làm chủ' : '') + '</div>' +
+              '<h3 class="text-lg sm:text-xl font-extrabold leading-snug">' + esc(m.title) + '</h3>' +
+            '</div>' +
+            '<button type="button" data-adv-tts="' + mi + '" class="khtn-cta-subtle min-h-[44px] shrink-0">🔊 Nghe chiêu giải</button>' +
+          '</div>' +
+          '<div class="grid md:grid-cols-2 gap-3">' +
+            '<div class="ch-adv-box"><strong>🎯 Dấu hiệu nhận diện:</strong><p class="text-base mt-1 leading-relaxed">' + m.signal + '</p></div>' +
+            '<div class="ch-adv-box ch-adv-box-key"><strong>🔑 Chiêu giải gốc:</strong><p class="text-base mt-1 leading-relaxed">' + m.method + '</p></div>' +
+          '</div>' +
+          (m.trap ? '<div class="rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/35 p-3 text-base text-amber-950 dark:text-amber-100"><strong>⚠️ Bẫy 9–10đ cần tránh:</strong> ' + m.trap + '</div>' : '') +
+          (m.example ? (
+            '<div class="space-y-2.5 pt-1">' +
+              '<div class="text-base font-bold leading-snug"><span style="color: var(--sub-nangcao);">✍️ Bài mẫu:</span> ' + m.example.problem + '</div>' +
+              exBody +
+              '<div class="flex flex-wrap items-center justify-between gap-2 pt-1">' +
+                '<div class="flex flex-wrap gap-2">' +
+                  (shown < total
+                    ? '<button type="button" data-adv-next="' + esc(m.id) + '" data-adv-total="' + total + '" class="khtn-cta min-h-[44px]">👉 Mở Bước ' + (shown + 1) + '/' + total + '</button>'
+                    : '<span class="text-sm font-extrabold" style="color: var(--ok);">✅ Đã mở trọn lời giải</span>') +
+                  (shown < total ? '<button type="button" data-adv-all="' + esc(m.id) + '" data-adv-total="' + total + '" class="khtn-cta-subtle min-h-[44px]">🔓 Mở hết</button>' : '') +
+                  (shown > 0 ? '<button type="button" data-adv-reset="' + esc(m.id) + '" class="khtn-cta-subtle min-h-[44px]">↺ Ẩn tự làm</button>' : '') +
+                '</div>' +
+                '<span class="text-sm font-semibold khtn-muted khtn-nums">' + shown + '/' + total + ' bước</span>' +
+              '</div>' +
+            '</div>'
+          ) : '') +
+          pracHtml +
+        '</article>'
+      );
+    }).join('');
+
+    var advSectionHtml = hasAdv ? (
+      '<section class="space-y-4" aria-label="Kho Chuyên đề Nâng cao 9–10 điểm">' +
+        '<div class="khtn-masthead space-y-2" style="border-top-color: var(--sub-nangcao);">' +
+          '<div class="text-sm font-extrabold" style="color: var(--sub-nangcao);">🚀 PHÒNG LUYỆN NÂNG CAO 9–10 ĐIỂM (CHƯNG CẤT NSHM) · ' + esc(cfg.code) + '</div>' +
+          '<h2 class="text-xl sm:text-2xl font-extrabold">' + advMods.length + ' Chiêu Nâng cao Cốt lõi — ' + esc(cfg.title) + '</h2>' +
+          '<p class="text-base khtn-muted">Tổng hợp phương pháp cốt lõi từ hệ thống bài tập nâng cao lớp 6 (Ngôi Sao Hoàng Mai). Đọc dấu hiệu, tự nháp 10 giây mở từng bước, rồi bấm <strong>Thực chiến đổi số</strong> để lưu dấu ✅!</p>' +
+        '</div>' +
+        '<div class="space-y-4">' + advCardsHtml + '</div>' +
+      '</section>'
+    ) : '';
+
+    var trapsSectionHtml = (
       '<div class="space-y-4">' +
         '<div>' +
           '<h2 class="text-xl sm:text-2xl font-extrabold">' + trapsHeading + '</h2>' +
           '<p class="text-base khtn-muted">Nhìn kỹ điểm dễ nhầm để tránh mất điểm oan khi làm bài kiểm tra.</p>' +
         '</div>' +
         '<div class="grid md:grid-cols-2 gap-4">' + trapsHtml + '</div>' +
-      '</div>' +
+      '</div>'
+    );
+
+    var essaysSectionHtml = filteredEssays.length ? (
       '<div class="space-y-4 pt-2">' +
         '<div>' +
-          '<h2 class="text-xl sm:text-2xl font-extrabold">' + essaysHeading + '</h2>' +
+          '<h2 class="text-xl sm:text-2xl font-extrabold">' + (filter === 'adv' ? '✍️ Bài Tự luận 9–10đ Điển hình Mở Từng Bước' : essaysHeading) + '</h2>' +
           '<p class="text-base khtn-muted">Khải tự nháp ra giấy trước rồi bấm mở từng bước một để kiểm tra cách trình bày nhé!</p>' +
         '</div>' +
         '<div class="space-y-4">' + essaysHtml + '</div>' +
-      '</div>';
+      '</div>'
+    ) : '';
+
+    if (filter === 'adv' && hasAdv) {
+      box.innerHTML = filterBarHtml + advSectionHtml + essaysSectionHtml;
+    } else if (filter === 'basic') {
+      box.innerHTML = filterBarHtml + trapsSectionHtml + essaysSectionHtml;
+    } else {
+      box.innerHTML = filterBarHtml + trapsSectionHtml + essaysSectionHtml + advSectionHtml;
+    }
+
+    box.querySelectorAll('[data-es-filter]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.essayFilter = btn.getAttribute('data-es-filter');
+        renderTrapsAndEssays();
+      });
+    });
+
+    box.querySelectorAll('[data-adv-next]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-adv-next');
+        var tot = parseInt(btn.getAttribute('data-adv-total'), 10);
+        state.advSteps[id] = Math.min(tot, (state.advSteps[id] || 0) + 1);
+        renderTrapsAndEssays();
+      });
+    });
+    box.querySelectorAll('[data-adv-all]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-adv-all');
+        state.advSteps[id] = parseInt(btn.getAttribute('data-adv-total'), 10);
+        renderTrapsAndEssays();
+      });
+    });
+    box.querySelectorAll('[data-adv-reset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.advSteps[btn.getAttribute('data-adv-reset')] = 0;
+        renderTrapsAndEssays();
+      });
+    });
+    box.querySelectorAll('[data-adv-prac]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-adv-prac');
+        var opt = parseInt(btn.getAttribute('data-adv-opt'), 10);
+        state.advPractice[id] = opt;
+        var mod = null;
+        advMods.forEach(function (m) { if (m.id === id) mod = m; });
+        if (mod && mod.practice && opt === mod.practice.ans && window.SubjectProgress && window.SubjectProgress.markTaskDone) {
+          window.SubjectProgress.markTaskDone('adv-' + id, true);
+          if (window.SubjectAtlas && window.SubjectAtlas.refresh) window.SubjectAtlas.refresh();
+        }
+        renderTrapsAndEssays();
+      });
+    });
+    box.querySelectorAll('[data-adv-tts]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var mi = parseInt(btn.getAttribute('data-adv-tts'), 10);
+        var m = advMods[mi];
+        if (m && window.startTTS) {
+          window.startTTS('ch-adv-tts-' + m.id, m.title, m.title + '. Dấu hiệu: ' + stripHtml(m.signal) + '. Chiêu giải gốc: ' + stripHtml(m.method));
+        }
+      });
+    });
 
     box.querySelectorAll('[data-es-next]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -899,8 +1093,18 @@
   }
 
   function initChapter(cfg) {
+    if (!cfg.advModules) {
+      var globalAdv = window.TOAN6_CHAPTER_ADV || window.CHAPTER_ADV_DATA || {};
+      cfg.advModules = globalAdv[cfg.id] || [];
+    }
     state.cfg = cfg;
     state.activeQuizIdxList = (cfg.quiz || []).map(function (_, i) { return i; });
+
+    var initHash = String(window.location.hash || '').replace(/^#/, '').trim();
+    var initAdvParam = window.URLSearchParams && new URLSearchParams(window.location.search).get('level') === 'adv';
+    if (initHash === 'nang-cao' || initAdvParam) {
+      state.essayFilter = 'adv';
+    }
 
     renderTheory();
     renderTrapsAndEssays();

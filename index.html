@@ -273,6 +273,18 @@
       <div id="tap2Grid" class="grid sm:grid-cols-2 gap-3.5"></div>
     </section>
 
+    <!-- KHỐI 4: KHO CHUYÊN ĐỀ NÂNG CAO 9–10Đ (CHƯNG CẤT 9 CHƯƠNG NSHM) -->
+    <section id="sec-nangcao" class="khtn-surface p-5 space-y-3.5" style="border-top: 3px solid var(--sub-nangcao);" aria-label="Kho Chuyên đề Nâng cao 9–10 điểm">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-extrabold" style="color: var(--sub-nangcao);">🚀 Kho Chuyên đề Nâng cao 9–10đ (9 Chương · 39 Chiêu giải cốt lõi)</h2>
+          <p class="text-base khtn-muted mt-0.5">Chưng cất trọn phương pháp từ hệ thống bài tập nâng cao Toán 6 (Ngôi Sao Hoàng Mai) — chạm đúng Chương để luyện dấu hiệu, bài mẫu mở từng bước và Thực chiến đổi số!</p>
+        </div>
+        <span id="statAdvDone" class="text-sm font-extrabold khtn-nums" style="color: var(--sub-nangcao);">0 / 39 chiêu ✓</span>
+      </div>
+      <div id="advStrip" class="flex flex-wrap gap-2"></div>
+    </section>
+
     <!-- DẢI DẪN GỌN VÀO ĐẤU TRƯỜNG TỔNG ÔN -->
     <section class="khtn-surface overflow-hidden" aria-label="Đấu trường Tổng ôn 10 điểm">
       <div class="khtn-quicklinks cols-4" style="border-top: none;">
@@ -343,12 +355,32 @@
       `;
     }
 
+    const ADV_LINKS = [
+      { code: 'Ch. I · Lũy thừa & Tận cùng', href: 'chuong-01-so-tu-nhien.html#nang-cao' },
+      { code: 'Ch. II · ƯCLN–BCNN & SNT', href: 'chuong-02-chia-het.html#nang-cao' },
+      { code: 'Ch. III · Nghiệm nguyên ℤ', href: 'chuong-03-so-nguyen.html#nang-cao' },
+      { code: 'Ch. IV · Cắt ghép & Lối đi', href: 'chuong-04-hinh-phang.html#nang-cao' },
+      { code: 'Ch. V · Lưới Đối xứng', href: 'chuong-05-doi-xung.html#nang-cao' },
+      { code: 'Ch. VI · Khử liên tiếp & 1/k²', href: 'chuong-06-phan-so.html#nang-cao' },
+      { code: 'Ch. VII · % Kép & Tỉ lệ nước', href: 'chuong-07-so-thap-phan.html#nang-cao' },
+      { code: 'Ch. VIII · Đếm đường & Đồng hồ', href: 'chuong-08-hinh-co-ban.html#nang-cao' },
+      { code: 'Ch. IX · Cột kép & 2 Xúc xắc', href: 'chuong-09-xac-suat.html#nang-cao' }
+    ];
+
     function renderHome() {
       const api = window.SubjectProgress;
       document.getElementById('tap1Grid').innerHTML = CHAPTER_TILES_TAP1.map(c => buildTile(c, api)).join('');
       document.getElementById('tap2Grid').innerHTML = CHAPTER_TILES_TAP2.map(c => buildTile(c, api)).join('');
+      const advStrip = document.getElementById('advStrip');
+      if (advStrip) {
+        advStrip.innerHTML = ADV_LINKS.map(a => `<a href="${a.href}" class="ch-jump-pill" style="border-color: var(--sub-nangcao);">🚀 ${a.code}</a>`).join('');
+      }
 
       if (!api) return;
+      const allData = api.getAll ? api.getAll() : { hk1Tasks: {} };
+      const advDone = Object.keys(allData.hk1Tasks || {}).filter(k => k.indexOf('adv-') === 0).length;
+      const advEl = document.getElementById('statAdvDone');
+      if (advEl) advEl.textContent = advDone + ' / 39 chiêu ✓';
       const sum = api.getSummary();
       document.getElementById('statStars').textContent = Math.min(45, sum.totalStars) + ' / 45 ⭐';
       document.getElementById('statPrinciples').textContent = Math.min(13, sum.hk1Principles) + ' / 13';

@@ -136,18 +136,20 @@
     sectionLabel: 'Chương trình Toán học 6 (9 Chương)',
     searchPlaceholder: 'Tìm bài học, chương, Lab...',
     searchModalPlaceholder: 'Gõ số bài (VD: Bài 11), ƯCLN, phân số, góc, xác suất...',
-    searchFootHint: '9 Chương · 43/43 Bài Ôn Nhanh 5 Phút (v4.1) · 9 Phòng Lab SVG · 8 CĐ Nâng cao',
+    searchFootHint: '9 Chương · 43 Bài Ôn 5 Phút · 9 Lab SVG · 39 Chiêu Nâng cao 9–10đ',
     searchFilters: [
       { key: 'all', label: 'Tất cả' },
       { key: 'tap-1', label: '📘 Tập 1 (Ch. I–V)' },
       { key: 'tap-2', label: '📗 Tập 2 (Ch. VI–IX)' },
+      { key: 'nang-cao', label: '🚀 Nâng cao 9–10đ' },
       { key: 'on-thi', label: '🏆 Ôn thi 10đ' },
       { key: 'interactive', label: '🧪 Lab & Quiz' }
     ],
     branchShortTitles: {
       'on-thi': '🏆 Ôn thi 10 điểm',
       'tap-1': '📘 Tập 1',
-      'tap-2': '📗 Tập 2'
+      'tap-2': '📗 Tập 2',
+      'nang-cao': '🚀 Nâng cao 9–10đ'
     },
     flattenPagerFiles: ['toan-tong-quan-on-thi.html'],
 
@@ -213,6 +215,23 @@
         icon: '📗',
         accent: 'var(--sub-tap2)',
         items: TAP2_CHAPTERS.map(makeChapterNode)
+      },
+      {
+        key: 'nang-cao',
+        section: 'subjects',
+        title: 'Nâng cao 9–10đ (9 CĐ)',
+        icon: '🚀',
+        accent: 'var(--sub-nangcao)',
+        items: TAP1_CHAPTERS.concat(TAP2_CHAPTERS).map(function (ch) {
+          return {
+            key: ch.id + '-adv',
+            trackKey: 'toan6-' + ch.id + '-adv',
+            title: ch.shortTitle,
+            href: ch.file + '#nang-cao',
+            kind: 'guide',
+            keywords: ch.keywords + ' nang cao diem 9 10 chuyen de nshm phuong phap thuc chien'
+          };
+        })
       }
       /* ===== NHÁNH C: CHUYÊN ĐỀ MỞ RỘNG & GIẢI ĐÁP RỜI RẠC (Mở khi tạo trang chuyen-de-<slug>.html đầu tiên) =====
       ,{
@@ -280,15 +299,16 @@
       { title: 'Bài 41. Biểu đồ cột kép', cat: 'tap-2', path: 'Tập 2 · Ch. IX · Ôn nhanh 5 phút (tr. 82–86)', href: 'chuong-09-xac-suat.html?bai=41#ly-thuyet', keywords: 'bai 41 bieu do cot kep so sanh hai nhom' },
       { title: 'Bài 42. Kết quả có thể và sự kiện', cat: 'tap-2', path: 'Tập 2 · Ch. IX · Ôn nhanh 5 phút (tr. 89–93)', href: 'chuong-09-xac-suat.html?bai=42#ly-thuyet', keywords: 'bai 42 ket qua co the su kien chac chan khong the' },
       { title: 'Bài 43. Xác suất thực nghiệm', cat: 'tap-2', path: 'Tập 2 · Ch. IX · Ôn nhanh 5 phút (tr. 94–96)', href: 'chuong-09-xac-suat.html?bai=43#ly-thuyet', keywords: 'bai 43 xac suat thuc nghiem tung dong xu xuc xac k chia n' },
-      /* 8 Chuyên đề Nâng cao NSHM trỏ thẳng về Tự luận 9–10đ của từng Chương */
-      { title: 'CĐ1. Luỹ thừa & Chữ số tận cùng (Nâng cao)', cat: 'on-thi', path: 'Nâng cao 9–10đ · Ch. I (NSHM)', href: 'chuong-01-so-tu-nhien.html#tu-luan', keywords: 'nang cao luy thua chu so tan cung so chinh phuong' },
-      { title: 'CĐ2. ƯCLN, BCNN ngược & SNT cùng nhau (Nâng cao)', cat: 'on-thi', path: 'Nâng cao 9–10đ · Ch. II (NSHM)', href: 'chuong-02-chia-het.html#tu-luan', keywords: 'nang cao ucln bcnn nguoc nguyen to cung nhau 9n+24' },
-      { title: 'CĐ3. Chia hết trong ℤ & Nghiệm nguyên tích (Nâng cao)', cat: 'on-thi', path: 'Nâng cao 9–10đ · Ch. III (NSHM)', href: 'chuong-03-so-nguyen.html#tu-luan', keywords: 'nang cao chia het so nguyen nghiem nguyen tich' },
-      { title: 'CĐ4. Cắt ghép hình phẳng & Lối đi (Nâng cao)', cat: 'on-thi', path: 'Nâng cao 9–10đ · Ch. IV (NSHM)', href: 'chuong-04-hinh-phang.html#tu-luan', keywords: 'nang cao cat ghep hinh phang lat gach dien tich loi di' },
-      { title: 'CĐ5. Tổng phân số khử liên tiếp & 1/k² (Nâng cao)', cat: 'on-thi', path: 'Nâng cao 9–10đ · Ch. VI (NSHM)', href: 'chuong-06-phan-so.html#tu-luan', keywords: 'nang cao tong phan so khu lien tiep bat dang thuc' },
-      { title: 'CĐ6. Tăng giảm % liên tiếp & Tỉ lệ nước (Nâng cao)', cat: 'on-thi', path: 'Nâng cao 9–10đ · Ch. VII (NSHM)', href: 'chuong-07-so-thap-phan.html#tu-luan', keywords: 'nang cao phan tram tang giam lien tiep dua hau' },
-      { title: 'CĐ7. Đếm đường thẳng n(n−1)/2 & Trung điểm (Nâng cao)', cat: 'on-thi', path: 'Nâng cao 9–10đ · Ch. VIII (NSHM)', href: 'chuong-08-hinh-co-ban.html#tu-luan', keywords: 'nang cao dem duong thang giao diem trung diem' },
-      { title: 'CĐ8. Biểu đồ cột kép & Xác suất 2 xúc xắc (Nâng cao)', cat: 'on-thi', path: 'Nâng cao 9–10đ · Ch. IX (NSHM)', href: 'chuong-09-xac-suat.html#tu-luan', keywords: 'nang cao bieu do cot kep xac suat hai xuc xac' }
+      /* 9 Chuyên đề Nâng cao 9–10đ (Chưng cất NSHM) trỏ thẳng #nang-cao của từng Chương */
+      { title: 'CĐ1. Luỹ thừa, Chữ số tận cùng & Tổng dãy (Nâng cao)', cat: 'nang-cao', path: '🚀 Nâng cao 9–10đ · Ch. I (5 chiêu)', href: 'chuong-01-so-tu-nhien.html#nang-cao', keywords: 'nang cao luy thua chu so tan cung so chinh phuong tong day nshm' },
+      { title: 'CĐ2. ƯCLN, BCNN ngược & SNT cùng nhau (Nâng cao)', cat: 'nang-cao', path: '🚀 Nâng cao 9–10đ · Ch. II (5 chiêu)', href: 'chuong-02-chia-het.html#nang-cao', keywords: 'nang cao ucln bcnn nguoc nguyen to cung nhau chia co du nshm' },
+      { title: 'CĐ3. Chia hết trong ℤ & Nghiệm nguyên tích (Nâng cao)', cat: 'nang-cao', path: '🚀 Nâng cao 9–10đ · Ch. III (4 chiêu)', href: 'chuong-03-so-nguyen.html#nang-cao', keywords: 'nang cao chia het so nguyen nghiem nguyen tich dan dau nshm' },
+      { title: 'CĐ4. Cắt ghép hình phẳng, Lối đi & Lát gạch (Nâng cao)', cat: 'nang-cao', path: '🚀 Nâng cao 9–10đ · Ch. IV (4 chiêu)', href: 'chuong-04-hinh-phang.html#nang-cao', keywords: 'nang cao cat ghep hinh phang lat gach dien tich loi di nshm' },
+      { title: 'CĐ5. Đối xứng trục & tâm trên lưới ô vuông (Nâng cao)', cat: 'nang-cao', path: '🚀 Nâng cao 9–10đ · Ch. V (3 chiêu)', href: 'chuong-05-doi-xung.html#nang-cao', keywords: 'nang cao doi xung truc tam luoi o vuong canh dieu nshm' },
+      { title: 'CĐ6. Tổng phân số khử liên tiếp & 1/k² (Nâng cao)', cat: 'nang-cao', path: '🚀 Nâng cao 9–10đ · Ch. VI (5 chiêu)', href: 'chuong-06-phan-so.html#nang-cao', keywords: 'nang cao tong phan so khu lien tiep bat dang thuc phan bu nshm' },
+      { title: 'CĐ7. Tăng giảm % kép & Tỉ lệ nước – chất khô (Nâng cao)', cat: 'nang-cao', path: '🚀 Nâng cao 9–10đ · Ch. VII (4 chiêu)', href: 'chuong-07-so-thap-phan.html#nang-cao', keywords: 'nang cao phan tram tang giam lien tiep dua hau lai suat nshm' },
+      { title: 'CĐ8. Đếm đường thẳng n(n−1)/2, Trung điểm & Đồng hồ (Nâng cao)', cat: 'nang-cao', path: '🚀 Nâng cao 9–10đ · Ch. VIII (5 chiêu)', href: 'chuong-08-hinh-co-ban.html#nang-cao', keywords: 'nang cao dem duong thang giao diem trung diem goc dong ho nshm' },
+      { title: 'CĐ9. Biểu đồ cột kép & Xác suất 2 xúc xắc (Nâng cao)', cat: 'nang-cao', path: '🚀 Nâng cao 9–10đ · Ch. IX (4 chiêu)', href: 'chuong-09-xac-suat.html#nang-cao', keywords: 'nang cao bieu do cot kep xac suat hai xuc xac so do cay nshm' }
     ],
 
     crossLinks: {

@@ -2403,6 +2403,49 @@ html.dark .ch-qc-banner.is-ok {
   color: #DCFCE7;
 }
 
+/* Chapter Engine v4.2 — Phòng Luyện Nâng Cao 9–10đ (Chưng cất phương pháp NSHM) */
+.ch-adv-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+}
+.ch-jump-pill-adv.is-active {
+  background-color: var(--sub-nangcao, #B45309);
+  border-color: var(--sub-nangcao, #B45309);
+  color: #FFFFFF;
+}
+html.dark .ch-jump-pill-adv.is-active {
+  color: #0E151E;
+}
+.ch-adv-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3.5px solid var(--sub-nangcao, #B45309);
+  border-radius: 16px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+.ch-adv-card.is-done {
+  border-top-color: var(--ok);
+}
+.ch-adv-box {
+  background-color: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.875rem 1rem;
+}
+.ch-adv-box-key {
+  border-left: 3px solid var(--sub-nangcao, #B45309);
+}
+
 /* ==========================================================================
  * 9. Tôn trọng tùy chọn giảm chuyển động của hệ điều hành
  * ========================================================================== */
