@@ -17,7 +17,7 @@
         {
           key: ch.id + '-lt',
           trackKey: 'toan6-' + ch.id + '-lt',
-          title: '📖 Lý thuyết cốt lõi (' + ch.lessonRange + ')',
+          title: '⚡ Ôn 5p từng bài (' + ch.lessonRange + ')',
           href: ch.file + '#ly-thuyet',
           kind: 'guide',
           keywords: ch.keywords + ' ly thuyet cong thuc nguyen ly goc'

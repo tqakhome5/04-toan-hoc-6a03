@@ -2446,6 +2446,144 @@ html.dark .ch-jump-pill-adv.is-active {
   border-left: 3px solid var(--sub-nangcao, #B45309);
 }
 
+/* Atlas v4.2 — Quick Lesson Picker Modal (Chọn nhanh 43 Bài dùng chung 5 môn 6A03) */
+.khtn-tree-picker-btn {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.khtn-picker-dialog {
+  width: 100%;
+  max-width: 780px;
+  max-height: 84vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 24px 56px rgba(15, 23, 42, 0.24);
+  overflow: hidden;
+}
+.khtn-picker-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.khtn-picker-title {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.khtn-picker-meta {
+  font-size: 0.9375rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+.khtn-picker-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface-soft);
+}
+.khtn-picker-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.35rem 0.875rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+}
+.khtn-picker-filter-btn:hover {
+  border-color: var(--accent);
+}
+.khtn-picker-filter-btn.is-active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+html.dark .khtn-picker-filter-btn.is-active {
+  color: #0E151E;
+}
+.khtn-picker-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+}
+.khtn-picker-group-title {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.khtn-picker-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+@media (min-width: 640px) {
+  .khtn-picker-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.khtn-picker-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 0.875rem;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-soft);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+.khtn-picker-item:hover {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+.khtn-picker-item.is-done {
+  border-color: var(--ok);
+  background-color: rgba(21, 128, 61, 0.08);
+}
+html.dark .khtn-picker-item.is-done {
+  background-color: rgba(74, 222, 128, 0.14);
+}
+.khtn-picker-item-title {
+  min-width: 0;
+  line-height: 1.35;
+}
+.khtn-picker-check {
+  color: var(--ok);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.khtn-picker-arrow {
+  color: var(--muted);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
 /* ==========================================================================
  * 9. Tôn trọng tùy chọn giảm chuyển động của hệ điều hành
  * ========================================================================== */
