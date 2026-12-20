@@ -17,6 +17,7 @@
   <script src="assets/atlas-data.js"></script>
   <script src="assets/atlas-nav.js"></script>
   <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/ch09-data.js"></script>
 </head>
 <body id="top" class="khtn-page antialiased" data-subject="nang-cao">
   <header class="khtn-header">
@@ -176,14 +177,7 @@
         principleTitle: 'Xác suất thực nghiệm P = Số lần xảy ra (k) / Tổng số lần thử (n), luôn từ 0 đến 1',
         principle: 'Mọi dữ liệu đều cần kiểm tra tính hợp lí và đọc đúng đơn vị trục tung của biểu đồ. Xác suất thực nghiệm <strong>P(A) = k / n</strong> (0 ≤ P ≤ 1): bằng 0 là không thể xảy ra, bằng 1 là chắc chắn xảy ra!',
         ttsSummary: 'Chương 9: Dữ liệu và xác suất thực nghiệm. Khi đọc biểu đồ cột hay biểu đồ cột kép, luôn đọc kỹ đơn vị ở trục dọc và chú giải màu sắc. Xác suất thực nghiệm của sự kiện A bằng số lần A xảy ra chia cho tổng số lần thực hiện thí nghiệm, giá trị luôn nằm từ 0 đến 1.',
-        lessons: [
-          { num: 'Bài 38', name: 'Dữ liệu và thu thập dữ liệu', pages: 'tr. 68–72', core: 'Phân loại <strong>dữ liệu là số (số liệu)</strong> và <strong>không phải số</strong> (tên môn học, sở thích). Kiểm tra tính hợp lí (VD: sĩ số lớp không thể âm hoặc vượt sức chứa).', example: 'Chiều cao 145 cm là số liệu; "Bóng đá" là dữ liệu không phải số.' },
-          { num: 'Bài 39', name: 'Bảng thống kê và biểu đồ tranh', pages: 'tr. 73–76', core: 'Biểu đồ tranh dùng biểu tượng quy ước (VD: 1 hình = 10 học sinh, nửa hình = 5 học sinh) giúp nhìn nhanh số lượng từng nhóm.', example: '3 hình tròn đầy + 1 nửa hình (quy ước 1 hình = 10) ⇒ 35 bạn.' },
-          { num: 'Bài 40', name: 'Biểu đồ cột', pages: 'tr. 77–81', core: 'Trục ngang ghi đối tượng, trục dọc ghi số liệu (chia khoảng đều nhau). Chiều cao mỗi cột tỉ lệ thuận với số liệu tương ứng.', example: 'Cột cao nhất chỉ nhóm nhiều nhất; tổng các cột là tổng số quan sát.' },
-          { num: 'Bài 41', name: 'Biểu đồ cột kép', pages: 'tr. 82–86', core: 'Ghép 2 cột khác màu cạnh nhau cho từng đối tượng để <strong>so sánh trực tiếp hai nhóm dữ liệu</strong> (VD: Nam vs Nữ, Năm 2025 vs 2026).', example: 'Nhìn chú giải màu sắc để biết cột nào của tổ 1, cột nào của tổ 2.' },
-          { num: 'Bài 42', name: 'Kết quả có thể & Sự kiện', pages: 'tr. 89–93', core: 'Phân biệt 3 loại sự kiện: <strong>Chắc chắn</strong> (luôn đúng), <strong>Không thể</strong> (không bao giờ xảy ra), và <strong>Có thể</strong> (tùy lần thử).', example: 'Gieo 1 xúc xắc ra mặt 7 chấm là sự kiện KHÔNG THỂ.' },
-          { num: 'Bài 43', name: 'Xác suất thực nghiệm', pages: 'tr. 94–96', core: 'Thực hiện thí nghiệm n lần, sự kiện A xuất hiện k lần ⇒ <strong>P(A) = k / n</strong> (có thể viết phân số tối giản hoặc phần trăm).', example: 'Tung xu 50 lần có 27 Ngửa ⇒ 23 Sấp ⇒ P(Sấp) = 23/50 = 46%.' }
-        ],
+        lessons: window.TOAN6_CHAPTER_LESSONS.ch09,
         formulaTable: [
           ['Xác suất thực nghiệm', 'P(A) = k / n', 'k: số lần A xảy ra · n: tổng số lần thử'],
           ['Sự kiện Không thể / Chắc chắn', 'P = 0 (0%) · P = 1 (100%)', 'Giá trị xác suất không bao giờ > 1'],

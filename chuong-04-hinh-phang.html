@@ -17,6 +17,7 @@
   <script src="assets/atlas-data.js"></script>
   <script src="assets/atlas-nav.js"></script>
   <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/ch04-data.js"></script>
 </head>
 <body id="top" class="khtn-page antialiased" data-subject="hinh-hoc">
   <header class="khtn-header">
@@ -193,11 +194,7 @@
         principleTitle: 'Đổi cùng đơn vị đo — Tách hình lạ thành hình quen',
         principle: 'Mọi bài toán chu vi và diện tích thực tế đều quy về 4 công thức lõi (HCN, Hình bình hành, Hình thoi, Hình thang cân). Luôn <strong>đổi về cùng 1 đơn vị đo</strong> trước khi bấm phép tính!',
         ttsSummary: 'Chương 4: Một số hình phẳng trong thực tiễn. Hãy nhớ 4 công thức diện tích lõi: Hình chữ nhật dài nhân rộng, hình bình hành đáy nhân chiều cao, hình thoi bằng nửa tích hai đường chéo, và hình thang bằng nửa tổng hai đáy nhân chiều cao. Khi giải toán thực tế luôn đổi cùng đơn vị đo trước.',
-        lessons: [
-          { num: 'Bài 18', name: 'Tam giác đều. Hình vuông. Lục giác đều', pages: 'tr. 77–82', core: 'Các cạnh bằng nhau và các góc bằng nhau: Tam giác đều góc <strong>60°</strong>; Hình vuông góc <strong>90°</strong>; Lục giác đều gồm 6 tam giác đều ghép lại, mỗi góc <strong>120°</strong>.', example: 'Hình vuông cạnh 5 cm có chu vi 20 cm, diện tích 25 cm².' },
-          { num: 'Bài 19', name: 'HCN. Hình thoi. Bình hành. Thang cân', pages: 'tr. 83–89', core: '<strong>HCN &amp; Thang cân:</strong> 2 đường chéo bằng nhau. <strong>Hình thoi:</strong> 4 cạnh bằng nhau, 2 đường chéo vuông góc nhau tại trung điểm mỗi đường. <strong>Hình bình hành:</strong> các cạnh đối song song và bằng nhau.', example: 'Hình bình hành có hai đường chéo cắt nhau tại trung điểm mỗi đường.' },
-          { num: 'Bài 20', name: 'Chu vi và diện tích của một số tứ giác', pages: 'tr. 90–94', core: 'S HCN = a·b · S HBH = a·h · <strong>S thoi = ½·m·n</strong> · <strong>S thang = ½·(a + b)·h</strong>. Chu vi bằng tổng độ dài tất cả các cạnh bao quanh.', example: 'Hình thoi 2 đường chéo 12 cm và 8 cm ⇒ S = ½·12·8 = 48 cm².' }
-        ],
+        lessons: window.TOAN6_CHAPTER_LESSONS.ch04,
         formulaTable: [
           ['Hình chữ nhật (a, b)', 'C = 2(a + b) · S = a · b', '2 đường chéo bằng nhau'],
           ['Hình bình hành (đáy a, cao h)', 'C = 2(a + b) · S = a · h', 'Nhân với chiều cao h, KHÔNG nhân cạnh bên!'],

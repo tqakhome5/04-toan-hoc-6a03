@@ -17,6 +17,7 @@
   <script src="assets/atlas-data.js"></script>
   <script src="assets/atlas-nav.js"></script>
   <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/ch05-data.js"></script>
   <style>
     #symShapeGroup { transition: transform 0.8s cubic-bezier(0.34, 1.3, 0.64, 1); transform-origin: 180px 125px; }
   </style>
@@ -129,10 +130,7 @@
         principleTitle: 'Trục đối xứng = Gấp đôi trùng khít · Tâm đối xứng = Quay 180° trùng chính nó',
         principle: 'Hai phép thử bằng tay không bao giờ sai: tưởng tượng <strong>gấp đôi theo đường thẳng d</strong> để kiểm tra Trục đối xứng, và <strong>xoay ngược trang giấy 180° quanh tâm O</strong> để kiểm tra Tâm đối xứng!',
         ttsSummary: 'Chương 5: Tính đối xứng của hình phẳng. Gấp đôi trùng khít là có trục đối xứng; xoay 180 độ quanh tâm O trùng chính nó là có tâm đối xứng. Nhớ cặp hình dễ nhầm nhất: Hình bình hành có tâm nhưng không có trục; Tam giác đều và hình thang cân có trục nhưng không có tâm.',
-        lessons: [
-          { num: 'Bài 21', name: 'Hình có trục đối xứng', pages: 'tr. 98–102', core: 'Đường thẳng d chia hình thành 2 nửa gấp chồng khít lên nhau gọi là trục đối xứng. Đường tròn có <strong>vô số</strong> trục đối xứng (mọi đường kính).', example: 'Chữ in hoa có trục ĐX: A, H, I, M, O, T, U, V, W, X, Y.' },
-          { num: 'Bài 22', name: 'Hình có tâm đối xứng', pages: 'tr. 103–107', core: 'Điểm O là tâm đối xứng nếu quay hình nửa vòng (180°) quanh O thì hình mới trùng khít hoàn toàn với hình ban đầu.', example: 'Chữ in hoa có tâm ĐX: H, I, N, O, S, X, Z (chú ý N, S, Z chỉ có tâm, không có trục!).' }
-        ],
+        lessons: window.TOAN6_CHAPTER_LESSONS.ch05,
         formulaTable: [
           ['Hình vuông', '4 trục đối xứng', 'Có tâm đối xứng O'],
           ['Hình chữ nhật & Hình thoi', '2 trục đối xứng', 'Có tâm đối xứng O'],

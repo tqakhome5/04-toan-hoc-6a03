@@ -1,8 +1,8 @@
 /**
  * assets/atlas-data.js — Cấu Hình Cây Tri Thức 3 Nhánh Sống & Chỉ Mục 1-1 Toán Học 6 (Lớp 6A03)
- * Chuẩn sgk-to-web v4.0 + Atlas v3.3.2 Data-Driven (Bản Mẫu Chuẩn Vàng):
+ * Chuẩn sgk-to-web v4.1 + Atlas v3.3.2 Data-Driven (Bản Mẫu Chuẩn Vàng):
  * - Nhánh B (section: 'core'): Trọng tâm & Các đợt Ôn thi (ghim on-tap-<dot>.html khi có đề cương trường) + Đấu trường 10 điểm
- * - Nhánh A (section: 'subjects'): Khung sách cố định 9 Chương (HK1 Tập 1 Ch. I–V · HK2 Tập 2 Ch. VI–IX), mỗi chương 4 chặng bất biến
+ * - Nhánh A (section: 'subjects'): Khung sách cố định 9 Chương (HK1 Tập 1 Ch. I–V · HK2 Tập 2 Ch. VI–IX), mỗi chương 4 chặng bất biến + 43/43 Bài Ôn Nhanh 5 Phút (?bai=N#ly-thuyet)
  * - Nhánh C (tùy chọn khi có chuyên đề lẻ): 💡 Chuyên đề Mở rộng & Giải đáp (chuyen-de-<slug>.html)
  */
 (function () {
@@ -136,7 +136,7 @@
     sectionLabel: 'Chương trình Toán học 6 (9 Chương)',
     searchPlaceholder: 'Tìm bài học, chương, Lab...',
     searchModalPlaceholder: 'Gõ số bài (VD: Bài 11), ƯCLN, phân số, góc, xác suất...',
-    searchFootHint: '9 Chương thật · 43 Bài SGK · 9 Phòng Lab SVG · 8 CĐ Nâng cao',
+    searchFootHint: '9 Chương · 43/43 Bài Ôn Nhanh 5 Phút (v4.1) · 9 Phòng Lab SVG · 8 CĐ Nâng cao',
     searchFilters: [
       { key: 'all', label: 'Tất cả' },
       { key: 'hk1', label: '📘 Học kì I (Ch. I–V)' },
@@ -236,50 +236,50 @@
       { title: 'Bài 5. Phép nhân và phép chia số tự nhiên', cat: 'hk1', path: 'HK1 · Ch. I · Ôn nhanh 5 phút (tr. 17–19)', href: 'chuong-01-so-tu-nhien.html?bai=5#ly-thuyet', keywords: 'bai 5 phep nhan phep chia phan phoi chia co du cap so vang' },
       { title: 'Bài 6. Luỹ thừa với số mũ tự nhiên', cat: 'hk1', path: 'HK1 · Ch. I · Ôn nhanh 5 phút (tr. 22–24)', href: 'chuong-01-so-tu-nhien.html?bai=6#ly-thuyet', keywords: 'bai 6 luy thua so mu tu nhien co so binh phuong lap phuong so chinh phuong' },
       { title: 'Bài 7. Thứ tự thực hiện các phép tính', cat: 'hk1', path: 'HK1 · Ch. I · Ôn nhanh 5 phút (tr. 25–26)', href: 'chuong-01-so-tu-nhien.html?bai=7#ly-thuyet', keywords: 'bai 7 thu tu thuc hien phep tinh ngoac tron vuong nhon bieu thuc chua chu' },
-      /* Chương II */
-      { title: 'Bài 8. Quan hệ chia hết và tính chất', cat: 'hk1', path: 'HK1 · Ch. II · Tính chia hết (tr. 29–33)', href: 'chuong-02-chia-het.html#ly-thuyet', keywords: 'bai 8 quan he chia het tinh chat chia het cua tong uoc boi' },
-      { title: 'Bài 9. Dấu hiệu chia hết', cat: 'hk1', path: 'HK1 · Ch. II · Tính chia hết (tr. 34–37)', href: 'chuong-02-chia-het.html#ly-thuyet', keywords: 'bai 9 dau hieu chia het cho 2 3 5 9 tong chu so' },
-      { title: 'Bài 10. Số nguyên tố', cat: 'hk1', path: 'HK1 · Ch. II · Tính chia hết (tr. 38–42)', href: 'chuong-02-chia-het.html#lab', keywords: 'bai 10 so nguyen to hop so phan tich thua so nguyen to' },
-      { title: 'Bài 11. Ước chung. Ước chung lớn nhất', cat: 'hk1', path: 'HK1 · Ch. II · Tính chia hết (tr. 44–48)', href: 'chuong-02-chia-het.html#lab', keywords: 'bai 11 uoc chung lon nhat ucln rut gon chia nhom' },
-      { title: 'Bài 12. Bội chung. Bội chung nhỏ nhất', cat: 'hk1', path: 'HK1 · Ch. II · Tính chia hết (tr. 49–53)', href: 'chuong-02-chia-het.html#lab', keywords: 'bai 12 boi chung nho nhat bcnn quy dong xep hang' },
-      /* Chương III */
-      { title: 'Bài 13. Tập hợp các số nguyên', cat: 'hk1', path: 'HK1 · Ch. III · Số nguyên ℤ (tr. 57–61)', href: 'chuong-03-so-nguyen.html#ly-thuyet', keywords: 'bai 13 tap hop so nguyen z so doi truc so am duong' },
-      { title: 'Bài 14. Phép cộng và phép trừ số nguyên', cat: 'hk1', path: 'HK1 · Ch. III · Số nguyên ℤ (tr. 62–66)', href: 'chuong-03-so-nguyen.html#lab', keywords: 'bai 14 cong tru so nguyen cung dau khac dau so doi' },
-      { title: 'Bài 15. Quy tắc dấu ngoặc', cat: 'hk1', path: 'HK1 · Ch. III · Số nguyên ℤ (tr. 67–68)', href: 'chuong-03-so-nguyen.html#tu-luan', keywords: 'bai 15 quy tac dau ngoac pha ngoac doi dau tru' },
-      { title: 'Bài 16. Phép nhân số nguyên', cat: 'hk1', path: 'HK1 · Ch. III · Số nguyên ℤ (tr. 70–72)', href: 'chuong-03-so-nguyen.html#ly-thuyet', keywords: 'bai 16 phep nhan so nguyen cung dau khac dau' },
-      { title: 'Bài 17. Phép chia hết. Ước và bội số nguyên', cat: 'hk1', path: 'HK1 · Ch. III · Số nguyên ℤ (tr. 73–74)', href: 'chuong-03-so-nguyen.html#tu-luan', keywords: 'bai 17 phep chia het uoc boi so nguyen am duong' },
-      /* Chương IV */
-      { title: 'Bài 18. Tam giác đều. Hình vuông. Lục giác đều', cat: 'hk1', path: 'HK1 · Ch. IV · Hình phẳng (tr. 77–82)', href: 'chuong-04-hinh-phang.html#ly-thuyet', keywords: 'bai 18 tam giac deu hinh vuong luc giac deu 60 90 120' },
-      { title: 'Bài 19. HCN. Hình thoi. Bình hành. Thang cân', cat: 'hk1', path: 'HK1 · Ch. IV · Hình phẳng (tr. 83–89)', href: 'chuong-04-hinh-phang.html#ly-thuyet', keywords: 'bai 19 hinh chu nhat hinh thoi hinh binh hanh thang can' },
-      { title: 'Bài 20. Chu vi và diện tích một số tứ giác', cat: 'hk1', path: 'HK1 · Ch. IV · Hình phẳng (tr. 90–94)', href: 'chuong-04-hinh-phang.html#lab', keywords: 'bai 20 chu vi dien tich tu giac hinh thoi hinh thang' },
-      /* Chương V */
-      { title: 'Bài 21. Hình có trục đối xứng', cat: 'hk1', path: 'HK1 · Ch. V · Tính đối xứng (tr. 98–102)', href: 'chuong-05-doi-xung.html#lab', keywords: 'bai 21 hinh co truc doi xung gap doi trung khit' },
-      { title: 'Bài 22. Hình có tâm đối xứng', cat: 'hk1', path: 'HK1 · Ch. V · Tính đối xứng (tr. 103–107)', href: 'chuong-05-doi-xung.html#lab', keywords: 'bai 22 hinh co tam doi xung quay 180 do tam o' },
-      /* Chương VI */
-      { title: 'Bài 23. Mở rộng khái niệm phân số. Phân số bằng nhau', cat: 'hk2', path: 'HK2 · Ch. VI · Phân số (tr. 4–8)', href: 'chuong-06-phan-so.html#ly-thuyet', keywords: 'bai 23 mo rong phan so phan so bang nhau tich cheo' },
-      { title: 'Bài 24. So sánh phân số. Hỗn số dương', cat: 'hk2', path: 'HK2 · Ch. VI · Phân số (tr. 9–12)', href: 'chuong-06-phan-so.html#lab', keywords: 'bai 24 so sanh phan so hon so duong mau duong' },
-      { title: 'Bài 25. Phép cộng và phép trừ phân số', cat: 'hk2', path: 'HK2 · Ch. VI · Phân số (tr. 15–18)', href: 'chuong-06-phan-so.html#lab', keywords: 'bai 25 cong tru phan so quy dong so doi' },
-      { title: 'Bài 26. Phép nhân và phép chia phân số', cat: 'hk2', path: 'HK2 · Ch. VI · Phân số (tr. 19–21)', href: 'chuong-06-phan-so.html#ly-thuyet', keywords: 'bai 26 nhan chia phan so nghich dao' },
-      { title: 'Bài 27. Hai bài toán về phân số', cat: 'hk2', path: 'HK2 · Ch. VI · Phân số (tr. 22–24)', href: 'chuong-06-phan-so.html#tu-luan', keywords: 'bai 27 hai bai toan ve phan so tim gia tri' },
-      /* Chương VII */
-      { title: 'Bài 28. Số thập phân', cat: 'hk2', path: 'HK2 · Ch. VII · Số thập phân (tr. 28–30)', href: 'chuong-07-so-thap-phan.html#ly-thuyet', keywords: 'bai 28 so thap phan am duong phan so thap phan' },
-      { title: 'Bài 29. Tính toán với số thập phân', cat: 'hk2', path: 'HK2 · Ch. VII · Số thập phân (tr. 31–34)', href: 'chuong-07-so-thap-phan.html#ly-thuyet', keywords: 'bai 29 tinh toan so thap phan cong tru nhan chia' },
-      { title: 'Bài 30. Làm tròn và ước lượng', cat: 'hk2', path: 'HK2 · Ch. VII · Số thập phân (tr. 35–37)', href: 'chuong-07-so-thap-phan.html#lab', keywords: 'bai 30 lam tron uoc luong hang phan muoi' },
-      { title: 'Bài 31. Tỉ số và tỉ số phần trăm', cat: 'hk2', path: 'HK2 · Ch. VII · Số thập phân (tr. 38–40)', href: 'chuong-07-so-thap-phan.html#lab', keywords: 'bai 31 ti so ti so phan tram giam gia lai suat' },
-      /* Chương VIII */
-      { title: 'Bài 32. Điểm và đường thẳng', cat: 'hk2', path: 'HK2 · Ch. VIII · Hình cơ bản (tr. 43–47)', href: 'chuong-08-hinh-co-ban.html#ly-thuyet', keywords: 'bai 32 diem duong thang thang hang cat nhau song song' },
-      { title: 'Bài 33. Điểm nằm giữa hai điểm. Tia', cat: 'hk2', path: 'HK2 · Ch. VIII · Hình cơ bản (tr. 48–50)', href: 'chuong-08-hinh-co-ban.html#ly-thuyet', keywords: 'bai 33 diem nam giua tia doi nhau trung nhau' },
-      { title: 'Bài 34. Đoạn thẳng. Độ dài đoạn thẳng', cat: 'hk2', path: 'HK2 · Ch. VIII · Hình cơ bản (tr. 51–54)', href: 'chuong-08-hinh-co-ban.html#lab', keywords: 'bai 34 doan thang do dai am mb ab' },
-      { title: 'Bài 35. Trung điểm của đoạn thẳng', cat: 'hk2', path: 'HK2 · Ch. VIII · Hình cơ bản (tr. 55–56)', href: 'chuong-08-hinh-co-ban.html#lab', keywords: 'bai 35 trung diem doan thang nam giua cach deu' },
-      { title: 'Bài 36. Góc', cat: 'hk2', path: 'HK2 · Ch. VIII · Hình cơ bản (tr. 58–60)', href: 'chuong-08-hinh-co-ban.html#lab', keywords: 'bai 36 goc dinh hai canh diem nam trong goc' },
-      { title: 'Bài 37. Số đo góc', cat: 'hk2', path: 'HK2 · Ch. VIII · Hình cơ bản (tr. 61–64)', href: 'chuong-08-hinh-co-ban.html#lab', keywords: 'bai 37 so do goc thuoc do goc nhon vuong tu bet' },
-      /* Chương IX */
-      { title: 'Bài 38. Dữ liệu và thu thập dữ liệu', cat: 'hk2', path: 'HK2 · Ch. IX · Dữ liệu & XS (tr. 68–72)', href: 'chuong-09-xac-suat.html#ly-thuyet', keywords: 'bai 38 du lieu thu thap so lieu hop li' },
-      { title: 'Bài 39. Bảng thống kê và biểu đồ tranh', cat: 'hk2', path: 'HK2 · Ch. IX · Dữ liệu & XS (tr. 73–76)', href: 'chuong-09-xac-suat.html#ly-thuyet', keywords: 'bai 39 bang thong ke bieu do tranh' },
-      { title: 'Bài 40. Biểu đồ cột', cat: 'hk2', path: 'HK2 · Ch. IX · Dữ liệu & XS (tr. 77–81)', href: 'chuong-09-xac-suat.html#ly-thuyet', keywords: 'bai 40 bieu do cot truc ngang truc doc' },
-      { title: 'Bài 41. Biểu đồ cột kép', cat: 'hk2', path: 'HK2 · Ch. IX · Dữ liệu & XS (tr. 82–86)', href: 'chuong-09-xac-suat.html#ly-thuyet', keywords: 'bai 41 bieu do cot kep so sanh hai nhom' },
-      { title: 'Bài 42. Kết quả có thể và sự kiện', cat: 'hk2', path: 'HK2 · Ch. IX · Dữ liệu & XS (tr. 89–93)', href: 'chuong-09-xac-suat.html#ly-thuyet', keywords: 'bai 42 ket qua co the su kien chac chan khong the' },
-      { title: 'Bài 43. Xác suất thực nghiệm', cat: 'hk2', path: 'HK2 · Ch. IX · Dữ liệu & XS (tr. 94–96)', href: 'chuong-09-xac-suat.html#lab', keywords: 'bai 43 xac suat thuc nghiem tung dong xu xuc xac k chia n' },
+      /* Chương II — Trỏ thẳng Không gian Ôn Nhanh 5 Phút từng Bài (v4.1) */
+      { title: 'Bài 8. Quan hệ chia hết và tính chất', cat: 'hk1', path: 'HK1 · Ch. II · Ôn nhanh 5 phút (tr. 29–33)', href: 'chuong-02-chia-het.html?bai=8#ly-thuyet', keywords: 'bai 8 quan he chia het tinh chat chia het cua tong uoc boi' },
+      { title: 'Bài 9. Dấu hiệu chia hết', cat: 'hk1', path: 'HK1 · Ch. II · Ôn nhanh 5 phút (tr. 34–37)', href: 'chuong-02-chia-het.html?bai=9#ly-thuyet', keywords: 'bai 9 dau hieu chia het cho 2 3 5 9 tong chu so' },
+      { title: 'Bài 10. Số nguyên tố', cat: 'hk1', path: 'HK1 · Ch. II · Ôn nhanh 5 phút (tr. 38–42)', href: 'chuong-02-chia-het.html?bai=10#ly-thuyet', keywords: 'bai 10 so nguyen to hop so phan tich thua so nguyen to' },
+      { title: 'Bài 11. Ước chung. Ước chung lớn nhất', cat: 'hk1', path: 'HK1 · Ch. II · Ôn nhanh 5 phút (tr. 44–48)', href: 'chuong-02-chia-het.html?bai=11#ly-thuyet', keywords: 'bai 11 uoc chung lon nhat ucln rut gon chia nhom' },
+      { title: 'Bài 12. Bội chung. Bội chung nhỏ nhất', cat: 'hk1', path: 'HK1 · Ch. II · Ôn nhanh 5 phút (tr. 49–53)', href: 'chuong-02-chia-het.html?bai=12#ly-thuyet', keywords: 'bai 12 boi chung nho nhat bcnn quy dong xep hang' },
+      /* Chương III — Trỏ thẳng Không gian Ôn Nhanh 5 Phút từng Bài (v4.1) */
+      { title: 'Bài 13. Tập hợp các số nguyên', cat: 'hk1', path: 'HK1 · Ch. III · Ôn nhanh 5 phút (tr. 57–61)', href: 'chuong-03-so-nguyen.html?bai=13#ly-thuyet', keywords: 'bai 13 tap hop so nguyen z so doi truc so am duong' },
+      { title: 'Bài 14. Phép cộng và phép trừ số nguyên', cat: 'hk1', path: 'HK1 · Ch. III · Ôn nhanh 5 phút (tr. 62–66)', href: 'chuong-03-so-nguyen.html?bai=14#ly-thuyet', keywords: 'bai 14 cong tru so nguyen cung dau khac dau so doi' },
+      { title: 'Bài 15. Quy tắc dấu ngoặc', cat: 'hk1', path: 'HK1 · Ch. III · Ôn nhanh 5 phút (tr. 67–68)', href: 'chuong-03-so-nguyen.html?bai=15#ly-thuyet', keywords: 'bai 15 quy tac dau ngoac pha ngoac doi dau tru' },
+      { title: 'Bài 16. Phép nhân số nguyên', cat: 'hk1', path: 'HK1 · Ch. III · Ôn nhanh 5 phút (tr. 70–72)', href: 'chuong-03-so-nguyen.html?bai=16#ly-thuyet', keywords: 'bai 16 phep nhan so nguyen cung dau khac dau' },
+      { title: 'Bài 17. Phép chia hết. Ước và bội số nguyên', cat: 'hk1', path: 'HK1 · Ch. III · Ôn nhanh 5 phút (tr. 73–74)', href: 'chuong-03-so-nguyen.html?bai=17#ly-thuyet', keywords: 'bai 17 phep chia het uoc boi so nguyen am duong' },
+      /* Chương IV — Trỏ thẳng Không gian Ôn Nhanh 5 Phút từng Bài (v4.1) */
+      { title: 'Bài 18. Tam giác đều. Hình vuông. Lục giác đều', cat: 'hk1', path: 'HK1 · Ch. IV · Ôn nhanh 5 phút (tr. 77–82)', href: 'chuong-04-hinh-phang.html?bai=18#ly-thuyet', keywords: 'bai 18 tam giac deu hinh vuong luc giac deu 60 90 120' },
+      { title: 'Bài 19. HCN. Hình thoi. Bình hành. Thang cân', cat: 'hk1', path: 'HK1 · Ch. IV · Ôn nhanh 5 phút (tr. 83–89)', href: 'chuong-04-hinh-phang.html?bai=19#ly-thuyet', keywords: 'bai 19 hinh chu nhat hinh thoi hinh binh hanh thang can' },
+      { title: 'Bài 20. Chu vi và diện tích một số tứ giác', cat: 'hk1', path: 'HK1 · Ch. IV · Ôn nhanh 5 phút (tr. 90–94)', href: 'chuong-04-hinh-phang.html?bai=20#ly-thuyet', keywords: 'bai 20 chu vi dien tich tu giac hinh thoi hinh thang' },
+      /* Chương V — Trỏ thẳng Không gian Ôn Nhanh 5 Phút từng Bài (v4.1) */
+      { title: 'Bài 21. Hình có trục đối xứng', cat: 'hk1', path: 'HK1 · Ch. V · Ôn nhanh 5 phút (tr. 98–102)', href: 'chuong-05-doi-xung.html?bai=21#ly-thuyet', keywords: 'bai 21 hinh co truc doi xung gap doi trung khit' },
+      { title: 'Bài 22. Hình có tâm đối xứng', cat: 'hk1', path: 'HK1 · Ch. V · Ôn nhanh 5 phút (tr. 103–107)', href: 'chuong-05-doi-xung.html?bai=22#ly-thuyet', keywords: 'bai 22 hinh co tam doi xung quay 180 do tam o' },
+      /* Chương VI — Trỏ thẳng Không gian Ôn Nhanh 5 Phút từng Bài (v4.1) */
+      { title: 'Bài 23. Mở rộng khái niệm phân số. Phân số bằng nhau', cat: 'hk2', path: 'HK2 · Ch. VI · Ôn nhanh 5 phút (tr. 4–8)', href: 'chuong-06-phan-so.html?bai=23#ly-thuyet', keywords: 'bai 23 mo rong phan so phan so bang nhau tich cheo' },
+      { title: 'Bài 24. So sánh phân số. Hỗn số dương', cat: 'hk2', path: 'HK2 · Ch. VI · Ôn nhanh 5 phút (tr. 9–12)', href: 'chuong-06-phan-so.html?bai=24#ly-thuyet', keywords: 'bai 24 so sanh phan so hon so duong mau duong' },
+      { title: 'Bài 25. Phép cộng và phép trừ phân số', cat: 'hk2', path: 'HK2 · Ch. VI · Ôn nhanh 5 phút (tr. 15–18)', href: 'chuong-06-phan-so.html?bai=25#ly-thuyet', keywords: 'bai 25 cong tru phan so quy dong so doi' },
+      { title: 'Bài 26. Phép nhân và phép chia phân số', cat: 'hk2', path: 'HK2 · Ch. VI · Ôn nhanh 5 phút (tr. 19–21)', href: 'chuong-06-phan-so.html?bai=26#ly-thuyet', keywords: 'bai 26 nhan chia phan so nghich dao' },
+      { title: 'Bài 27. Hai bài toán về phân số', cat: 'hk2', path: 'HK2 · Ch. VI · Ôn nhanh 5 phút (tr. 22–24)', href: 'chuong-06-phan-so.html?bai=27#ly-thuyet', keywords: 'bai 27 hai bai toan ve phan so tim gia tri' },
+      /* Chương VII — Trỏ thẳng Không gian Ôn Nhanh 5 Phút từng Bài (v4.1) */
+      { title: 'Bài 28. Số thập phân', cat: 'hk2', path: 'HK2 · Ch. VII · Ôn nhanh 5 phút (tr. 28–30)', href: 'chuong-07-so-thap-phan.html?bai=28#ly-thuyet', keywords: 'bai 28 so thap phan am duong phan so thap phan' },
+      { title: 'Bài 29. Tính toán với số thập phân', cat: 'hk2', path: 'HK2 · Ch. VII · Ôn nhanh 5 phút (tr. 31–34)', href: 'chuong-07-so-thap-phan.html?bai=29#ly-thuyet', keywords: 'bai 29 tinh toan so thap phan cong tru nhan chia' },
+      { title: 'Bài 30. Làm tròn và ước lượng', cat: 'hk2', path: 'HK2 · Ch. VII · Ôn nhanh 5 phút (tr. 35–37)', href: 'chuong-07-so-thap-phan.html?bai=30#ly-thuyet', keywords: 'bai 30 lam tron uoc luong hang phan muoi' },
+      { title: 'Bài 31. Tỉ số và tỉ số phần trăm', cat: 'hk2', path: 'HK2 · Ch. VII · Ôn nhanh 5 phút (tr. 38–40)', href: 'chuong-07-so-thap-phan.html?bai=31#ly-thuyet', keywords: 'bai 31 ti so ti so phan tram giam gia lai suat' },
+      /* Chương VIII — Trỏ thẳng Không gian Ôn Nhanh 5 Phút từng Bài (v4.1) */
+      { title: 'Bài 32. Điểm và đường thẳng', cat: 'hk2', path: 'HK2 · Ch. VIII · Ôn nhanh 5 phút (tr. 43–47)', href: 'chuong-08-hinh-co-ban.html?bai=32#ly-thuyet', keywords: 'bai 32 diem duong thang thang hang cat nhau song song' },
+      { title: 'Bài 33. Điểm nằm giữa hai điểm. Tia', cat: 'hk2', path: 'HK2 · Ch. VIII · Ôn nhanh 5 phút (tr. 48–50)', href: 'chuong-08-hinh-co-ban.html?bai=33#ly-thuyet', keywords: 'bai 33 diem nam giua tia doi nhau trung nhau' },
+      { title: 'Bài 34. Đoạn thẳng. Độ dài đoạn thẳng', cat: 'hk2', path: 'HK2 · Ch. VIII · Ôn nhanh 5 phút (tr. 51–54)', href: 'chuong-08-hinh-co-ban.html?bai=34#ly-thuyet', keywords: 'bai 34 doan thang do dai am mb ab' },
+      { title: 'Bài 35. Trung điểm của đoạn thẳng', cat: 'hk2', path: 'HK2 · Ch. VIII · Ôn nhanh 5 phút (tr. 55–56)', href: 'chuong-08-hinh-co-ban.html?bai=35#ly-thuyet', keywords: 'bai 35 trung diem doan thang nam giua cach deu' },
+      { title: 'Bài 36. Góc', cat: 'hk2', path: 'HK2 · Ch. VIII · Ôn nhanh 5 phút (tr. 58–60)', href: 'chuong-08-hinh-co-ban.html?bai=36#ly-thuyet', keywords: 'bai 36 goc dinh hai canh diem nam trong goc' },
+      { title: 'Bài 37. Số đo góc', cat: 'hk2', path: 'HK2 · Ch. VIII · Ôn nhanh 5 phút (tr. 61–64)', href: 'chuong-08-hinh-co-ban.html?bai=37#ly-thuyet', keywords: 'bai 37 so do goc thuoc do goc nhon vuong tu bet' },
+      /* Chương IX — Trỏ thẳng Không gian Ôn Nhanh 5 Phút từng Bài (v4.1) */
+      { title: 'Bài 38. Dữ liệu và thu thập dữ liệu', cat: 'hk2', path: 'HK2 · Ch. IX · Ôn nhanh 5 phút (tr. 68–72)', href: 'chuong-09-xac-suat.html?bai=38#ly-thuyet', keywords: 'bai 38 du lieu thu thap so lieu hop li' },
+      { title: 'Bài 39. Bảng thống kê và biểu đồ tranh', cat: 'hk2', path: 'HK2 · Ch. IX · Ôn nhanh 5 phút (tr. 73–76)', href: 'chuong-09-xac-suat.html?bai=39#ly-thuyet', keywords: 'bai 39 bang thong ke bieu do tranh' },
+      { title: 'Bài 40. Biểu đồ cột', cat: 'hk2', path: 'HK2 · Ch. IX · Ôn nhanh 5 phút (tr. 77–81)', href: 'chuong-09-xac-suat.html?bai=40#ly-thuyet', keywords: 'bai 40 bieu do cot truc ngang truc doc' },
+      { title: 'Bài 41. Biểu đồ cột kép', cat: 'hk2', path: 'HK2 · Ch. IX · Ôn nhanh 5 phút (tr. 82–86)', href: 'chuong-09-xac-suat.html?bai=41#ly-thuyet', keywords: 'bai 41 bieu do cot kep so sanh hai nhom' },
+      { title: 'Bài 42. Kết quả có thể và sự kiện', cat: 'hk2', path: 'HK2 · Ch. IX · Ôn nhanh 5 phút (tr. 89–93)', href: 'chuong-09-xac-suat.html?bai=42#ly-thuyet', keywords: 'bai 42 ket qua co the su kien chac chan khong the' },
+      { title: 'Bài 43. Xác suất thực nghiệm', cat: 'hk2', path: 'HK2 · Ch. IX · Ôn nhanh 5 phút (tr. 94–96)', href: 'chuong-09-xac-suat.html?bai=43#ly-thuyet', keywords: 'bai 43 xac suat thuc nghiem tung dong xu xuc xac k chia n' },
       /* 8 Chuyên đề Nâng cao NSHM trỏ thẳng về Tự luận 9–10đ của từng Chương */
       { title: 'CĐ1. Luỹ thừa & Chữ số tận cùng (Nâng cao)', cat: 'on-thi', path: 'Nâng cao 9–10đ · Ch. I (NSHM)', href: 'chuong-01-so-tu-nhien.html#tu-luan', keywords: 'nang cao luy thua chu so tan cung so chinh phuong' },
       { title: 'CĐ2. ƯCLN, BCNN ngược & SNT cùng nhau (Nâng cao)', cat: 'on-thi', path: 'Nâng cao 9–10đ · Ch. II (NSHM)', href: 'chuong-02-chia-het.html#tu-luan', keywords: 'nang cao ucln bcnn nguoc nguyen to cung nhau 9n+24' },

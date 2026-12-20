@@ -17,6 +17,7 @@
   <script src="assets/atlas-data.js"></script>
   <script src="assets/atlas-nav.js"></script>
   <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/ch03-data.js"></script>
 </head>
 <body id="top" class="khtn-page antialiased" data-subject="so-hoc">
   <header class="khtn-header">
@@ -160,13 +161,7 @@
         principleTitle: 'Trừ là cộng số đối — Trước ngoặc dấu "−" đổi dấu tất cả',
         principle: 'Trên trục số nằm ngang, số bên trái luôn nhỏ hơn số bên phải. Luôn đổi phép trừ <strong>a − b = a + (−b)</strong>; khi bỏ ngoặc có dấu <strong>"−"</strong> đứng trước phải <strong>đổi dấu mọi số hạng</strong> bên trong.',
         ttsSummary: 'Chương 3: Số nguyên. Nguyên lý gốc: Trên trục số, số bên trái nhỏ hơn số bên phải. Trừ một số là cộng với số đối của nó. Khi phá ngoặc có dấu trừ đứng trước, phải đổi dấu tất cả số hạng bên trong. Nhân hai số cùng dấu ra dương, khác dấu ra âm.',
-        lessons: [
-          { num: 'Bài 13', name: 'Tập hợp các số nguyên ℤ', pages: 'tr. 57–61', core: 'ℤ gồm số nguyên âm, số 0 và số nguyên dương. Hai số đối nhau nằm đối xứng qua 0 và có tổng bằng 0.', example: '−15 < −3 < 0 < 5 ; số đối của −7 là 7.' },
-          { num: 'Bài 14', name: 'Phép cộng và phép trừ số nguyên', pages: 'tr. 62–66', core: 'Cộng cùng dấu: cộng phần số tự nhiên, giữ dấu chung. Cộng khác dấu: lấy số lớn trừ số bé, mang dấu số lớn. Trừ: <strong>a − b = a + (−b)</strong>.', example: '(−4) + (−5) = −9 ; (−12) + 5 = −7 ; 3 − (−4) = 7.' },
-          { num: 'Bài 15', name: 'Quy tắc dấu ngoặc', pages: 'tr. 67–68', core: 'Trước ngoặc dấu <strong>"+"</strong>: giữ nguyên dấu bên trong. Trước ngoặc dấu <strong>"−"</strong>: đổi "+" thành "−", đổi "−" thành "+".', example: '25 − (25 − 17) = 25 − 25 + 17 = 17.' },
-          { num: 'Bài 16', name: 'Phép nhân số nguyên', pages: 'tr. 70–72', core: 'Nhân hai số <strong>cùng dấu</strong> ra kết quả <strong>dương (+)</strong>; nhân hai số <strong>khác dấu</strong> ra kết quả <strong>âm (−)</strong>.', example: '(−4)·(−25) = +100 ; (−3)·7 = −21.' },
-          { num: 'Bài 17', name: 'Phép chia hết. Ước và bội số nguyên', pages: 'tr. 73–74', core: 'Quy tắc dấu phép chia giống phép nhân. Đặc biệt: <strong>Ước trong ℤ gồm cả số dương lẫn số âm đối của nó!</strong>', example: 'Ư(7) trong ℤ = {−7; −1; 1; 7}.' }
-        ],
+        lessons: window.TOAN6_CHAPTER_LESSONS.ch03,
         formulaTable: [
           ['Trừ số nguyên', 'a − b = a + (−b)', 'Trừ số âm thành cộng số dương'],
           ['Phá ngoặc dấu trừ', '−(a − b + c) = −a + b − c', 'Đổi dấu TẤT CẢ số hạng trong ngoặc'],

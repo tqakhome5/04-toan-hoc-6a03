@@ -17,6 +17,7 @@
   <script src="assets/atlas-data.js"></script>
   <script src="assets/atlas-nav.js"></script>
   <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/ch07-data.js"></script>
 </head>
 <body id="top" class="khtn-page antialiased" data-subject="tap-2">
   <header class="khtn-header">
@@ -168,12 +169,7 @@
         principleTitle: 'Nhìn chữ số ngay bên phải để làm tròn — Tính % luôn gắn đúng mốc 100%',
         principle: 'Khi làm tròn số: chữ số đầu tiên bỏ đi <strong>&lt; 5 thì giữ nguyên</strong>, <strong>≥ 5 thì cộng 1</strong> vào hàng giữ lại. Trong bài toán tăng/giảm phần trăm nhiều bước, mỗi bước % tính trên <strong>giá trị mới ngay trước đó</strong>!',
         ttsSummary: 'Chương 7: Số thập phân và tỉ số phần trăm. Khi làm tròn số, nhìn chữ số ngay bên phải hàng làm tròn: nhỏ hơn 5 giữ nguyên, từ 5 trở lên cộng thêm 1. Tỉ số phần trăm của a và b bằng a chia b nhân 100 phần trăm. Chú ý tăng 20 phần trăm rồi giảm 20 phần trăm sẽ không về lại giá ban đầu.',
-        lessons: [
-          { num: 'Bài 28', name: 'Số thập phân', pages: 'tr. 28–30', core: 'Phân số thập phân có mẫu là 10, 100, 1000… viết gọn thành số thập phân. Số thập phân âm có số đối dương; so sánh hai số âm thì số có phần số lớn hơn sẽ nhỏ hơn.', example: '−35/100 = −0,35 ; −4,25 < −4,1.' },
-          { num: 'Bài 29', name: 'Tính toán với số thập phân', pages: 'tr. 31–34', core: 'Cộng, trừ, nhân, chia số thập phân âm–dương áp dụng y hệt quy tắc dấu của số nguyên ℤ.', example: '(−2,5) · (−4) = +10 ; (−7,2) : 0,9 = −8.' },
-          { num: 'Bài 30', name: 'Làm tròn và ước lượng', pages: 'tr. 35–37', core: 'Bỏ các chữ số sau hàng làm tròn (nếu ở phần thập phân) hoặc thay bằng chữ số 0 (nếu ở phần nguyên). Chữ số đầu bỏ đi ≥ 5 thì cộng 1 vào hàng giữ lại.', example: '96,367 làm tròn đến hàng phần mười → 96,4; làm tròn đến hàng chục → 100.' },
-          { num: 'Bài 31', name: 'Tỉ số và tỉ số phần trăm', pages: 'tr. 38–40', core: 'Tỉ số % của a và b là <strong>(a / b) · 100%</strong> (nhớ đổi cùng đơn vị!). Tìm a% của M: lấy M · a/100. Tìm M biết a% của M là B: lấy B : (a/100).', example: 'Ba lô 400 000đ giảm 15% ⇒ còn 400 000 · 85% = 340 000đ.' }
-        ],
+        lessons: window.TOAN6_CHAPTER_LESSONS.ch07,
         formulaTable: [
           ['Tỉ số % của a và b', '(a / b) · 100%', 'Luôn đổi a và b về cùng đơn vị đo trước'],
           ['Tìm a% của số M', 'M · (a / 100)', 'VD: 15% của 400 000đ = 60 000đ'],

@@ -17,6 +17,7 @@
   <script src="assets/atlas-data.js"></script>
   <script src="assets/atlas-nav.js"></script>
   <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/ch08-data.js"></script>
 </head>
 <body id="top" class="khtn-page antialiased" data-subject="hinh-hoc">
   <header class="khtn-header">
@@ -160,14 +161,7 @@
         principleTitle: 'Trung điểm phải đủ 2 ý: Nằm giữa & Cách đều — Phân loại góc theo 90° và 180°',
         principle: 'Khi M nằm giữa A, B thì <strong>AM + MB = AB</strong>. Muốn chứng minh M là trung điểm AB luôn phải viết đủ 2 điều kiện: <strong>(1) M nằm giữa A và B</strong>, <strong>(2) MA = MB = AB/2</strong>.',
         ttsSummary: 'Chương 8: Những hình hình học cơ bản. Luôn nhớ hai công cụ cốt lõi: một là chứng minh trung điểm phải có đủ hai ý nằm giữa và cách đều; hai là bốn loại góc: nhọn nhỏ hơn 90 độ, vuông đúng 90 độ, tù từ 90 đến 180 độ, và bẹt đúng 180 độ.',
-        lessons: [
-          { num: 'Bài 32', name: 'Điểm và đường thẳng', pages: 'tr. 43–47', core: 'Qua 2 điểm phân biệt có <strong>duy nhất 1 đường thẳng</strong>. Hai đường thẳng phân biệt chỉ có thể cắt nhau (1 điểm chung) hoặc song song (0 điểm chung).', example: 'A ∈ d (điểm A thuộc đường thẳng d); 3 điểm thẳng hàng cùng nằm trên 1 đường thẳng.' },
-          { num: 'Bài 33', name: 'Điểm nằm giữa hai điểm. Tia', pages: 'tr. 48–50', core: 'Tia Ox có gốc O kéo dài vô hạn về phía x. Hai tia chung gốc O tạo thành một đường thẳng gọi là <strong>hai tia đối nhau</strong>.', example: 'Điểm O nằm trên đường thẳng xy chia thành hai tia đối nhau Ox và Oy.' },
-          { num: 'Bài 34', name: 'Đoạn thẳng. Độ dài đoạn thẳng', pages: 'tr. 51–54', core: 'Đoạn thẳng AB bị giới hạn bởi hai đầu mút A và B. Nếu điểm M nằm giữa A và B thì <strong>AM + MB = AB</strong>.', example: 'Trên tia AB có AC = 3 cm < AB = 8 cm ⇒ C nằm giữa A, B và CB = 5 cm.' },
-          { num: 'Bài 35', name: 'Trung điểm của đoạn thẳng', pages: 'tr. 55–56', core: 'M là trung điểm đoạn AB ⇔ <strong>M nằm giữa A, B</strong> và <strong>MA = MB = AB / 2</strong>.', example: 'AB = 8 cm, M là trung điểm ⇒ MA = MB = 4 cm.' },
-          { num: 'Bài 36', name: 'Góc', pages: 'tr. 58–60', core: 'Góc xOy gồm <strong>đỉnh O</strong> và <strong>hai cạnh là hai tia chung gốc Ox, Oy</strong>. Góc bẹt có hai cạnh là hai tia đối nhau.', example: 'Ký hiệu góc xOy (đỉnh O luôn viết ở chính giữa!).' },
-          { num: 'Bài 37', name: 'Số đo góc', pages: 'tr. 61–64', core: '<strong>Nhọn:</strong> 0° &lt; α &lt; 90° · <strong>Vuông:</strong> α = 90° · <strong>Tù:</strong> 90° &lt; α &lt; 180° · <strong>Bẹt:</strong> α = 180°.', example: 'Góc 125° là góc tù; góc kim đồng hồ lúc 6 giờ là góc bẹt 180°.' }
-        ],
+        lessons: window.TOAN6_CHAPTER_LESSONS.ch08,
         formulaTable: [
           ['Cộng đoạn thẳng', 'M nằm giữa A, B ⇒ AM + MB = AB', 'Cơ sở để tính độ dài đoạn còn lại'],
           ['Chứng minh Trung điểm M', '1) M nằm giữa A, B · 2) MA = MB', 'Thiếu 1 trong 2 ý là mất nửa số điểm!'],
