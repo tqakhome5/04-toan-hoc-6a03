@@ -109,9 +109,9 @@
           '<text x="241" y="55" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">−11/18 = −22/36</text>' +
           '<rect x="10" y="86" width="300" height="60" rx="10" fill="var(--surface-soft)" stroke="var(--active-beacon)"/>' +
           '<text x="160" y="104" text-anchor="middle" font-size="12" font-weight="800" fill="var(--active-beacon)">HỖN SỐ DƯƠNG (PHẦN PHÂN SỐ &lt; 1)</text>' +
-          '<text x="58" y="131" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">23/5</text>' +
-          '<text x="106" y="131" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">23:5=4 dư 3</text>' +
-          '<text x="160" y="131" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ok)">=</text>' +
+          '<text x="42" y="130" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">23/5</text>' +
+          '<text x="108" y="130" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--muted)">(23:5 = 4 dư 3)</text>' +
+          '<text x="164" y="130" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ok)">=</text>' +
           '<rect x="178" y="112" width="122" height="26" rx="6" fill="var(--page-accent-soft)" stroke="var(--ok)"/>' +
           '<text x="239" y="129" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ok)">4 + 3/5 = 4 3/5</text>' +
         '</svg>',
